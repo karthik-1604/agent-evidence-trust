@@ -1,0 +1,206 @@
+{
+ "trial_id": "36bbbf6ab037__tavily__2989b1ef__smoke",
+ "question_id": "36bbbf6ab037",
+ "vendor": "tavily",
+ "config": {
+  "search_depth": "basic",
+  "topic": "general"
+ },
+ "config_hash": "2989b1ef",
+ "run_label": "smoke",
+ "requested_at": "2026-11-18T10:12:37Z",
+ "age_hours": 7.811,
+ "status": "ok",
+ "error": "",
+ "latency_ms": 1733.9761100000005,
+ "provider_cost": {
+  "credits": 1
+ },
+ "est_cost_usd": 0.008,
+ "request": {
+  "query": "How many steps does the NanoSense lancing system reduce the routine preparation process to?",
+  "max_results": 10,
+  "search_depth": "basic",
+  "topic": "general",
+  "include_answer": false,
+  "include_raw_content": false,
+  "include_published_date": true,
+  "include_usage": true
+ },
+ "results": [
+  {
+   "rank": 1,
+   "url": "https://www.prnewswire.com/news-releases/sterilance-medical-launches-bgm-partnership-initiative-featuring-nanosense-lancing-system-302943087.html",
+   "title": "SteriLance Medical Launches BGM Partnership Initiative Featuring NanoSense Lancing System",
+   "snippet": "NanoSense combines a dedicated lancing device with proprietary disposable lancets. Its design simplifies routine preparation from nine steps to five, including loading a lancet without removing the device cap. The needle remains concealed during loading and use. NanoSense also features TPC motion-control technology, designed to control lancet movement and reduce vibration associated with end-of-stroke impact, alongside nine adjustable depth settings. The product received a 2022 Red Dot Design [...] NanoSense\n\nWhile BGM innovation often focuses on meter accuracy, connectivity and test strip performance, the lancing process is also an important part of the user experience. Every glucose test begins with a finger prick, making the ease of preparing and using a lancing device relevant to daily testing. [...] \"Improving the blood glucose monitoring experience does not always require developing another glucose meter. The lancing process is an important part of everyday testing, and we aim to work with BGM brands to make it simpler through better product integration,\" said a SteriLance Medical representative.\n\nAbout SteriLance Medical",
+   "published_date": "Wed, 18 Nov 2026 02:24:00 GMT"
+  },
+  {
+   "rank": 2,
+   "url": "https://www.mynanosense.com/FAQ",
+   "title": "FAQ - NanoSense",
+   "snippet": "NanoSense is designed for simplicity, reducing the traditional 9-step lancing process to just 4 easy steps. Its \"one-step\" operation (inserting the lancet",
+   "published_date": null
+  },
+  {
+   "rank": 3,
+   "url": "https://www.linkedin.com/posts/allen-y-435493109_sterilance-nanosense-lancingdevice-activity-7471803386460368896-PPvU",
+   "title": "NANOSense Lancing Device Improves Diabetes Care Experience",
+   "snippet": "A key innovation of the device is the one-step needle loading and ejecting mechanism. This eliminates the need for repeated cap removal,",
+   "published_date": null
+  },
+  {
+   "rank": 4,
+   "url": "https://www.linkedin.com/posts/sterilance-medical_sterilance-nanosenselancingdevice-medicaldevices-activity-7471139262697156608-zwtr",
+   "title": "NANOSense Lancing Device for Smoother Diabetes Management",
+   "snippet": "... NANOSense streamlines the entire sampling routine. Users can easily customize the settings to find the optimal balance between comfort and",
+   "published_date": null
+  },
+  {
+   "rank": 5,
+   "url": "https://en.sterilance.com/Insights/Lancing-Devices-for-Repeated-Daily-Use-Features-and-Selection-Tips",
+   "title": "Lancing Devices for Repeated Daily Use: Features and Selection Tips",
+   "snippet": "Single-hand capability can simplify a familiar routine when preparation, placement, and activation remain controlled. It should be observed",
+   "published_date": null
+  },
+  {
+   "rank": 6,
+   "url": "https://shop.ascensiadiabetes.com/pages/microlet-next-ug-pamphlet",
+   "title": "MICROLET®NEXT Lancing Device User Guide | CONTOUR®",
+   "snippet": "Do not use the clear AST endcap on your fingertips.\n3. Select a puncture site from a fleshy area on the palm. Avoid veins, moles, bones, and tendons.\n4. Pull back the re-set handle to prepare the lancing device. The release button is raised when the lancing device is primed.\n5. Press the lancing device firmly against the puncture site, then press the release button UNTIL THE DEVICE CLICKS. (If the device does not puncture, reset by repeating Step 4.) [...] 1. Pull back the re-set handle to prepare the lancing device. The release button is raised when the lancing device is primed.\n2. Press the lancing device firmly against the side of the finger and press the release button UNTIL THE DEVICE CLICKS. (\"Click\") (If the device does not puncture, re-set by repeating Step 1.)\n3. Do not take the device away from your finger. Maintain steady pressure until a small, round blood drop forms under the clear endcap. [...] Re-set Handle\n Release Button\n Lancet Ejector\n Lancet Holder\n Lancet — with white band and round protective cap\n Endcap Dial\n Black/White Adjustable Endcap (for fingertip)\n Clear AST Endcap (for palm) — may not be included in all kits. Available on request from Customer Service.\n\n## Prepare the Lancing Device",
+   "published_date": null
+  },
+  {
+   "rank": 7,
+   "url": "https://www.onetouch.com/s/article/OT-Lancing-Device-Instructions-For-Use-English",
+   "title": "OneTouch® Lancing Device",
+   "snippet": "Understanding how to prepare the OneTouch® Lancing Device for use when testing as well as sampling and cleaning instructions.",
+   "published_date": null
+  },
+  {
+   "rank": 8,
+   "url": "https://www.facebook.com/RocheDiabetesCareME/videos/ensure-hygiene-and-comfort-in-your-lancing-routine-change-your-lancet-for-every-/8469925229685200",
+   "title": "300 reactions | Ensure hygiene and comfort in your lancing routine. Change your lancet for every use to prevent infections and maintain sharpness. Avoid sharing devices to keep them clean. Adjust the depth setting on your lancing device for a gentle, precise blood draw. \n\n#Diabetes #DiabetesCare #DiabetesTip #RocheDiabetesCareME | Roche Diabetes Care ME",
+   "snippet": "system uses advanced algorithms to map your glucose levels in real time and predict changes before they happen. 🧠 AI-Enabled Predictive Features: • ⏱️ Real-Time Data: Glucose readings sent to your smartphone app every 5 minutes. • 📉 30-Minute Prediction: Gives early warnings of upcoming low glucose. • 📊 2-Hour Outlook: Shows clear glucose development and trend directions. • 🌙 7-Hour Bedtime Alert: Predicts night time hypoglycemia risks before you sleep. • 🩸 Hassle-Free Wear: One continuous [...] مرحبًا بكم في سلسة تشبيهات السكري، حيث نبسّط مفاهيم السكري من خلال تشبيهات يومية مألوفة. تشبيه اليوم؟ البوصلة. في البحر، قد تتغير الظروف، لكن البوصلة تساعدك على معرفة اتجاهك حتى عندما تصبح الرحلة غامضة. وإدارة السكري قد تشبه ذلك أحيانًا، خاصة ‏أثناء عدم وضوح مستوى الجلوكوز. يعمل مستشعر أكيو-تشيك سمارت جايد لمراقبة الجلوكوز المستمرة مثل البوصلة في رحلتك مع الجلوكوز، حيث يوضح لك مستواه والاتجاه الذي يسلكه. كما تمنحك ميزات التنبؤ بالذكاء الاصطناعي نظرة إلى ما هو قادم: تنبيه باحتمال انخفاض الجلوكوز [...] One continuous sensor lasts up to 14 days without the need for daily finger pricks. Make the invisible, visible this #WorldDiabetesDay. 💙 Find out more:  #WorldDiabetesDay #WDD2026 #MakeTheInvisibleVisible",
+   "published_date": "Sun, 17 Nov 2024 13:00:00 GMT"
+  },
+  {
+   "rank": 9,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440167",
+   "title": "Integrated Self-Monitoring of Blood Glucose System - PMC - NIH",
+   "snippet": "The results show that the fully integrated system reduces the number of steps to perform SMBG. The mean decrease is approximately 70% compared with the other",
+   "published_date": null
+  },
+  {
+   "rank": 10,
+   "url": "https://www.youtube.com/watch?v=hu0zf3vwgI4",
+   "title": "How to Use a Lancet Device | Loading a Lancet | Nursing Clinical Skills",
+   "snippet": "# How to Use a Lancet Device | Loading a Lancet | Nursing Clinical Skills\n## Channel: RegisteredNurseRN (verified)\n5.67M subscribers\n1.3K likes\n\n### Description\n286,790 views\nPosted: 2015-08-12\nThis video demonstrates how to use a lancet device by loading a lancet into the device. In addition, I discuss how to set the lancet device depth settings and what gauge of lancet your should buy.\n\nVisit: [...] [0:45] started I going to go a little bit over these little Lan sets because there are different sizes you can get to use when checking your glucose um generally 30\n[0:53] which is what this Lance head is is good enough to get a good prick on your finger but they also have size like 27\n[1:01] gauge 28 gauge 32 gauge and 33 gauge all this is is that it's a number that\n[1:08] represents the size of the needle now the smaller the number the larger the needle so a 27 gauge is a larger needle [...] [1:41] go now this area right here notice when I push it in I can hit this button right here and it's going to engage disengage\n[1:50] the needle and whenever I do that that means it's going to poke your finger so that's just how that works it's usually always good to see how a mechanism\n[1:57] behind something works because it helps you understand it better so um now let's put our lanet in the device and it has little grooves that's going to line up",
+   "published_date": "Wed, 12 Aug 2015 00:00:00 GMT"
+  }
+ ],
+ "raw_sha256": "44d0036e88e454592520ac94a94d7570c400e0555bc70f6825f1ebe6b870d610",
+ "raw": {
+  "query": "How many steps does the NanoSense lancing system reduce the routine preparation process to?",
+  "follow_up_questions": null,
+  "answer": null,
+  "images": [],
+  "results": [
+   {
+    "url": "https://www.prnewswire.com/news-releases/sterilance-medical-launches-bgm-partnership-initiative-featuring-nanosense-lancing-system-302943087.html",
+    "title": "SteriLance Medical Launches BGM Partnership Initiative Featuring NanoSense Lancing System",
+    "content": "NanoSense combines a dedicated lancing device with proprietary disposable lancets. Its design simplifies routine preparation from nine steps to five, including loading a lancet without removing the device cap. The needle remains concealed during loading and use. NanoSense also features TPC motion-control technology, designed to control lancet movement and reduce vibration associated with end-of-stroke impact, alongside nine adjustable depth settings. The product received a 2022 Red Dot Design [...] NanoSense\n\nWhile BGM innovation often focuses on meter accuracy, connectivity and test strip performance, the lancing process is also an important part of the user experience. Every glucose test begins with a finger prick, making the ease of preparing and using a lancing device relevant to daily testing. [...] \"Improving the blood glucose monitoring experience does not always require developing another glucose meter. The lancing process is an important part of everyday testing, and we aim to work with BGM brands to make it simpler through better product integration,\" said a SteriLance Medical representative.\n\nAbout SteriLance Medical",
+    "score": 0.8301815,
+    "raw_content": null,
+    "published_date": "Wed, 18 Nov 2026 02:24:00 GMT",
+    "id": "8cb7ba-00"
+   },
+   {
+    "url": "https://www.mynanosense.com/FAQ",
+    "title": "FAQ - NanoSense",
+    "content": "NanoSense is designed for simplicity, reducing the traditional 9-step lancing process to just 4 easy steps. Its \"one-step\" operation (inserting the lancet",
+    "score": 0.7866228,
+    "raw_content": null,
+    "published_date": null,
+    "id": "7f16d1-01"
+   },
+   {
+    "url": "https://www.linkedin.com/posts/allen-y-435493109_sterilance-nanosense-lancingdevice-activity-7471803386460368896-PPvU",
+    "title": "NANOSense Lancing Device Improves Diabetes Care Experience",
+    "content": "A key innovation of the device is the one-step needle loading and ejecting mechanism. This eliminates the need for repeated cap removal,",
+    "score": 0.32477057,
+    "raw_content": null,
+    "published_date": null,
+    "id": "2ed20c-02"
+   },
+   {
+    "url": "https://www.linkedin.com/posts/sterilance-medical_sterilance-nanosenselancingdevice-medicaldevices-activity-7471139262697156608-zwtr",
+    "title": "NANOSense Lancing Device for Smoother Diabetes Management",
+    "content": "... NANOSense streamlines the entire sampling routine. Users can easily customize the settings to find the optimal balance between comfort and",
+    "score": 0.29380956,
+    "raw_content": null,
+    "published_date": null,
+    "id": "fe0df0-03"
+   },
+   {
+    "url": "https://en.sterilance.com/Insights/Lancing-Devices-for-Repeated-Daily-Use-Features-and-Selection-Tips",
+    "title": "Lancing Devices for Repeated Daily Use: Features and Selection Tips",
+    "content": "Single-hand capability can simplify a familiar routine when preparation, placement, and activation remain controlled. It should be observed",
+    "score": 0.076683804,
+    "raw_content": null,
+    "published_date": null,
+    "id": "ac9c77-04"
+   },
+   {
+    "url": "https://shop.ascensiadiabetes.com/pages/microlet-next-ug-pamphlet",
+    "title": "MICROLET®NEXT Lancing Device User Guide | CONTOUR®",
+    "content": "Do not use the clear AST endcap on your fingertips.\n3. Select a puncture site from a fleshy area on the palm. Avoid veins, moles, bones, and tendons.\n4. Pull back the re-set handle to prepare the lancing device. The release button is raised when the lancing device is primed.\n5. Press the lancing device firmly against the puncture site, then press the release button UNTIL THE DEVICE CLICKS. (If the device does not puncture, reset by repeating Step 4.) [...] 1. Pull back the re-set handle to prepare the lancing device. The release button is raised when the lancing device is primed.\n2. Press the lancing device firmly against the side of the finger and press the release button UNTIL THE DEVICE CLICKS. (\"Click\") (If the device does not puncture, re-set by repeating Step 1.)\n3. Do not take the device away from your finger. Maintain steady pressure until a small, round blood drop forms under the clear endcap. [...] Re-set Handle\n Release Button\n Lancet Ejector\n Lancet Holder\n Lancet — with white band and round protective cap\n Endcap Dial\n Black/White Adjustable Endcap (for fingertip)\n Clear AST Endcap (for palm) — may not be included in all kits. Available on request from Customer Service.\n\n## Prepare the Lancing Device",
+    "score": 0.0527164,
+    "raw_content": null,
+    "published_date": null,
+    "id": "7b494d-05"
+   },
+   {
+    "url": "https://www.onetouch.com/s/article/OT-Lancing-Device-Instructions-For-Use-English",
+    "title": "OneTouch® Lancing Device",
+    "content": "Understanding how to prepare the OneTouch® Lancing Device for use when testing as well as sampling and cleaning instructions.",
+    "score": 0.034815196,
+    "raw_content": null,
+    "published_date": null,
+    "id": "126072-06"
+   },
+   {
+    "url": "https://www.facebook.com/RocheDiabetesCareME/videos/ensure-hygiene-and-comfort-in-your-lancing-routine-change-your-lancet-for-every-/8469925229685200",
+    "title": "300 reactions | Ensure hygiene and comfort in your lancing routine. Change your lancet for every use to prevent infections and maintain sharpness. Avoid sharing devices to keep them clean. Adjust the depth setting on your lancing device for a gentle, precise blood draw. \n\n#Diabetes #DiabetesCare #DiabetesTip #RocheDiabetesCareME | Roche Diabetes Care ME",
+    "content": "system uses advanced algorithms to map your glucose levels in real time and predict changes before they happen. 🧠 AI-Enabled Predictive Features: • ⏱️ Real-Time Data: Glucose readings sent to your smartphone app every 5 minutes. • 📉 30-Minute Prediction: Gives early warnings of upcoming low glucose. • 📊 2-Hour Outlook: Shows clear glucose development and trend directions. • 🌙 7-Hour Bedtime Alert: Predicts night time hypoglycemia risks before you sleep. • 🩸 Hassle-Free Wear: One continuous [...] مرحبًا بكم في سلسة تشبيهات السكري، حيث نبسّط مفاهيم السكري من خلال تشبيهات يومية مألوفة. تشبيه اليوم؟ البوصلة. في البحر، قد تتغير الظروف، لكن البوصلة تساعدك على معرفة اتجاهك حتى عندما تصبح الرحلة غامضة. وإدارة السكري قد تشبه ذلك أحيانًا، خاصة ‏أثناء عدم وضوح مستوى الجلوكوز. يعمل مستشعر أكيو-تشيك سمارت جايد لمراقبة الجلوكوز المستمرة مثل البوصلة في رحلتك مع الجلوكوز، حيث يوضح لك مستواه والاتجاه الذي يسلكه. كما تمنحك ميزات التنبؤ بالذكاء الاصطناعي نظرة إلى ما هو قادم: تنبيه باحتمال انخفاض الجلوكوز [...] One continuous sensor lasts up to 14 days without the need for daily finger pricks. Make the invisible, visible this #WorldDiabetesDay. 💙 Find out more:  #WorldDiabetesDay #WDD2026 #MakeTheInvisibleVisible",
+    "score": 0.023330769,
+    "raw_content": null,
+    "published_date": "Sun, 17 Nov 2024 13:00:00 GMT",
+    "id": "117431-07"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440167",
+    "title": "Integrated Self-Monitoring of Blood Glucose System - PMC - NIH",
+    "content": "The results show that the fully integrated system reduces the number of steps to perform SMBG. The mean decrease is approximately 70% compared with the other",
+    "score": 0.01374232,
+    "raw_content": null,
+    "published_date": null,
+    "id": "caea11-08"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=hu0zf3vwgI4",
+    "title": "How to Use a Lancet Device | Loading a Lancet | Nursing Clinical Skills",
+    "content": "# How to Use a Lancet Device | Loading a Lancet | Nursing Clinical Skills\n## Channel: RegisteredNurseRN (verified)\n5.67M subscribers\n1.3K likes\n\n### Description\n286,790 views\nPosted: 2015-08-12\nThis video demonstrates how to use a lancet device by loading a lancet into the device. In addition, I discuss how to set the lancet device depth settings and what gauge of lancet your should buy.\n\nVisit: [...] [0:45] started I going to go a little bit over these little Lan sets because there are different sizes you can get to use when checking your glucose um generally 30\n[0:53] which is what this Lance head is is good enough to get a good prick on your finger but they also have size like 27\n[1:01] gauge 28 gauge 32 gauge and 33 gauge all this is is that it's a number that\n[1:08] represents the size of the needle now the smaller the number the larger the needle so a 27 gauge is a larger needle [...] [1:41] go now this area right here notice when I push it in I can hit this button right here and it's going to engage disengage\n[1:50] the needle and whenever I do that that means it's going to poke your finger so that's just how that works it's usually always good to see how a mechanism\n[1:57] behind something works because it helps you understand it better so um now let's put our lanet in the device and it has little grooves that's going to line up",
+    "score": 0.009859855,
+    "raw_content": null,
+    "published_date": "Wed, 12 Aug 2015 00:00:00 GMT",
+    "id": "299d62-09"
+   }
+  ],
+  "response_time": 1.63,
+  "usage": {
+   "credits": 1
+  },
+  "request_id": "7cead9d4-3d66-44a2-bf4f-66b3d2436210"
+ }
+}

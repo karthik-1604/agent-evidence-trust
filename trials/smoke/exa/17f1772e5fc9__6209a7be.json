@@ -1,0 +1,225 @@
+{
+ "trial_id": "17f1772e5fc9__exa__6209a7be__smoke",
+ "question_id": "17f1772e5fc9",
+ "vendor": "exa",
+ "config": {
+  "type": "auto",
+  "contents": {
+   "highlights": {
+    "maxCharacters": 500
+   }
+  }
+ },
+ "config_hash": "6209a7be",
+ "run_label": "smoke",
+ "requested_at": "2026-11-18T10:12:40Z",
+ "age_hours": 331.961,
+ "status": "ok",
+ "error": "",
+ "latency_ms": 966.0509830000024,
+ "provider_cost": {
+  "total": 0.007,
+  "search": {
+   "neural": 0.007
+  }
+ },
+ "est_cost_usd": 0.007,
+ "request": {
+  "query": "What is the abstract number for the TuHURA Biosciences poster presentation titled 'Inhibition of the delta opioid receptor (DOR) on myeloid-derived suppressor cells (MDSCs) significantly reduces Cxcl10, Saa3 and Acod1 gene expression'?",
+  "numResults": 10,
+  "type": "auto",
+  "contents": {
+   "highlights": {
+    "maxCharacters": 500
+   }
+  }
+ },
+ "results": [
+  {
+   "rank": 1,
+   "url": "https://ir.tuhurabio.com/news-events/press-releases/detail/54/tuhura-biosciences-announces-three-presentations-at-the-68th-american-society-of-hematology-annual-meeting-and-exposition",
+   "title": "TuHURA Biosciences Announces Three Presentations at the 68th American Society of Hematology Annual Meeting and Exposition :: TuHURA Biosciences, Inc. (HURA)",
+   "snippet": "# TuHURA Biosciences Announces Three Presentations at the 68th American Society of Hematology Annual Meeting and Exposition\n\n November 04, 2026 9:15am EST Download as PDF\n\n...\n\nTAMPA, Fla., Nov. 4, 2026 /PRNewswire/ -- TuHURA Biosciences, Inc. (NASDAQ:HURA) (\"TuHURA\" or the \"Company\"), a Phase 3 immuno-oncology company developing novel therapeutics to overcome resistance to cancer immunotherapy, today announced that it would present three posters on its research on the role of the Delta Opioid Receptor (DOR) in controlling the immunosuppressive capabilities of Myeloid-Derived Suppressor Cells (MDSCs) at the upcoming 68 th American Society of Hematology (ASH) Annual Meeting and Exposition taking place on December 12-15, 2026, in New Orleans, Louisiana.\n\n...\n\nPoster Presentation Details:\n\nAbstract Number: 4725 Title: Inhibition of the delta opioid receptor (DOR) on myeloid-derived suppressor cells (MDSCs) significantly reduces Cxcl10, Saa3 and Acod1 gene expression, representing a single target to modulate MDSC proliferation, migration and immune suppression. Presenter: Dr. Krit Ritthipichai, Director of Immunology Session: 201. Granulocytes, Monocytes, and Macrophages: Poster III Date and Time: Monday, December 14, 2026, 6:00pm to 8:00pm ET Location: MCCNO – Hall F\n\n...\n\n: 4721",
+   "published_date": "2026-11-04T09:15:00.000Z"
+  },
+  {
+   "rank": 2,
+   "url": "https://kalkine.com/news/announcements/tuhura-to-present-3-dor-posters-at-ash-2026",
+   "title": "TuHURA to Present 3 DOR Posters at ASH 2026",
+   "snippet": "- Three posters scheduled: Abstract numbers 4725, 4721, and 4744 will each be presented at the ASH 68th Annual Meeting in New Orleans.\n...\nAbstract 4725, to be presented by Dr. Ritthipichai, covers DOR inhibition on",
+   "published_date": "2026-11-04T14:22:34.000Z"
+  },
+  {
+   "rank": 3,
+   "url": "https://delta.larvol.com/Areas/0101c9623f0f460da9e7a362c416238f/PancreaticCancer/64/2b2cca57505241db8e8f66f8b877b802/Inhibition-of-the-delta-opioid-receptor-DOR-on-myeloidderived-suppressor-cells-MDSCs-significantly-reduces-Cxcl10-Saa3-and-Acod1-gene-expression-representing-a-single-target-to-modulate-MDSC-proliferation-migration-and-immune-suppression/",
+   "title": "Larvol Delta - Inhibition-of-the-delta-opioid-receptor-DOR-on-myeloidderived-suppressor-cells-MDSCs-significantly-reduces-Cxcl10-Saa3-and-Acod1-gene-expression-representing-a-single-target-to-modulate-MDSC-proliferation-migration-and-immune-suppression",
+   "snippet": "Classifying Unknown Primary Tumors Using MSK-TARGET Expression Data (AMP 2026) - Nov 5, 2026 - Abstract #I066; Pres time: Nov 13, 2026; 09:15 AM - 10:15 AM; Location: Expo Hall, Level 4; \"Our composite NCA-KNN model substantiates utility toward",
+   "published_date": null
+  },
+  {
+   "rank": 4,
+   "url": "https://www.prnewswire.com/news-releases/tuhura-biosciences-reports-third-quarter-2026-financial-results-and-provides-a-corporate-update-302938454.html",
+   "title": "TuHURA Biosciences Reports Third Quarter 2026 Financial Results and Provides a Corporate Update",
+   "snippet": "Nov 13, 2026, 07:45 ET\n...\n- Announced three poster presentations at the 68th American Society of Hematology (ASH) Annual Meeting and Exposition taking place December 12-15, 2026, in New Orleans. The posters highlight",
+   "published_date": "2026-11-13T12:45:00.000Z"
+  },
+  {
+   "rank": 5,
+   "url": "https://6ix.com/news/tuhura-biosciences-announces-three-presentations-at-the-68th-american-society-of-hematology-annual-meeting-and-exposition",
+   "title": "TuHURA Biosciences Announces Three Presentations at the 68th American Society of Hematology Annual Meeting and Exposition (NASDAQ:HURA) | 6ix",
+   "snippet": "- Abstract 4725, presented by Dr. Krit Ritthipichai, Director of Immunology, is titled as showing that blocking DOR on MDSCs reduces expression of the genes Cxcl10, Saa3 and Acod1, as a single target to modulate MDSC growth",
+   "published_date": "2026-11-04T14:15:00.000Z"
+  },
+  {
+   "rank": 6,
+   "url": "https://www.prnewswire.com/news-releases/tuhura-biosciences-announces-three-presentations-at-the-68th-american-society-of-hematology-annual-meeting-and-exposition-302929038.html",
+   "title": "TuHURA Biosciences Announces Three Presentations at the 68th ...",
+   "snippet": "Poster Presentation Details:\n\nAbstract Number: 4725 Title: Inhibition of the delta opioid receptor (DOR) on myeloid-derived suppressor cells (MDSCs) significantly reduces Cxcl10, Saa3 and Acod1 gene expression, representing a single target to modulate MDSC proliferation, migration and immune suppression. Presenter: Dr. Krit Ritthipichai, Director of Immunology Session: 201. Granulocytes, Monocytes, and Macrophages: Poster III Date and Time: Monday, December 14, 2026, 6:00pm to 8:00pm ET Location: MCCNO – Hall F",
+   "published_date": "2026-11-04T14:15:00.000Z"
+  },
+  {
+   "rank": 7,
+   "url": "https://ir.tuhurabio.com/news-events/press-releases/detail/41/tuhura-biosciences-reports-fourth-quarter-and-full-year-2025-financial-results-and-provides-a-corporate-update",
+   "title": "TuHURA Biosciences Reports Fourth Quarter and Full Year 2025 Financial Results and Provides a Corporate Update :: TuHURA Biosciences, Inc. (HURA)",
+   "snippet": "Presented data demonstrating the Delta Opioid Receptor (DOR) as a new target in overcoming ... DOR is expressed on tumor-associated Myeloid-Derived Suppressor Cells ( ... genes associated with MDSC induced immunosuppression. Data also presented in the",
+   "published_date": "2026-04-01T07:45:00.000Z"
+  },
+  {
+   "rank": 8,
+   "url": "https://ir.tuhurabio.com/news-events/press-releases/detail/29/tuhura-biosciences-discovery-research-on-targeting-the-delta-opioid-receptor-dor-to-reprogram-myeloid-derived-suppressor-cells-mdscs-selected-for-oral-presentation-at-the-67th-ash-annual-meeting-and-exposition",
+   "title": "TuHURA Biosciences Discovery Research on Targeting the Delta Opioid Receptor (DOR) to Reprogram Myeloid-Derived Suppressor Cells (MDSCs) Selected for Oral Presentation at the 67th ASH Annual Meeting and Exposition :: TuHURA Biosciences, Inc. (HURA)",
+   "snippet": "Opioid Receptor (DOR): A Novel Target for Reprogramming Tumor-Associated Macrophage (TAM ... Cancer Immunotherapies Session: 201. Granulocytes, Monocytes, and Macrophages: Poster I Abstract Number: 2568",
+   "published_date": "2025-11-03T09:01:00.000Z"
+  },
+  {
+   "rank": 9,
+   "url": "https://ir.tuhurabio.com/news-events/press-releases/detail/31/tuhura-biosciences-presents-data-demonstrating-the-delta-opioid-receptor-dor-as-a-new-target-in-overcoming-acquired-resistance-to-immune-checkpoint-inhibitors-at-the-57th-ash-annual-meeting-and-exposition",
+   "title": "TuHURA Biosciences Presents Data Demonstrating the Delta Opioid Receptor (DOR) as a New Target in Overcoming Acquired Resistance to Immune Checkpoint Inhibitors at the 57th ASH Annual Meeting and Exposition :: TuHURA Biosciences, Inc. (HURA)",
+   "snippet": "the poster, entitled: Delta Opioid Receptor (DOR): A Novel Target for Reprogramming Tumor-Associated Macrophage (TAM) Immunosuppressive Phenotype to Overcome Acquired Resistance and Enhance the Effectiveness of Cancer Immunotherapies, Dr.",
+   "published_date": "2025-12-08T07:50:00.000Z"
+  },
+  {
+   "rank": 10,
+   "url": "https://ir.tuhurabio.com/news-events/press-releases/detail/30/tuhura-biosciences-inc-reports-third-quarter-2025-financial-results-and-provides-a-corporate-update",
+   "title": "TuHURA Biosciences, Inc. Reports Third Quarter 2025 Financial Results and Provides a Corporate Update :: TuHURA Biosciences, Inc. (HURA)",
+   "snippet": ")\n- Poster Presentation: Delta Opioid Receptor (DOR): A Novel Target for Reprogramming Tumor-Associated Macrophage (TAM) Immunosuppressive Phenotype to Overcome Acquired Resistance and Enhance the Effectiveness of Cancer Immunotherapies",
+   "published_date": "2025-11-14T07:00:00.000Z"
+  }
+ ],
+ "raw_sha256": "3f5ab6612d483c4368f16fa39a077cab78136363e876be31d756eb99f3d59eb3",
+ "raw": {
+  "requestId": "b50897c7116954d3384ead384b3d88c4",
+  "resolvedSearchType": "",
+  "results": [
+   {
+    "id": "https://ir.tuhurabio.com/news-events/press-releases/detail/54/tuhura-biosciences-announces-three-presentations-at-the-68th-american-society-of-hematology-annual-meeting-and-exposition",
+    "title": "TuHURA Biosciences Announces Three Presentations at the 68th American Society of Hematology Annual Meeting and Exposition :: TuHURA Biosciences, Inc. (HURA)",
+    "url": "https://ir.tuhurabio.com/news-events/press-releases/detail/54/tuhura-biosciences-announces-three-presentations-at-the-68th-american-society-of-hematology-annual-meeting-and-exposition",
+    "publishedDate": "2026-11-04T09:15:00.000Z",
+    "highlights": [
+     "# TuHURA Biosciences Announces Three Presentations at the 68th American Society of Hematology Annual Meeting and Exposition\n\n November 04, 2026 9:15am EST Download as PDF\n\n...\n\nTAMPA, Fla., Nov. 4, 2026 /PRNewswire/ -- TuHURA Biosciences, Inc. (NASDAQ:HURA) (\"TuHURA\" or the \"Company\"), a Phase 3 immuno-oncology company developing novel therapeutics to overcome resistance to cancer immunotherapy, today announced that it would present three posters on its research on the role of the Delta Opioid Receptor (DOR) in controlling the immunosuppressive capabilities of Myeloid-Derived Suppressor Cells (MDSCs) at the upcoming 68 th American Society of Hematology (ASH) Annual Meeting and Exposition taking place on December 12-15, 2026, in New Orleans, Louisiana.\n\n...\n\nPoster Presentation Details:\n\nAbstract Number: 4725 Title: Inhibition of the delta opioid receptor (DOR) on myeloid-derived suppressor cells (MDSCs) significantly reduces Cxcl10, Saa3 and Acod1 gene expression, representing a single target to modulate MDSC proliferation, migration and immune suppression. Presenter: Dr. Krit Ritthipichai, Director of Immunology Session: 201. Granulocytes, Monocytes, and Macrophages: Poster III Date and Time: Monday, December 14, 2026, 6:00pm to 8:00pm ET Location: MCCNO – Hall F\n\n...\n\n: 4721"
+    ],
+    "image": "https://ir.tuhurabio.com/_assets/_484e7448a162d01f7fb5eb0e0f368196/tuhurabio/db/940/8015/social_image_resized.jpg"
+   },
+   {
+    "id": "https://kalkine.com/news/announcements/tuhura-to-present-3-dor-posters-at-ash-2026",
+    "title": "TuHURA to Present 3 DOR Posters at ASH 2026",
+    "url": "https://kalkine.com/news/announcements/tuhura-to-present-3-dor-posters-at-ash-2026",
+    "publishedDate": "2026-11-04T14:22:34.000Z",
+    "author": "Nitish Kishor",
+    "highlights": [
+     "- Three posters scheduled: Abstract numbers 4725, 4721, and 4744 will each be presented at the ASH 68th Annual Meeting in New Orleans.\n...\nAbstract 4725, to be presented by Dr. Ritthipichai, covers DOR inhibition on"
+    ],
+    "image": "https://kalkine.com/featured_image/gallery/xlarge/announcement1_06_04_2026_07_06_33_386361.webp"
+   },
+   {
+    "id": "https://delta.larvol.com/Areas/0101c9623f0f460da9e7a362c416238f/PancreaticCancer/64/2b2cca57505241db8e8f66f8b877b802/Inhibition-of-the-delta-opioid-receptor-DOR-on-myeloidderived-suppressor-cells-MDSCs-significantly-reduces-Cxcl10-Saa3-and-Acod1-gene-expression-representing-a-single-target-to-modulate-MDSC-proliferation-migration-and-immune-suppression/",
+    "title": "Larvol Delta - Inhibition-of-the-delta-opioid-receptor-DOR-on-myeloidderived-suppressor-cells-MDSCs-significantly-reduces-Cxcl10-Saa3-and-Acod1-gene-expression-representing-a-single-target-to-modulate-MDSC-proliferation-migration-and-immune-suppression",
+    "url": "https://delta.larvol.com/Areas/0101c9623f0f460da9e7a362c416238f/PancreaticCancer/64/2b2cca57505241db8e8f66f8b877b802/Inhibition-of-the-delta-opioid-receptor-DOR-on-myeloidderived-suppressor-cells-MDSCs-significantly-reduces-Cxcl10-Saa3-and-Acod1-gene-expression-representing-a-single-target-to-modulate-MDSC-proliferation-migration-and-immune-suppression/",
+    "highlights": [
+     "Classifying Unknown Primary Tumors Using MSK-TARGET Expression Data (AMP 2026) - Nov 5, 2026 - Abstract #I066; Pres time: Nov 13, 2026; 09:15 AM - 10:15 AM; Location: Expo Hall, Level 4; \"Our composite NCA-KNN model substantiates utility toward"
+    ]
+   },
+   {
+    "id": "https://www.prnewswire.com/news-releases/tuhura-biosciences-reports-third-quarter-2026-financial-results-and-provides-a-corporate-update-302938454.html",
+    "title": "TuHURA Biosciences Reports Third Quarter 2026 Financial Results and Provides a Corporate Update",
+    "url": "https://www.prnewswire.com/news-releases/tuhura-biosciences-reports-third-quarter-2026-financial-results-and-provides-a-corporate-update-302938454.html",
+    "publishedDate": "2026-11-13T12:45:00.000Z",
+    "author": "TuHURA Biosciences, Inc.",
+    "highlights": [
+     "Nov 13, 2026, 07:45 ET\n...\n- Announced three poster presentations at the 68th American Society of Hematology (ASH) Annual Meeting and Exposition taking place December 12-15, 2026, in New Orleans. The posters highlight"
+    ],
+    "image": "https://mmx.prnewswire.com/media/MS670142/TuHURA-Biosciences-Logo.jpg?id=OA3076294&p=facebook"
+   },
+   {
+    "id": "https://6ix.com/news/tuhura-biosciences-announces-three-presentations-at-the-68th-american-society-of-hematology-annual-meeting-and-exposition",
+    "title": "TuHURA Biosciences Announces Three Presentations at the 68th American Society of Hematology Annual Meeting and Exposition (NASDAQ:HURA) | 6ix",
+    "url": "https://6ix.com/news/tuhura-biosciences-announces-three-presentations-at-the-68th-american-society-of-hematology-annual-meeting-and-exposition",
+    "publishedDate": "2026-11-04T14:15:00.000Z",
+    "author": "TuHURA Biosciences, Inc.",
+    "highlights": [
+     "- Abstract 4725, presented by Dr. Krit Ritthipichai, Director of Immunology, is titled as showing that blocking DOR on MDSCs reduces expression of the genes Cxcl10, Saa3 and Acod1, as a single target to modulate MDSC growth"
+    ],
+    "image": "https://6ix.com/share/news-release/tuhura-biosciences-announces-three-presentations-at-the-68th-american-society-of-hematology-annual-meeting-and-exposition.jpg?for=link&d=2026-11-04"
+   },
+   {
+    "id": "https://www.prnewswire.com/news-releases/tuhura-biosciences-announces-three-presentations-at-the-68th-american-society-of-hematology-annual-meeting-and-exposition-302929038.html",
+    "title": "TuHURA Biosciences Announces Three Presentations at the 68th ...",
+    "url": "https://www.prnewswire.com/news-releases/tuhura-biosciences-announces-three-presentations-at-the-68th-american-society-of-hematology-annual-meeting-and-exposition-302929038.html",
+    "publishedDate": "2026-11-04T14:15:00.000Z",
+    "author": "TuHURA Biosciences, Inc.",
+    "highlights": [
+     "Poster Presentation Details:\n\nAbstract Number: 4725 Title: Inhibition of the delta opioid receptor (DOR) on myeloid-derived suppressor cells (MDSCs) significantly reduces Cxcl10, Saa3 and Acod1 gene expression, representing a single target to modulate MDSC proliferation, migration and immune suppression. Presenter: Dr. Krit Ritthipichai, Director of Immunology Session: 201. Granulocytes, Monocytes, and Macrophages: Poster III Date and Time: Monday, December 14, 2026, 6:00pm to 8:00pm ET Location: MCCNO – Hall F"
+    ],
+    "image": "https://mmx.prnewswire.com/media/MS670142/TuHURA-Biosciences-Logo.jpg?id=OA3056868&p=facebook"
+   },
+   {
+    "id": "https://ir.tuhurabio.com/news-events/press-releases/detail/41/tuhura-biosciences-reports-fourth-quarter-and-full-year-2025-financial-results-and-provides-a-corporate-update",
+    "title": "TuHURA Biosciences Reports Fourth Quarter and Full Year 2025 Financial Results and Provides a Corporate Update :: TuHURA Biosciences, Inc. (HURA)",
+    "url": "https://ir.tuhurabio.com/news-events/press-releases/detail/41/tuhura-biosciences-reports-fourth-quarter-and-full-year-2025-financial-results-and-provides-a-corporate-update",
+    "publishedDate": "2026-04-01T07:45:00.000Z",
+    "highlights": [
+     "Presented data demonstrating the Delta Opioid Receptor (DOR) as a new target in overcoming ... DOR is expressed on tumor-associated Myeloid-Derived Suppressor Cells ( ... genes associated with MDSC induced immunosuppression. Data also presented in the"
+    ],
+    "image": "https://ir.tuhurabio.com/_assets/_484e7448a162d01f7fb5eb0e0f368196/tuhurabio/db/940/8015/social_image_resized.jpg"
+   },
+   {
+    "id": "https://ir.tuhurabio.com/news-events/press-releases/detail/29/tuhura-biosciences-discovery-research-on-targeting-the-delta-opioid-receptor-dor-to-reprogram-myeloid-derived-suppressor-cells-mdscs-selected-for-oral-presentation-at-the-67th-ash-annual-meeting-and-exposition",
+    "title": "TuHURA Biosciences Discovery Research on Targeting the Delta Opioid Receptor (DOR) to Reprogram Myeloid-Derived Suppressor Cells (MDSCs) Selected for Oral Presentation at the 67th ASH Annual Meeting and Exposition :: TuHURA Biosciences, Inc. (HURA)",
+    "url": "https://ir.tuhurabio.com/news-events/press-releases/detail/29/tuhura-biosciences-discovery-research-on-targeting-the-delta-opioid-receptor-dor-to-reprogram-myeloid-derived-suppressor-cells-mdscs-selected-for-oral-presentation-at-the-67th-ash-annual-meeting-and-exposition",
+    "publishedDate": "2025-11-03T09:01:00.000Z",
+    "highlights": [
+     "Opioid Receptor (DOR): A Novel Target for Reprogramming Tumor-Associated Macrophage (TAM ... Cancer Immunotherapies Session: 201. Granulocytes, Monocytes, and Macrophages: Poster I Abstract Number: 2568"
+    ],
+    "image": "https://ir.tuhurabio.com/_assets/_484e7448a162d01f7fb5eb0e0f368196/tuhurabio/db/940/8015/social_image_resized.jpg"
+   },
+   {
+    "id": "https://ir.tuhurabio.com/news-events/press-releases/detail/31/tuhura-biosciences-presents-data-demonstrating-the-delta-opioid-receptor-dor-as-a-new-target-in-overcoming-acquired-resistance-to-immune-checkpoint-inhibitors-at-the-57th-ash-annual-meeting-and-exposition",
+    "title": "TuHURA Biosciences Presents Data Demonstrating the Delta Opioid Receptor (DOR) as a New Target in Overcoming Acquired Resistance to Immune Checkpoint Inhibitors at the 57th ASH Annual Meeting and Exposition :: TuHURA Biosciences, Inc. (HURA)",
+    "url": "https://ir.tuhurabio.com/news-events/press-releases/detail/31/tuhura-biosciences-presents-data-demonstrating-the-delta-opioid-receptor-dor-as-a-new-target-in-overcoming-acquired-resistance-to-immune-checkpoint-inhibitors-at-the-57th-ash-annual-meeting-and-exposition",
+    "publishedDate": "2025-12-08T07:50:00.000Z",
+    "highlights": [
+     "the poster, entitled: Delta Opioid Receptor (DOR): A Novel Target for Reprogramming Tumor-Associated Macrophage (TAM) Immunosuppressive Phenotype to Overcome Acquired Resistance and Enhance the Effectiveness of Cancer Immunotherapies, Dr."
+    ],
+    "image": "https://ir.tuhurabio.com/_assets/_484e7448a162d01f7fb5eb0e0f368196/tuhurabio/db/940/8015/social_image_resized.jpg"
+   },
+   {
+    "id": "https://ir.tuhurabio.com/news-events/press-releases/detail/30/tuhura-biosciences-inc-reports-third-quarter-2025-financial-results-and-provides-a-corporate-update",
+    "title": "TuHURA Biosciences, Inc. Reports Third Quarter 2025 Financial Results and Provides a Corporate Update :: TuHURA Biosciences, Inc. (HURA)",
+    "url": "https://ir.tuhurabio.com/news-events/press-releases/detail/30/tuhura-biosciences-inc-reports-third-quarter-2025-financial-results-and-provides-a-corporate-update",
+    "publishedDate": "2025-11-14T07:00:00.000Z",
+    "highlights": [
+     ")\n- Poster Presentation: Delta Opioid Receptor (DOR): A Novel Target for Reprogramming Tumor-Associated Macrophage (TAM) Immunosuppressive Phenotype to Overcome Acquired Resistance and Enhance the Effectiveness of Cancer Immunotherapies"
+    ],
+    "image": "https://ir.tuhurabio.com/_assets/_484e7448a162d01f7fb5eb0e0f368196/tuhurabio/db/940/8015/social_image_resized.jpg"
+   }
+  ],
+  "searchTime": 855.6,
+  "costDollars": {
+   "total": 0.007,
+   "search": {
+    "neural": 0.007
+   }
+  }
+ }
+}

@@ -1,0 +1,293 @@
+{
+ "trial_id": "1cd116ed88ff__exa__6209a7be__smoke",
+ "question_id": "1cd116ed88ff",
+ "vendor": "exa",
+ "config": {
+  "type": "auto",
+  "contents": {
+   "highlights": {
+    "maxCharacters": 500
+   }
+  }
+ },
+ "config_hash": "6209a7be",
+ "run_label": "smoke",
+ "requested_at": "2026-11-18T10:12:42Z",
+ "age_hours": 138.812,
+ "status": "ok",
+ "error": "",
+ "latency_ms": 419.1053300000078,
+ "provider_cost": {
+  "total": 0.007,
+  "search": {
+   "neural": 0.007
+  }
+ },
+ "est_cost_usd": 0.007,
+ "request": {
+  "query": "What company did Premium Service Brands recently acquire that will now be offered as a service opportunity for ProLift Garage Doors owners?",
+  "numResults": 10,
+  "type": "auto",
+  "contents": {
+   "highlights": {
+    "maxCharacters": 500
+   }
+  }
+ },
+ "results": [
+  {
+   "rank": 1,
+   "url": "https://www.prnewswire.com/news-releases/prolift-garage-doors-builds-momentum-through-expanded-franchise-opportunities-302938039.html",
+   "title": "ProLift Garage Doors Builds Momentum Through Expanded Franchise Opportunities",
+   "snippet": "Nov 12, 2026, 10:24 ET\n\nCHARLOTTESVILLE, Va., Nov. 12, 2026 /PRNewswire/ -- ProLift Garage Doors, a leading residential garage door repair, maintenance, and replacement franchise and part of the Premium Service Brands (PSB) family, is building momentum as growing franchise interest, expanded service offerings, and continued investment in franchisee support create new opportunities for entrepreneurs in the residential and light commercial spaces.\n\n...\n\nExpanding PSB's Portfolio of Brands\n\nPSB's recent acquisition of Wise Coatings is adding another opportunity for ProLift owners. ProLift already offers customers installation of garage organizational systems, holiday lighting, security and entrance gate maintenance. Now with the addition of Wise Coatings' floor coating, owners have yet another way to serve customers within the garage space. PSB's internal distribution network will also support the brands through bulk purchasing and direct product distribution.\n\n\"Adding Wise Coatings gives our owners another opportunity to stack service concepts within the same customer relationship,\" said Nathan Cowan, President of ProLift Garage Doors. \"We're excited about the ability to bring more services to our customers while leveraging the scale of the PSB platform to create advantages for our franchise owners.\"\n\n...\n\nAbout Wise Coatings:\n\nWISE Coatings provides concrete floor coating and storage solutions for residential, commercial and industrial spaces. The company offers epoxy and polyaspartic floor coating systems for garages, basements, patios, showrooms, warehouses, restaurants and offices, along with custom garage storage solutions. WISE Coatings works with customers throughout the process, from consultation and product selection through professional installation.",
+   "published_date": "2026-11-12T15:24:00.000Z"
+  },
+  {
+   "rank": 2,
+   "url": "https://www.prnewswire.com/news-releases/premium-service-brands-accelerates-growth-expands-national-home-services-platform-with-acquisition-of-wise-coatings-302797042.html",
+   "title": "Premium Service Brands Accelerates Growth, Expands National Home Services Platform with Acquisition of Wise Coatings",
+   "snippet": "Jun 10, 2026, 13:03 ET\n\nCHARLOTTESVILLE, Va., June 10, 2026 /PRNewswire/ -- Premium Service Brands (PSB), a leading franchisor of home service brands across North America, today announced the acquisition of Wise Coatings, one of the nation's premier residential and commercial floor coatings franchise organizations.\n\n\"We are excited to welcome the Wise Coatings team and franchise owners to the Premium Service Brands family.\"\n\n \n\nPremium Service Brands announced the acquisition of Wise Coatings, a fast-growing floor coatings franchise with locations across 20 states. The move expands PSB’s home services platform and strengthens its ability to serve homeowners throughout every stage of homeownership.\n\n...\n\nWise Coatings joins PSB's growing portfolio of service brands, expanding the organization's ability to serve\n\n...\n\nWise Coatings specializes in premium floor coating solutions for residential and commercial applications, including garages, basements, patios, warehouses, showrooms, and other concrete surfaces. With approximately 22 locations across 20 states, the brand has built a strong reputation for delivering durable, high-performance coating systems, exceptional customer experiences, and a proven franchise model.",
+   "published_date": "2026-06-10T17:03:00.000Z"
+  },
+  {
+   "rank": 3,
+   "url": "https://city-review.com/index.php/topics/item/217588-premium-service-brands-acquires-wise-coatings-to-expand-epoxy-flooring-and-multi-brand-franchise-ecosystem",
+   "title": "City Review - Premium Service Brands Acquires Wise Coatings to Expand Epoxy Flooring and Multi-Brand Franchise Ecosystem",
+   "snippet": ", which provides garage door repair and installation services, operates in the very same physical space where epoxy floors are installed. This overlap creates a ... customer already has epoxy flooring and offer Wise Coatings services to those who do not",
+   "published_date": "2026-07-14T17:37:25.000Z"
+  },
+  {
+   "rank": 4,
+   "url": "https://news.apps.myallies.com/article/592960/prolift-garage-doors-expands-franchise-services-and-support-initiatives",
+   "title": "ProLift Garage Doors Expands Franchise Services and Support Initiatives - MyAllies News",
+   "snippet": "by diversifying service offerings and enhancing franchisee support. The brand is leveraging PSB's recent acquisition of Wise Coatings to allow franchisees to offer floor coating services alongside existing garage door repair, organizational systems, and",
+   "published_date": "2026-11-12T15:24:00.000Z"
+  },
+  {
+   "rank": 5,
+   "url": "https://linkedin.com/company/premium-service-brands",
+   "title": "premium service brands",
+   "snippet": "## Acquisitions\n- Acquired Wise Coatings (2026-06-01)\n- Acquired\n...\n-07-13 · 40 reactions] We are pleased to announce a major milestone in Premium ... Brands’ growth strategy: the official acquisition of Wise Coatings! With approximately 22",
+   "published_date": null
+  },
+  {
+   "rank": 6,
+   "url": "https://www.franchising.com/news/20261112_prolift_garage_doors_builds_momentum_through_expanded_franchise_opportuniti.html",
+   "title": "ProLift Garage Doors Builds Momentum Through Expanded Franchise Opportunities",
+   "snippet": "PSB’s recent acquisition of Wise Coatings is adding another opportunity for ProLift owners. ... already offers customers installation of garage organizational systems, holiday lighting, security and entrance gate maintenance. Now with",
+   "published_date": "2026-11-12T00:00:00.000Z"
+  },
+  {
+   "rank": 7,
+   "url": "https://www.prweb.com/releases/Premium_Service_Brands_Launches_Own_the_Home_Program_Positions_Franchise_Owners_to_Dominate_Local_Markets/prweb17693714.htm",
+   "title": "Premium Service Brands Launches \"Own the Home\" Program, Positions Franchise Owners to Dominate Local Markets",
+   "snippet": "The franchisor's newly launched Own the Home Program allows franchisees to expand their investment portfolio across Premium Service Brands' seven franchise brands: 360º Painting, Maid Right, ProLift Garage Doors, Renew Crew, Kitchen Wise, Handyman Pro and",
+   "published_date": "2021-01-28T20:00:00.000Z"
+  },
+  {
+   "rank": 8,
+   "url": "https://www.prnewswire.com/news-releases/premium-service-brands-partners-with-virti-and-mursion-to-create-vr-powered-owner-experience-learning-program-301337253.html",
+   "title": "Premium Service Brands Partners With VIRTI and MURSION To Create VR-Powered Owner Experience Learning Program",
+   "snippet": "Jul 20, 2021, 09:00 ET\n...\nRecently acquiring Renew Crew in January 2020 and Rubbish Works in November 2020, the other brands under the PSB umbrella include 360º Painting, ProLift Garage Doors, Handyman Pro, Maid Right, Rubbish Works and Kitchen Wise.",
+   "published_date": "2021-07-20T13:00:00.000Z"
+  },
+  {
+   "rank": 9,
+   "url": "https://www.franchisewire.com/rubbish-works-junk-removal-franchises-offers-a-simple-to-run-model/",
+   "title": "Premium Service Brands COO Goes Dual-Brand Franchise",
+   "snippet": "- Mary Vinnedge \n- | August 3,\n...\nService Brands, and last summer became a dual-brand franchisee with ownership of Rubbish Works Junk Removal and ProLift Garage Door franchises.\n...\nin 2020, Rubbish Works has grown steadily over the past three years.",
+   "published_date": "2023-08-03T11:30:00.000Z"
+  },
+  {
+   "rank": 10,
+   "url": "https://pitchbook.com/profiles/company/231890-95",
+   "title": "ProLift Garage Doors 2026 Company Profile: Valuation, Investors, Acquisition | PitchBook",
+   "snippet": "## ProLift Garage Doors Acquisitions (1) \n\nProLift Garage Doors’s most recent deal was a Merger/Acquisition with Eames Dock Equipment Sales and Service.\n\n| Company Name |\n...\n| --- |\n| Eames Dock Equipment Sales and Service | | Merger/",
+   "published_date": null
+  }
+ ],
+ "raw_sha256": "2cb5040ca11b21f4fbbe26bee7d35a77e8624f56dea88b6dec161d3094488989",
+ "raw": {
+  "requestId": "c4417b7d74366821d9256ad25a12e7ee",
+  "resolvedSearchType": "",
+  "results": [
+   {
+    "id": "https://www.prnewswire.com/news-releases/prolift-garage-doors-builds-momentum-through-expanded-franchise-opportunities-302938039.html",
+    "title": "ProLift Garage Doors Builds Momentum Through Expanded Franchise Opportunities",
+    "url": "https://www.prnewswire.com/news-releases/prolift-garage-doors-builds-momentum-through-expanded-franchise-opportunities-302938039.html",
+    "publishedDate": "2026-11-12T15:24:00.000Z",
+    "author": "Premium Service Brands",
+    "highlights": [
+     "Nov 12, 2026, 10:24 ET\n\nCHARLOTTESVILLE, Va., Nov. 12, 2026 /PRNewswire/ -- ProLift Garage Doors, a leading residential garage door repair, maintenance, and replacement franchise and part of the Premium Service Brands (PSB) family, is building momentum as growing franchise interest, expanded service offerings, and continued investment in franchisee support create new opportunities for entrepreneurs in the residential and light commercial spaces.\n\n...\n\nExpanding PSB's Portfolio of Brands\n\nPSB's recent acquisition of Wise Coatings is adding another opportunity for ProLift owners. ProLift already offers customers installation of garage organizational systems, holiday lighting, security and entrance gate maintenance. Now with the addition of Wise Coatings' floor coating, owners have yet another way to serve customers within the garage space. PSB's internal distribution network will also support the brands through bulk purchasing and direct product distribution.\n\n\"Adding Wise Coatings gives our owners another opportunity to stack service concepts within the same customer relationship,\" said Nathan Cowan, President of ProLift Garage Doors. \"We're excited about the ability to bring more services to our customers while leveraging the scale of the PSB platform to create advantages for our franchise owners.\"\n\n...\n\nAbout Wise Coatings:\n\nWISE Coatings provides concrete floor coating and storage solutions for residential, commercial and industrial spaces. The company offers epoxy and polyaspartic floor coating systems for garages, basements, patios, showrooms, warehouses, restaurants and offices, along with custom garage storage solutions. WISE Coatings works with customers throughout the process, from consultation and product selection through professional installation."
+    ],
+    "image": "https://mmx.prnewswire.com/media/MS2033881/ProLift-Logo.jpg?id=OA3075467&p=facebook"
+   },
+   {
+    "id": "https://www.prnewswire.com/news-releases/premium-service-brands-accelerates-growth-expands-national-home-services-platform-with-acquisition-of-wise-coatings-302797042.html",
+    "title": "Premium Service Brands Accelerates Growth, Expands National Home Services Platform with Acquisition of Wise Coatings",
+    "url": "https://www.prnewswire.com/news-releases/premium-service-brands-accelerates-growth-expands-national-home-services-platform-with-acquisition-of-wise-coatings-302797042.html",
+    "publishedDate": "2026-06-10T17:03:00.000Z",
+    "author": "Premium Service Brands",
+    "highlights": [
+     "Jun 10, 2026, 13:03 ET\n\nCHARLOTTESVILLE, Va., June 10, 2026 /PRNewswire/ -- Premium Service Brands (PSB), a leading franchisor of home service brands across North America, today announced the acquisition of Wise Coatings, one of the nation's premier residential and commercial floor coatings franchise organizations.\n\n\"We are excited to welcome the Wise Coatings team and franchise owners to the Premium Service Brands family.\"\n\n \n\nPremium Service Brands announced the acquisition of Wise Coatings, a fast-growing floor coatings franchise with locations across 20 states. The move expands PSB’s home services platform and strengthens its ability to serve homeowners throughout every stage of homeownership.\n\n...\n\nWise Coatings joins PSB's growing portfolio of service brands, expanding the organization's ability to serve\n\n...\n\nWise Coatings specializes in premium floor coating solutions for residential and commercial applications, including garages, basements, patios, warehouses, showrooms, and other concrete surfaces. With approximately 22 locations across 20 states, the brand has built a strong reputation for delivering durable, high-performance coating systems, exceptional customer experiences, and a proven franchise model."
+    ],
+    "image": "https://mmx.prnewswire.com/media/MS1861469/Premium_Service_Brands_announced_the_acquisition.jpg?id=OA2696281&p=facebook"
+   },
+   {
+    "id": "https://city-review.com/index.php/topics/item/217588-premium-service-brands-acquires-wise-coatings-to-expand-epoxy-flooring-and-multi-brand-franchise-ecosystem",
+    "title": "City Review - Premium Service Brands Acquires Wise Coatings to Expand Epoxy Flooring and Multi-Brand Franchise Ecosystem",
+    "url": "https://city-review.com/index.php/topics/item/217588-premium-service-brands-acquires-wise-coatings-to-expand-epoxy-flooring-and-multi-brand-franchise-ecosystem",
+    "publishedDate": "2026-07-14T17:37:25.000Z",
+    "author": "Daniel Warren",
+    "highlights": [
+     ", which provides garage door repair and installation services, operates in the very same physical space where epoxy floors are installed. This overlap creates a ... customer already has epoxy flooring and offer Wise Coatings services to those who do not"
+    ]
+   },
+   {
+    "id": "https://news.apps.myallies.com/article/592960/prolift-garage-doors-expands-franchise-services-and-support-initiatives",
+    "title": "ProLift Garage Doors Expands Franchise Services and Support Initiatives - MyAllies News",
+    "url": "https://news.apps.myallies.com/article/592960/prolift-garage-doors-expands-franchise-services-and-support-initiatives",
+    "publishedDate": "2026-11-12T15:24:00.000Z",
+    "author": "Premium Service Brands",
+    "highlights": [
+     "by diversifying service offerings and enhancing franchisee support. The brand is leveraging PSB's recent acquisition of Wise Coatings to allow franchisees to offer floor coating services alongside existing garage door repair, organizational systems, and"
+    ],
+    "image": "https://mmx.prnewswire.com/media/MS2033881/ProLift-Logo.jpg?id=OA3075467&p=facebook"
+   },
+   {
+    "id": "https://exa.ai/library/organization/11klnxkgzqf",
+    "title": "premium service brands",
+    "url": "https://linkedin.com/company/premium-service-brands",
+    "highlights": [
+     "## Acquisitions\n- Acquired Wise Coatings (2026-06-01)\n- Acquired\n...\n-07-13 · 40 reactions] We are pleased to announce a major milestone in Premium ... Brands’ growth strategy: the official acquisition of Wise Coatings! With approximately 22"
+    ],
+    "image": "https://media.licdn.com/dms/image/v2/C4D0BAQH17aZGLSQGAA/company-logo_200_200/company-logo_200_200/0/1645109274602/premium_service_brands_logo?e=2147483647&v=beta&t=hJuJau8iOWlWIF2rkNe-d_uCcd1vWe98upD1kPF35hc",
+    "entities": [
+     {
+      "id": "https://exa.ai/library/organization/11klnxkgzqf",
+      "type": "company",
+      "version": 1,
+      "properties": {
+       "name": "Premium Service Brands",
+       "foundedYear": 2006,
+       "description": "Industry-leading home services franchisor.\n\nPremium Service Brands exists to inspire people to find, embrace, and unleash the power of extraordinary. Visit our website to learn more today.",
+       "workforce": {
+        "total": 84
+       },
+       "headquarters": {
+        "address": "126 Garrett St. Suite J, Suite J, Charlottesville, Virginia 22902, US",
+        "city": "Charlottesville",
+        "postalCode": null,
+        "country": "United States"
+       },
+       "financials": {
+        "revenueAnnual": null,
+        "fundingTotal": null,
+        "fundingLatestRound": {
+         "name": "Private equity",
+         "date": "2021-03-23",
+         "amount": null
+        }
+       },
+       "webTraffic": {
+        "visitsMonthly": 6695,
+        "countryRank": 770729,
+        "avgDurationSeconds": 26,
+        "history": [
+         {
+          "value": 3966,
+          "dateFrom": "2026-04",
+          "dateTo": "2026-04"
+         },
+         {
+          "value": 3170,
+          "dateFrom": "2026-05",
+          "dateTo": "2026-05"
+         },
+         {
+          "value": 1883,
+          "dateFrom": "2026-06",
+          "dateTo": "2026-06"
+         },
+         {
+          "value": 1771,
+          "dateFrom": "2026-07",
+          "dateTo": "2026-07"
+         },
+         {
+          "value": 4659,
+          "dateFrom": "2026-08",
+          "dateTo": "2026-08"
+         },
+         {
+          "value": 6695,
+          "dateFrom": "2026-10",
+          "dateTo": "2026-10"
+         }
+        ]
+       },
+       "research": null
+      }
+     }
+    ]
+   },
+   {
+    "id": "https://www.franchising.com/news/20261112_prolift_garage_doors_builds_momentum_through_expanded_franchise_opportuniti.html",
+    "title": "ProLift Garage Doors Builds Momentum Through Expanded Franchise Opportunities",
+    "url": "https://www.franchising.com/news/20261112_prolift_garage_doors_builds_momentum_through_expanded_franchise_opportuniti.html",
+    "publishedDate": "2026-11-12T00:00:00.000Z",
+    "highlights": [
+     "PSB’s recent acquisition of Wise Coatings is adding another opportunity for ProLift owners. ... already offers customers installation of garage organizational systems, holiday lighting, security and entrance gate maintenance. Now with"
+    ],
+    "image": "https://www.franchising.com/images/social/franchise-news.jpg"
+   },
+   {
+    "id": "https://www.prweb.com/releases/Premium_Service_Brands_Launches_Own_the_Home_Program_Positions_Franchise_Owners_to_Dominate_Local_Markets/prweb17693714.htm",
+    "title": "Premium Service Brands Launches \"Own the Home\" Program, Positions Franchise Owners to Dominate Local Markets",
+    "url": "https://www.prweb.com/releases/Premium_Service_Brands_Launches_Own_the_Home_Program_Positions_Franchise_Owners_to_Dominate_Local_Markets/prweb17693714.htm",
+    "publishedDate": "2021-01-28T20:00:00.000Z",
+    "author": "Premium Service Brands",
+    "highlights": [
+     "The franchisor's newly launched Own the Home Program allows franchisees to expand their investment portfolio across Premium Service Brands' seven franchise brands: 360º Painting, Maid Right, ProLift Garage Doors, Renew Crew, Kitchen Wise, Handyman Pro and"
+    ]
+   },
+   {
+    "id": "https://www.prnewswire.com/news-releases/premium-service-brands-partners-with-virti-and-mursion-to-create-vr-powered-owner-experience-learning-program-301337253.html",
+    "title": "Premium Service Brands Partners With VIRTI and MURSION To Create VR-Powered Owner Experience Learning Program",
+    "url": "https://www.prnewswire.com/news-releases/premium-service-brands-partners-with-virti-and-mursion-to-create-vr-powered-owner-experience-learning-program-301337253.html",
+    "publishedDate": "2021-07-20T13:00:00.000Z",
+    "author": "Premium Service Brands",
+    "highlights": [
+     "Jul 20, 2021, 09:00 ET\n...\nRecently acquiring Renew Crew in January 2020 and Rubbish Works in November 2020, the other brands under the PSB umbrella include 360º Painting, ProLift Garage Doors, Handyman Pro, Maid Right, Rubbish Works and Kitchen Wise."
+    ]
+   },
+   {
+    "id": "https://www.franchisewire.com/rubbish-works-junk-removal-franchises-offers-a-simple-to-run-model/",
+    "title": "Premium Service Brands COO Goes Dual-Brand Franchise",
+    "url": "https://www.franchisewire.com/rubbish-works-junk-removal-franchises-offers-a-simple-to-run-model/",
+    "publishedDate": "2023-08-03T11:30:00.000Z",
+    "author": "Mary Vinnedge",
+    "highlights": [
+     "- Mary Vinnedge \n- | August 3,\n...\nService Brands, and last summer became a dual-brand franchisee with ownership of Rubbish Works Junk Removal and ProLift Garage Door franchises.\n...\nin 2020, Rubbish Works has grown steadily over the past three years."
+    ],
+    "image": "https://www.franchisewire.com/wp-content/uploads/2023/07/Rubbish-Works-840x473.png"
+   },
+   {
+    "id": "https://pitchbook.com/profiles/company/231890-95",
+    "title": "ProLift Garage Doors 2026 Company Profile: Valuation, Investors, Acquisition | PitchBook",
+    "url": "https://pitchbook.com/profiles/company/231890-95",
+    "highlights": [
+     "## ProLift Garage Doors Acquisitions (1) \n\nProLift Garage Doors’s most recent deal was a Merger/Acquisition with Eames Dock Equipment Sales and Service.\n\n| Company Name |\n...\n| --- |\n| Eames Dock Equipment Sales and Service | | Merger/"
+    ],
+    "image": "https://pitchbook.com/img/sm/PitchBook-Profile.jpg?uq=2jSCGVWN"
+   }
+  ],
+  "searchTime": 317.6,
+  "costDollars": {
+   "total": 0.007,
+   "search": {
+    "neural": 0.007
+   }
+  }
+ }
+}

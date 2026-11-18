@@ -1,0 +1,205 @@
+{
+ "trial_id": "17f1772e5fc9__tavily__2989b1ef__smoke",
+ "question_id": "17f1772e5fc9",
+ "vendor": "tavily",
+ "config": {
+  "search_depth": "basic",
+  "topic": "general"
+ },
+ "config_hash": "2989b1ef",
+ "run_label": "smoke",
+ "requested_at": "2026-11-18T10:12:31Z",
+ "age_hours": 331.959,
+ "status": "ok",
+ "error": "",
+ "latency_ms": 1922.4789730000111,
+ "provider_cost": {
+  "credits": 1
+ },
+ "est_cost_usd": 0.008,
+ "request": {
+  "query": "What is the abstract number for the TuHURA Biosciences poster presentation titled 'Inhibition of the delta opioid receptor (DOR) on myeloid-derived suppressor cells (MDSCs) significantly reduces Cxcl10, Saa3 and Acod1 gene expression'?",
+  "max_results": 10,
+  "search_depth": "basic",
+  "topic": "general",
+  "include_answer": false,
+  "include_raw_content": false,
+  "include_published_date": true,
+  "include_usage": true
+ },
+ "results": [
+  {
+   "rank": 1,
+   "url": "https://ir.tuhurabio.com/news-events/press-releases/detail/54/tuhura-biosciences-announces-three-presentations-at-the-68th-american-society-of-hematology-annual-meeting-and-exposition",
+   "title": "TuHURA Biosciences Announces Three Presentations at the 68th American Society of Hematology Annual Meeting and Exposition :: TuHURA Biosciences, Inc. (HURA)",
+   "snippet": "Abstract Number: 4725  \nTitle: Inhibition of the delta opioid receptor (DOR) on myeloid-derived suppressor cells (MDSCs) significantly reduces Cxcl10, Saa3 and Acod1 gene expression, representing a single target to modulate MDSC proliferation, migration and immune suppression.Presenter: Dr. Krit Ritthipichai, Director of Immunology  \nSession: 201. Granulocytes, Monocytes, and Macrophages: Poster III  \nDate and Time: Monday, December 14, 2026, 6:00pm to 8:00pm ET  \nLocation: MCCNO – Hall F [...] Abstract Number: 4744  \nTitle: Delta opioid receptor (DOR) inhibition drives both proenkephalin (PENK) gene expression and met-enkephalin (mENK) protein in tumor-derived myeloid-derived suppressor cells (tMDSC) and bone marrow-derived macrophage subtype 2 (BMDM2): Implications for modulation of immune suppression in cancer and autoimmune disease.  \nPresenter: Dr. Krit Ritthipichai, Director of Immunology  \nSession: 201. Granulocytes, Monocytes, and Macrophages: Poster III [...] Abstract Number: 4721  \nTitle: Delta opioid receptor (DOR) inhibition drives both proenkephalin (PENK) gene expression and met-enkephalin (mENK) protein in tumor-derived myeloid-derived suppressor cells (tMDSC) and bone marrow-derived macrophage subtype 2 (BMDM2): Implications for modulation of immune suppression in cancer and autoimmune disease.Presenter: Dr. Taekyoung Kwak, Lead Scientist, Immunology and Dr. Krit Ritthipichai, Director of Immunology",
+   "published_date": "Wed, 04 Nov 2026 00:00:00 GMT"
+  },
+  {
+   "rank": 2,
+   "url": "https://www.prnewswire.com/news-releases/tuhura-biosciences-announces-three-presentations-at-the-68th-american-society-of-hematology-annual-meeting-and-exposition-302929038.html",
+   "title": "TuHURA Biosciences Announces Three Presentations at the 68th American Society of Hematology Annual Meeting and Exposition",
+   "snippet": "Abstract Number: 4725  \nTitle: Inhibition of the delta opioid receptor (DOR) on myeloid-derived suppressor cells (MDSCs) significantly reduces Cxcl10, Saa3 and Acod1 gene expression, representing a single target to modulate MDSC proliferation, migration and immune suppression.Presenter: Dr. Krit Ritthipichai, Director of Immunology  \nSession: 201. Granulocytes, Monocytes, and Macrophages: Poster III  \nDate and Time: Monday, December 14, 2026, 6:00pm to 8:00pm ET  \nLocation: MCCNO – Hall F [...] Abstract Number: 4744  \nTitle: Delta opioid receptor (DOR) inhibition drives both proenkephalin (PENK) gene expression and met-enkephalin (mENK) protein in tumor-derived myeloid-derived suppressor cells (tMDSC) and bone marrow-derived macrophage subtype 2 (BMDM2): Implications for modulation of immune suppression in cancer and autoimmune disease.  \nPresenter: Dr. Krit Ritthipichai, Director of Immunology  \nSession: 201. Granulocytes, Monocytes, and Macrophages: Poster III [...] Abstract Number: 4721  \nTitle: Delta opioid receptor (DOR) inhibition drives both proenkephalin (PENK) gene expression and met-enkephalin (mENK) protein in tumor-derived myeloid-derived suppressor cells (tMDSC) and bone marrow-derived macrophage subtype 2 (BMDM2): Implications for modulation of immune suppression in cancer and autoimmune disease.Presenter: Dr. Taekyoung Kwak, Lead Scientist, Immunology and Dr. Krit Ritthipichai, Director of Immunology",
+   "published_date": "Wed, 04 Nov 2026 14:15:46 GMT"
+  },
+  {
+   "rank": 3,
+   "url": "https://finance.yahoo.com/news/tuhura-biosciences-presents-data-demonstrating-125000955.html",
+   "title": "TuHURA Biosciences Presents Data Demonstrating the Delta Opioid Receptor (DOR) as a New Target in Overcoming Acquired Resistance to Immune Checkpoint Inhibitors at the 57th ASH Annual Meeting and Exposition",
+   "snippet": "Oral Presentation highlighted new scientific evidence that DOR is expressed on tumor-associated Myeloid-Derived Suppressor Cells (MDSCs), and its inhibition decreases immune suppressing capabilities of MDSCs by downregulating expression of multiple genes associated with MDSC induced immunosuppression [...] In the oral presentation, entitled: Delta Opioid Receptor (DOR) Expression on Myeloid-Derived Suppressor Cells (MDSCs) Represents a Novel Target to Overcome Resistance to Immune Checkpoint Inhibitors (ICIs), Dr. Michael Turner, Vice President Immunology at TuHURA Biosciences presented updated data validating DOR expression on MDSCs and further showing that the pharmacological antagonism of DOR reduced the suppressive activity of MDSCs. MDSCs are a heterogeneous population of immature myeloid [...] of immature myeloid cells that contribute to creating an immunosuppressive tumor microenvironment (TME) by suppressing anti-tumor immune responses. The study showed that antagonism of the DOR with a specific inhibitor modulated a variety of direct and indirect MDSC-mediated immunosuppressive factors and reversed T cell suppression, suggesting the DOR may be a novel target to reprogram MDSC induced immunosuppression in the TME.",
+   "published_date": "Mon, 08 Dec 2025 12:50:00 GMT"
+  },
+  {
+   "rank": 4,
+   "url": "https://www.prnewswire.com/news-releases/tuhura-biosciences-discovery-research-on-targeting-the-delta-opioid-receptor-dor-to-reprogram-myeloid-derived-suppressor-cells-mdscs-selected-for-oral-presentation-at-the-67th-ash-annual-meeting-and-exposition-302602298.html",
+   "title": "TuHURA Biosciences Discovery Research on Targeting the Delta Opioid Receptor (DOR) to Reprogram Myeloid-Derived Suppressor Cells (MDSCs) Selected for Oral Presentation at the 67th ASH Annual Meeting and Exposition",
+   "snippet": "Title: Delta opioid receptor signaling modulates myeloid suppression in Myelodysplastic Syndromes   \nSession: 636. Myelodysplastic Syndromes: Basic and Translational: Poster II   \nAbstract Number: 15332   \nPresenter: Erika Eksioglu, M.D., Department of Immunology, Moffitt Cancer Center   \nDate and Time: December 7, 2025, from 6:00 – 8:00 PM ET   \nLocation: West Halls B3-B4 – OCCC [...] Oral Presentation Details:\n\nTitle: Delta Opioid Receptor (DOR) Expression on Myeloid-Derived Suppressor Cells (MDSCs) Represents a Novel Target to Overcome Resistance to Immune Checkpoint Inhibitors (ICIs)   \nSession: 201. Granulocytes, Monocytes, and Macrophages: New findings in neutropenia and myelopoiesis   \nAbstract Number: 14322   \nPresenter: Mike Turner, Ph.D. Vice President Immunology   \nDate and Time: December 7, 2025, from 5:15 – 5:30 PM ET   \nLocation: W314 – OCC [...] Title: Delta Opioid Receptor (DOR): A Novel Target for Reprogramming Tumor-Associated Macrophage (TAM) Immunosuppressive Phenotype to Overcome Acquired Resistance and Enhance the Effectiveness of Cancer Immunotherapies   \nSession: 201. Granulocytes, Monocytes, and Macrophages: Poster I   \nAbstract Number: 2568   \nPresenter: Krit Ritthipichai, D.V.M., Ph.D., Director of Immunology, TuHURA Biosciences   \nDate and Time: December 6, 2025, from 5:30 – 7:30 PM ET   \nLocation: West Halls B3-B4 – OCCC",
+   "published_date": "Mon, 03 Nov 2025 14:44:40 GMT"
+  },
+  {
+   "rank": 5,
+   "url": "https://tuhurabio.com/dor",
+   "title": "DOR Technology - TuHURA",
+   "snippet": "As a previously unrecognized target to reprogram tumor associated MDSCs immunosuppressive functions on the tumor microenvironment, developing non-immunogenic peptidomimetic antagonists or small molecule antagonists with high specificity and avidity for the Delta Opioid Receptor represents a novel approach to reprograming MDSC functionality to overcome acquired resistance to checkpoint inhibitors and other cancer immunotherapies. [...] Inhibiting and reprograming MDSC function represents a promising novel approach to overcome MDSC-induced tumor microenvironment immunosuppression and acquired resistance to cancer immunotherapies.\n\n# Delta Opioid Receptor (DOR) inhibitors: bi-specific, bi-functional antibody peptide or drug conjugates (APC, ADCs) [...] TuHURA, along with scientists at the Moffitt Cancer Center, are the first to describe the high differential expression of the Delta Opioid Receptor on tumor-associated MDSCs compared to bone marrow (BM) or spleen derived MDSCs in murine tumor bearing models.",
+   "published_date": null
+  },
+  {
+   "rank": 6,
+   "url": "https://www.marketscreener.com/news/tuhura-biosciences-presents-data-demonstrating-the-delta-opioid-receptor-as-a-new-target-in-overcomi-ce7d51d2d88bf12d",
+   "title": "TuHURA Biosciences Presents Data Demonstrating the Delta ...",
+   "snippet": "The study showed that antagonism of the DOR with a specific inhibitor modulated a variety of direct and indirect MDSC-mediated immunosuppressive",
+   "published_date": null
+  },
+  {
+   "rank": 7,
+   "url": "https://jglobal.jst.go.jp/en/detail?JGLOBAL_ID=202602291290258640",
+   "title": "Delta opioid receptor (DOR) expression on myeloid-derived ...",
+   "snippet": "Reference number：26A0246173 Delta opioid receptor (DOR) expression on myeloid-derived suppressor cells (MDSCs) represents a novel target",
+   "published_date": null
+  },
+  {
+   "rank": 8,
+   "url": "https://scr.zacks.com/news/news-details/2025/HURA-Focus-on-the-Delta-Opioid-Receptor-article/default.aspx",
+   "title": "HURA: Focus on the Delta Opioid Receptor",
+   "snippet": "The poster presented data showing that DOR is highly expressed on tumor-infiltrating myeloid cells, particularly TAMs.",
+   "published_date": null
+  },
+  {
+   "rank": 9,
+   "url": "https://ir.tuhurabio.com/_assets/_0be24dfcc7889479aebfead638860be5/tuhurabio/news/2025-11-03_TuHURA_Biosciences_Discovery_Research_on_29.pdf",
+   "title": "TuHURA Biosciences Discovery Research",
+   "snippet": "Abstract Number: 14322 Presenter: Mike Turner, Ph.D. , 2025, from 5:30. Abstract Number: 15332 Presenter: its Delta Opioid Receptor technology",
+   "published_date": null
+  },
+  {
+   "rank": 10,
+   "url": "https://tavily.com/knowledge/company/EhwfIKizcra4",
+   "title": "TuHURA Biosciences",
+   "snippet": "# TuHURA Biosciences\nID: EhwfIKizcra4\nWebsite: www.tuhurabio.com\nLegal name: TuHURA Biosciences, Inc.\nHeadquarters: Tampa, FL, United States\nLinkedIn: www.linkedin.com/company/tuhura · 582 followers\nIndustry: Biotechnology Research\nCompany type: Privately Held\nBusiness model: B2B\nSaaS: no\nSocial profiles: www.facebook.com/tuhurabiosciences, www.twitter.com/tuhurabio, www.crunchbase.com/organization/tuhura-biosciences\nEmail: info@tuhurabio.com, monique@gilmartinir.com [...] Phone: +1 813-875-6600, 646-917-6691, 813-875-6600\nDescription: TuHURA is a company that specializes in the development and production of immune fx (ifx), bi-specific immune modulating antibody drug conjugates (adcs), scientific publications, pipeline, clinical studies, investors, press releases, events, and corporate governance. [...] ## Products and services\nBusiness areas: Immunotherapy, Cancer Immunotherapy, Personalized Cancer Vaccines, Antibody Drug Conjugates\nProducts: Personalized Cancer Vaccines, pDNA Vaccine Technology, mRNA Vaccine Technology, Bi-Functional Antibody Drug Conjugates",
+   "published_date": null
+  }
+ ],
+ "raw_sha256": "c45406fb44f6f94e858c44b65585b7933adcae0f5718b50e71730f6e253765a0",
+ "raw": {
+  "query": "What is the abstract number for the TuHURA Biosciences poster presentation titled 'Inhibition of the delta opioid receptor (DOR) on myeloid-derived suppressor cells (MDSCs) significantly reduces Cxcl10, Saa3 and Acod1 gene expression'?",
+  "follow_up_questions": null,
+  "answer": null,
+  "images": [],
+  "results": [
+   {
+    "url": "https://ir.tuhurabio.com/news-events/press-releases/detail/54/tuhura-biosciences-announces-three-presentations-at-the-68th-american-society-of-hematology-annual-meeting-and-exposition",
+    "title": "TuHURA Biosciences Announces Three Presentations at the 68th American Society of Hematology Annual Meeting and Exposition :: TuHURA Biosciences, Inc. (HURA)",
+    "content": "Abstract Number: 4725  \nTitle: Inhibition of the delta opioid receptor (DOR) on myeloid-derived suppressor cells (MDSCs) significantly reduces Cxcl10, Saa3 and Acod1 gene expression, representing a single target to modulate MDSC proliferation, migration and immune suppression.Presenter: Dr. Krit Ritthipichai, Director of Immunology  \nSession: 201. Granulocytes, Monocytes, and Macrophages: Poster III  \nDate and Time: Monday, December 14, 2026, 6:00pm to 8:00pm ET  \nLocation: MCCNO – Hall F [...] Abstract Number: 4744  \nTitle: Delta opioid receptor (DOR) inhibition drives both proenkephalin (PENK) gene expression and met-enkephalin (mENK) protein in tumor-derived myeloid-derived suppressor cells (tMDSC) and bone marrow-derived macrophage subtype 2 (BMDM2): Implications for modulation of immune suppression in cancer and autoimmune disease.  \nPresenter: Dr. Krit Ritthipichai, Director of Immunology  \nSession: 201. Granulocytes, Monocytes, and Macrophages: Poster III [...] Abstract Number: 4721  \nTitle: Delta opioid receptor (DOR) inhibition drives both proenkephalin (PENK) gene expression and met-enkephalin (mENK) protein in tumor-derived myeloid-derived suppressor cells (tMDSC) and bone marrow-derived macrophage subtype 2 (BMDM2): Implications for modulation of immune suppression in cancer and autoimmune disease.Presenter: Dr. Taekyoung Kwak, Lead Scientist, Immunology and Dr. Krit Ritthipichai, Director of Immunology",
+    "score": 0.7331653,
+    "raw_content": null,
+    "published_date": "Wed, 04 Nov 2026 00:00:00 GMT",
+    "id": "3394f7-00"
+   },
+   {
+    "url": "https://www.prnewswire.com/news-releases/tuhura-biosciences-announces-three-presentations-at-the-68th-american-society-of-hematology-annual-meeting-and-exposition-302929038.html",
+    "title": "TuHURA Biosciences Announces Three Presentations at the 68th American Society of Hematology Annual Meeting and Exposition",
+    "content": "Abstract Number: 4725  \nTitle: Inhibition of the delta opioid receptor (DOR) on myeloid-derived suppressor cells (MDSCs) significantly reduces Cxcl10, Saa3 and Acod1 gene expression, representing a single target to modulate MDSC proliferation, migration and immune suppression.Presenter: Dr. Krit Ritthipichai, Director of Immunology  \nSession: 201. Granulocytes, Monocytes, and Macrophages: Poster III  \nDate and Time: Monday, December 14, 2026, 6:00pm to 8:00pm ET  \nLocation: MCCNO – Hall F [...] Abstract Number: 4744  \nTitle: Delta opioid receptor (DOR) inhibition drives both proenkephalin (PENK) gene expression and met-enkephalin (mENK) protein in tumor-derived myeloid-derived suppressor cells (tMDSC) and bone marrow-derived macrophage subtype 2 (BMDM2): Implications for modulation of immune suppression in cancer and autoimmune disease.  \nPresenter: Dr. Krit Ritthipichai, Director of Immunology  \nSession: 201. Granulocytes, Monocytes, and Macrophages: Poster III [...] Abstract Number: 4721  \nTitle: Delta opioid receptor (DOR) inhibition drives both proenkephalin (PENK) gene expression and met-enkephalin (mENK) protein in tumor-derived myeloid-derived suppressor cells (tMDSC) and bone marrow-derived macrophage subtype 2 (BMDM2): Implications for modulation of immune suppression in cancer and autoimmune disease.Presenter: Dr. Taekyoung Kwak, Lead Scientist, Immunology and Dr. Krit Ritthipichai, Director of Immunology",
+    "score": 0.7210562,
+    "raw_content": null,
+    "published_date": "Wed, 04 Nov 2026 14:15:46 GMT",
+    "id": "69d266-01"
+   },
+   {
+    "url": "https://finance.yahoo.com/news/tuhura-biosciences-presents-data-demonstrating-125000955.html",
+    "title": "TuHURA Biosciences Presents Data Demonstrating the Delta Opioid Receptor (DOR) as a New Target in Overcoming Acquired Resistance to Immune Checkpoint Inhibitors at the 57th ASH Annual Meeting and Exposition",
+    "score": 0.46044055,
+    "content": "Oral Presentation highlighted new scientific evidence that DOR is expressed on tumor-associated Myeloid-Derived Suppressor Cells (MDSCs), and its inhibition decreases immune suppressing capabilities of MDSCs by downregulating expression of multiple genes associated with MDSC induced immunosuppression [...] In the oral presentation, entitled: Delta Opioid Receptor (DOR) Expression on Myeloid-Derived Suppressor Cells (MDSCs) Represents a Novel Target to Overcome Resistance to Immune Checkpoint Inhibitors (ICIs), Dr. Michael Turner, Vice President Immunology at TuHURA Biosciences presented updated data validating DOR expression on MDSCs and further showing that the pharmacological antagonism of DOR reduced the suppressive activity of MDSCs. MDSCs are a heterogeneous population of immature myeloid [...] of immature myeloid cells that contribute to creating an immunosuppressive tumor microenvironment (TME) by suppressing anti-tumor immune responses. The study showed that antagonism of the DOR with a specific inhibitor modulated a variety of direct and indirect MDSC-mediated immunosuppressive factors and reversed T cell suppression, suggesting the DOR may be a novel target to reprogram MDSC induced immunosuppression in the TME.",
+    "raw_content": null,
+    "published_date": "Mon, 08 Dec 2025 12:50:00 GMT",
+    "id": "38a4f9-02"
+   },
+   {
+    "url": "https://www.prnewswire.com/news-releases/tuhura-biosciences-discovery-research-on-targeting-the-delta-opioid-receptor-dor-to-reprogram-myeloid-derived-suppressor-cells-mdscs-selected-for-oral-presentation-at-the-67th-ash-annual-meeting-and-exposition-302602298.html",
+    "title": "TuHURA Biosciences Discovery Research on Targeting the Delta Opioid Receptor (DOR) to Reprogram Myeloid-Derived Suppressor Cells (MDSCs) Selected for Oral Presentation at the 67th ASH Annual Meeting and Exposition",
+    "content": "Title: Delta opioid receptor signaling modulates myeloid suppression in Myelodysplastic Syndromes   \nSession: 636. Myelodysplastic Syndromes: Basic and Translational: Poster II   \nAbstract Number: 15332   \nPresenter: Erika Eksioglu, M.D., Department of Immunology, Moffitt Cancer Center   \nDate and Time: December 7, 2025, from 6:00 – 8:00 PM ET   \nLocation: West Halls B3-B4 – OCCC [...] Oral Presentation Details:\n\nTitle: Delta Opioid Receptor (DOR) Expression on Myeloid-Derived Suppressor Cells (MDSCs) Represents a Novel Target to Overcome Resistance to Immune Checkpoint Inhibitors (ICIs)   \nSession: 201. Granulocytes, Monocytes, and Macrophages: New findings in neutropenia and myelopoiesis   \nAbstract Number: 14322   \nPresenter: Mike Turner, Ph.D. Vice President Immunology   \nDate and Time: December 7, 2025, from 5:15 – 5:30 PM ET   \nLocation: W314 – OCC [...] Title: Delta Opioid Receptor (DOR): A Novel Target for Reprogramming Tumor-Associated Macrophage (TAM) Immunosuppressive Phenotype to Overcome Acquired Resistance and Enhance the Effectiveness of Cancer Immunotherapies   \nSession: 201. Granulocytes, Monocytes, and Macrophages: Poster I   \nAbstract Number: 2568   \nPresenter: Krit Ritthipichai, D.V.M., Ph.D., Director of Immunology, TuHURA Biosciences   \nDate and Time: December 6, 2025, from 5:30 – 7:30 PM ET   \nLocation: West Halls B3-B4 – OCCC",
+    "score": 0.43662205,
+    "raw_content": null,
+    "published_date": "Mon, 03 Nov 2025 14:44:40 GMT",
+    "id": "6a331e-03"
+   },
+   {
+    "url": "https://tuhurabio.com/dor",
+    "title": "DOR Technology - TuHURA",
+    "content": "As a previously unrecognized target to reprogram tumor associated MDSCs immunosuppressive functions on the tumor microenvironment, developing non-immunogenic peptidomimetic antagonists or small molecule antagonists with high specificity and avidity for the Delta Opioid Receptor represents a novel approach to reprograming MDSC functionality to overcome acquired resistance to checkpoint inhibitors and other cancer immunotherapies. [...] Inhibiting and reprograming MDSC function represents a promising novel approach to overcome MDSC-induced tumor microenvironment immunosuppression and acquired resistance to cancer immunotherapies.\n\n# Delta Opioid Receptor (DOR) inhibitors: bi-specific, bi-functional antibody peptide or drug conjugates (APC, ADCs) [...] TuHURA, along with scientists at the Moffitt Cancer Center, are the first to describe the high differential expression of the Delta Opioid Receptor on tumor-associated MDSCs compared to bone marrow (BM) or spleen derived MDSCs in murine tumor bearing models.",
+    "score": 0.34687307,
+    "raw_content": null,
+    "published_date": null,
+    "id": "7a854d-04"
+   },
+   {
+    "url": "https://www.marketscreener.com/news/tuhura-biosciences-presents-data-demonstrating-the-delta-opioid-receptor-as-a-new-target-in-overcomi-ce7d51d2d88bf12d",
+    "title": "TuHURA Biosciences Presents Data Demonstrating the Delta ...",
+    "content": "The study showed that antagonism of the DOR with a specific inhibitor modulated a variety of direct and indirect MDSC-mediated immunosuppressive",
+    "score": 0.3280987,
+    "raw_content": null,
+    "published_date": null,
+    "id": "aac934-05"
+   },
+   {
+    "url": "https://jglobal.jst.go.jp/en/detail?JGLOBAL_ID=202602291290258640",
+    "title": "Delta opioid receptor (DOR) expression on myeloid-derived ...",
+    "content": "Reference number：26A0246173 Delta opioid receptor (DOR) expression on myeloid-derived suppressor cells (MDSCs) represents a novel target",
+    "score": 0.2934045,
+    "raw_content": null,
+    "published_date": null,
+    "id": "289a3a-06"
+   },
+   {
+    "url": "https://scr.zacks.com/news/news-details/2025/HURA-Focus-on-the-Delta-Opioid-Receptor-article/default.aspx",
+    "title": "HURA: Focus on the Delta Opioid Receptor",
+    "content": "The poster presented data showing that DOR is highly expressed on tumor-infiltrating myeloid cells, particularly TAMs.",
+    "score": 0.29047745,
+    "raw_content": null,
+    "published_date": null,
+    "id": "c63eb9-07"
+   },
+   {
+    "url": "https://ir.tuhurabio.com/_assets/_0be24dfcc7889479aebfead638860be5/tuhurabio/news/2025-11-03_TuHURA_Biosciences_Discovery_Research_on_29.pdf",
+    "title": "TuHURA Biosciences Discovery Research",
+    "content": "Abstract Number: 14322 Presenter: Mike Turner, Ph.D. , 2025, from 5:30. Abstract Number: 15332 Presenter: its Delta Opioid Receptor technology",
+    "score": 0.27192786,
+    "raw_content": null,
+    "published_date": null,
+    "id": "d815e3-08"
+   },
+   {
+    "url": "https://tavily.com/knowledge/company/EhwfIKizcra4",
+    "title": "TuHURA Biosciences",
+    "content": "# TuHURA Biosciences\nID: EhwfIKizcra4\nWebsite: www.tuhurabio.com\nLegal name: TuHURA Biosciences, Inc.\nHeadquarters: Tampa, FL, United States\nLinkedIn: www.linkedin.com/company/tuhura · 582 followers\nIndustry: Biotechnology Research\nCompany type: Privately Held\nBusiness model: B2B\nSaaS: no\nSocial profiles: www.facebook.com/tuhurabiosciences, www.twitter.com/tuhurabio, www.crunchbase.com/organization/tuhura-biosciences\nEmail: info@tuhurabio.com, monique@gilmartinir.com [...] Phone: +1 813-875-6600, 646-917-6691, 813-875-6600\nDescription: TuHURA is a company that specializes in the development and production of immune fx (ifx), bi-specific immune modulating antibody drug conjugates (adcs), scientific publications, pipeline, clinical studies, investors, press releases, events, and corporate governance. [...] ## Products and services\nBusiness areas: Immunotherapy, Cancer Immunotherapy, Personalized Cancer Vaccines, Antibody Drug Conjugates\nProducts: Personalized Cancer Vaccines, pDNA Vaccine Technology, mRNA Vaccine Technology, Bi-Functional Antibody Drug Conjugates",
+    "score": 0.046033904,
+    "raw_content": null,
+    "id": "d8c027-09"
+   }
+  ],
+  "response_time": 1.81,
+  "usage": {
+   "credits": 1
+  },
+  "request_id": "57fa44d9-bbb0-48bd-a819-34802a0f0fbf"
+ }
+}

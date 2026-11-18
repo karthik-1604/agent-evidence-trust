@@ -1,0 +1,202 @@
+{
+ "trial_id": "1cd116ed88ff__tavily__2989b1ef__smoke",
+ "question_id": "1cd116ed88ff",
+ "vendor": "tavily",
+ "config": {
+  "search_depth": "basic",
+  "topic": "general"
+ },
+ "config_hash": "2989b1ef",
+ "run_label": "smoke",
+ "requested_at": "2026-11-18T10:12:34Z",
+ "age_hours": 138.81,
+ "status": "ok",
+ "error": "",
+ "latency_ms": 2349.475714999997,
+ "provider_cost": {
+  "credits": 1
+ },
+ "est_cost_usd": 0.008,
+ "request": {
+  "query": "What company did Premium Service Brands recently acquire that will now be offered as a service opportunity for ProLift Garage Doors owners?",
+  "max_results": 10,
+  "search_depth": "basic",
+  "topic": "general",
+  "include_answer": false,
+  "include_raw_content": false,
+  "include_published_date": true,
+  "include_usage": true
+ },
+ "results": [
+  {
+   "rank": 1,
+   "url": "https://finance.yahoo.com/small-business/articles/prolift-garage-doors-builds-momentum-152400536.html",
+   "title": "ProLift Garage Doors Builds Momentum Through Expanded Franchise Opportunities",
+   "snippet": "PSB's recent acquisition of Wise Coatings is adding another opportunity for ProLift owners. ProLift already offers customers installation of garage organizational systems, holiday lighting, security and entrance gate maintenance. Now with the addition of Wise Coatings' floor coating, owners have yet another way to serve customers within the garage space. PSB's internal distribution network will also support the brands through bulk purchasing and direct product distribution. [...] CHARLOTTESVILLE, Va., Nov. 12, 2026 /PRNewswire/ -- ProLift Garage Doors, a leading residential garage door repair, maintenance, and replacement franchise and part of the Premium Service Brands (PSB) family, is building momentum as growing franchise interest, expanded service offerings, and continued investment in franchisee support create new opportunities for entrepreneurs in the residential and light commercial spaces.\n\nProLift Garage Doors Logo\n\nProLift Garage Doors Logo [...] Premium Service Brands (PSB) is a leading franchisor of home service brands, including 360° Painting, ProLift Garage Doors, Maid Right, Kitchen Wise | Closet Wise, Window Gang, Rubbish Works, The Grout Medic, House Doctors, RooterMan, and Wise Coatings. Founded on the principles of exceptional support and training for franchise owners, PSB is dedicated to helping entrepreneurs achieve their dreams and build successful businesses. For more information, visit www.premiumservicebrands.com.",
+   "published_date": null
+  },
+  {
+   "rank": 2,
+   "url": "https://www.franchising.com/news/20261112_prolift_garage_doors_builds_momentum_through_expanded_franchise_opportuniti.html",
+   "title": "ProLift Garage Doors Builds Momentum Through Expanded Franchise Opportunities",
+   "snippet": "PSB’s recent acquisition of Wise Coatings is adding another opportunity for ProLift owners. ProLift already offers customers installation of garage organizational systems, holiday lighting, security and entrance gate maintenance. Now with the addition of Wise Coatings’ floor coating, owners have yet another way to serve customers within the garage space. PSB’s internal distribution network will also support the brands through bulk purchasing and direct product distribution. [...] “Adding Wise Coatings gives our owners another opportunity to stack service concepts within the same customer relationship,” said Nathan Cowan, President of ProLift Garage Doors. “We’re excited about the ability to bring more services to our customers while leveraging the scale of the PSB platform to create advantages for our franchise owners.” [...] “There is still significant whitespace for a national garage door brand, and we see a tremendous opportunity ahead,” said Roxanne Conrad, Chief Operating Officer of Premium Service Brands. “Our focus is on giving entrepreneurs the tools, services, and support they need to build strong businesses in their communities while continuing to make ProLift stand out in the market.”\n\nSOURCE ProLift Garage Doors\n\n###\n\n|  |\n\n|  |\n\n﻿\n\nWienerschnitzel\n\n|  |  |\n --- |\n| ADVERTISE | SPONSORED CONTENT |",
+   "published_date": null
+  },
+  {
+   "rank": 3,
+   "url": "https://www.morningstar.com/news/pr-newswire/20261112cl96499/prolift-garage-doors-builds-momentum-through-expanded-franchise-opportunities",
+   "title": "ProLift Garage Doors Builds Momentum Through Expanded Franchise Opportunities | Morningstar",
+   "snippet": "PSB's recent acquisition of Wise Coatings is adding another opportunity for ProLift owners. ProLift already offers customers installation of garage organizational systems, holiday lighting, security and entrance gate maintenance. Now with the addition of Wise Coatings' floor coating, owners have yet another way to serve customers within the garage space. PSB's internal distribution network will also support the brands through bulk purchasing and direct product distribution. [...] CHARLOTTESVILLE, Va., Nov. 12, 2026 /PRNewswire/ -- ProLift Garage Doors, a leading residential garage door repair, maintenance, and replacement franchise and part of the Premium Service Brands (PSB) family, is building momentum as growing franchise interest, expanded service offerings, and continued investment in franchisee support create new opportunities for entrepreneurs in the residential and light commercial spaces.\n\nA Rapidly Expanding Industry [...] Premium Service Brands (PSB) is a leading franchisor of home service brands, including 360° Painting, ProLift Garage Doors, Maid Right, Kitchen Wise | Closet Wise, Window Gang, Rubbish Works, The Grout Medic, House Doctors, RooterMan, and Wise Coatings. Founded on the principles of exceptional support and training for franchise owners, PSB is dedicated to helping entrepreneurs achieve their dreams and build successful businesses. For more information, visit www.premiumservicebrands.com.",
+   "published_date": "Thu, 12 Nov 2026 15:24:00 GMT"
+  },
+  {
+   "rank": 4,
+   "url": "https://www.linkedin.com/posts/mark-milburn-49174b145_prolift-garage-doors-builds-momentum-through-activity-7526683020372901889-2iZ6",
+   "title": "ProLift Garage Doors Builds Momentum Through Expanded Franchise Opportunities - FranchisePressReleases.com | Franchise PR, Opportunities & Resources | Mark Milburn",
+   "snippet": "There's a lot happening at ProLift Garage Doors, and I think entrepreneurs exploring the home services industry should take notice. ProLift is building momentum by expanding the ways its franchise owners can serve customers, grow their businesses, and benefit from being part of the Premium Service Brands family. One exciting development is the addition of Wise Coatings Franchises to the PSB portfolio. It creates another opportunity for ProLift owners to offer garage floor coatings alongside [...] coatings alongside services such as garage door repair, replacement, maintenance, organization, and security gate services. Even more compelling is the cross-brand opportunity. Through PSB's network, franchise owners can build on existing customer relationships and connect homeowners with additional services across the family of brands. President Nathan Cowan, CFE and PSB COO Roxanne Conrad are focused on giving franchise owners more tools, stronger support, and new ways to grow. Investments in [...] Investments in technology, sales training, national marketing, and a planned first-year launch coach program reinforce that commitment. With veterans representing about one-third of the ProLift system and significant room for a national garage door brand to expand, this is a home services franchise opportunity worth watching. Discover what's driving ProLift's momentum:  #FranchisePR #FranchisePressReleases #FranchiseMarketing #FranchiseMediaGroup #ProLiftGarageDoors #HomeServicesFranchise",
+   "published_date": null
+  },
+  {
+   "rank": 5,
+   "url": "https://dfi.wa.gov/documents/securities-orders/S-22-3399-22-CO02.pdf",
+   "title": "Pro-Lift Doors Franchise, LLC - S-22-3399-22-CO02 - Consent Order",
+   "snippet": "that is based in Charlottesville, Virginia. The Chief Executive Officer (CEO) of Pro-Lift Doors Franchise, LLC is Paul Flick. Pro-Lift Doors Franchise, LLC sells franchises involving the operation of businesses that provide garage door installation, maintenance, and repair services. During the relevant time period, Pro-Lift Doors Franchise, LLC was wholly owned by Premium Services Brands, LLC, a Delaware entity formed on January 20, 2015. Prior Enforcement Action 2. On November 19, 2021, the [...] Franchise, LLC filed an application with the Securities Division for the renewal of its franchise registration and included an amended FDD that was dated April 17, 2019. The amended FDD failed to disclose material information regarding a pending civil lawsuit that was filed against its parent company (Premium Service Brands, LLC) in March 2019. Registration Status 8. On July 11, 2017, Pro-Lift Doors Franchise, LLC filed an initial franchise registration application with the Securities Division [...] 19, 2021, the California Department of Financial Protection and Innovation entered into a Consent Order with Pro-Lift Doors Franchise, LLC and other franchisors owned by Premium CONSENT ORDER DEPARTMENT OF FINANCIAL INSTITUTIONS Securities Division PO Box 9033 Olympia, WA 98507-9033 360-902-8760 2 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 Service Brands, LLC, regarding alleged failure to disclose certain litigation, administrative, or material civil actions. Nature of the",
+   "published_date": null
+  },
+  {
+   "rank": 6,
+   "url": "https://www.premiumservicebrands.com",
+   "title": "Home Services Franchise | Premium Service Brands",
+   "snippet": "Our companies—360° Painting,\nMaid Right,\nProLift Garage Doors,\nKitchen Wise & Closet Wise,\nWindow Gang,\nRubbish Works Junk Removal,\nThe Grout Medic, House Doctors, RooterMan and\nWise Coatings —have been providing services to an ever-expanding customer base\nfor over 10 years, and our unrelenting commitment builds meaningful connections,\ncreating lifetime customers.\n\n#### Our corporate team is looking for franchise partners who: [...] Premium Service Brands\n\nWe provide you with the tools for success!\n\n### Our Brands\n\n360 Painting Logo\nRooterMan Logo\nProLift Logo\nMaidRight Logo\nKitchen Wise & Closet Wise Logo\nWindow Gang Logo\nWise Coatings Logo\nThe Grout Medic Logo\nHouse Doctors Logo\nRubbish Works Logo\n\n# Join a Leading Home Services Franchise\n\n## Premium Service Brands: Let Our Experience Help You Build Your Dream [...] With nine in-demand brands, we aim to be the lifetime connection for our\ncustomers’ home service needs.\n\nOur tried-and-true business models ensure you’re set up for success from\nthe very beginning.\n\nWe strive to make customer service our way of life, because customer satisfaction\nis the key to our—and your—success.\n\nPremium Service Brands\n\nAngela Clayton\n\nPremium Service Brands\n\nDean Ritchey\n\nPremium Service Brands\n\nTania Price\n\nPremium Service Brands",
+   "published_date": null
+  },
+  {
+   "rank": 7,
+   "url": "https://tavily.com/knowledge/company/dFeW0DXzRf5P",
+   "title": "ProLift Garage Doors",
+   "snippet": "# ProLift Garage Doors\nID: dFeW0DXzRf5P\nWebsite: www.proliftdoors.com\nHeadquarters: Ellisville, MO, United States\nLinkedIn: www.linkedin.com/company/prolift-garage-doors-of-st-louis · 432 followers\nIndustry: Construction\nCompany type: Privately Held\nBusiness model: B2C\nSaaS: no\nSocial profiles: www.facebook.com/proliftgaragedoors, www.instagram.com/proliftdoors, www.youtube.com/channel/ucoawcrnjnvjgzdutbhlbv4a\nPhone: (888) 926-9244 [...] Description: Promplt Garage Doors is a company that provides garage door repair and replacement services, installation, openers, and maintenance services. [...] ## Products and services\nBusiness areas: Garage Door Services, Home Improvement Services, Franchise Services\nProducts: Garage Door Repair, Garage Door Replacement, Garage Door Installation, Garage Door Openers Installation and Repair, Garage Door Maintenance and Tune-Up, Custom Garage Door Design\n\n## Headcount\n- Now: 5 · 0 yearly (0%) · 0 quarterly · 0 monthly\n\n## Reputation\n- Open roles: 0",
+   "published_date": null
+  },
+  {
+   "rank": 8,
+   "url": "https://tavily.com/knowledge/company/QlWuOgfWCHsx",
+   "title": "Premium Service Brands",
+   "snippet": "# Premium Service Brands\nID: QlWuOgfWCHsx\nWebsite: www.premiumservicebrands.com\nHeadquarters: Charlottesville, Virginia, United States\nLinkedIn: www.linkedin.com/company/premium-service-brands · 3,354 followers\nIndustry: Business Consulting and Services\nIndustry codes: SIC 17, 175, NAICS 23, 238\nCompany type: Privately Held\nFounded: 2006\nBusiness model: B2B\nSaaS: no [...] ## Products and services\nBusiness areas: Home Services Franchising, Residential Service Business Development\nProducts: Painting Franchise, Handyman Services Franchise, Garage Door Installation and Repair Franchise, Cleaning Services Franchise, Kitchen and Closet Organization Franchise, Window Installation and Repair Franchise, Junk Removal Services Franchise, Tile Grout Repair Services Franchise, Plumbing Services Franchise, Coatings and Finishing Services Franchise [...] ## Funding\n- Rounds: 1\n- Investors: Susquehanna Private Capital\n- Last round: Private Equity Round 2021-03-23\n- Private Equity Round 2021-03-23\n\n## M&A\n- Wise Coatings (2026-06-01)\n- Window Gang, Inc. (2023-05-01)\n- ANDY OnCall (2022-03-01)\n- Rooter-Man (2022-01-01)\n- The Grout Medic. (2021-09-01)\n- Saltire Brands, LLC (2021-09-01)",
+   "published_date": null
+  },
+  {
+   "rank": 9,
+   "url": "https://tavily.com/knowledge/company/EHINKrz68pje",
+   "title": "ProLift Garage Doors",
+   "snippet": "# ProLift Garage Doors\nID: EHINKrz68pje\nWebsite: www.proliftdoors.com\nHeadquarters: Charlottesville, Virginia, United States\nLinkedIn: www.linkedin.com/company/pro-lift-garage-doors1 · 474 followers\nIndustry: Construction\nCompany type: Privately Held\nBusiness model: B2C, B2B\nSaaS: no\nSocial profiles: www.facebook.com/proliftgaragedoors, www.crunchbase.com/organization/prolift-garage-doors, www.instagram.com/proliftdoors, www.youtube.com/channel/ucoawcrnjnvjgzdutbhlbv4a [...] Email: service@proliftdoors.com\nPhone: 888-824-9947, +1 888 754-3063, (888) 926-9244\nDescription: Promplt Garage Doors is a company that provides garage door repair and replacement services, installation, openers, and maintenance services. [...] ## Products and services\nBusiness areas: Garage Door Services, Home Services, Franchise Opportunities\nProducts: Garage Door Repair, Garage Door Replacement, Garage Door Installation, Garage Door Openers Installation and Service, Garage Door Maintenance and Tune-Ups, Custom Garage Door Design",
+   "published_date": null
+  },
+  {
+   "rank": 10,
+   "url": "https://tavily.com/knowledge/company/G285EbvcLdR6",
+   "title": "ProLift Garage Doors",
+   "snippet": "# ProLift Garage Doors\nID: G285EbvcLdR6\nWebsite: www.proliftdoors.com/canyon-county/\nHeadquarters: Nampa, Idaho, United States\nLinkedIn: www.linkedin.com/company/proliftgaragedoorsofcanyoncounty · 122 followers\nIndustry: Construction\nCompany type: Privately Held\nFounded: 2021\nBusiness model: B2C\nSaaS: no\nSocial profiles: www.facebook.com/proliftdoorscanyoncounty, www.twitter.com/proliftidaho, www.instagram.com/proliftgaragedoorscanyoncounty, www.youtube.com/@proliftgaragedoorsboise [...] ## Products and services\nBusiness areas: Garage Door Services, Home Repair Services\nProducts: Garage Door Repair, Garage Door Installation, Garage Door Replacement, Garage Door Maintenance and Tune-Up, Garage Door Opener Installation and Repair, Torsion Spring Replacement, Cable and Roller Repair, Emergency Garage Door Service [...] Phone: (208) 951-2760, 208-951-2760\nDescription: ProLift Garage Doors of Canyon County offers same-day service with no service call fees.",
+   "published_date": null
+  }
+ ],
+ "raw_sha256": "4f43256dbb32f1ec24659295d44251f0c9df29c5232e4a5714e1c4354f4c43b5",
+ "raw": {
+  "query": "What company did Premium Service Brands recently acquire that will now be offered as a service opportunity for ProLift Garage Doors owners?",
+  "follow_up_questions": null,
+  "answer": null,
+  "images": [],
+  "results": [
+   {
+    "url": "https://finance.yahoo.com/small-business/articles/prolift-garage-doors-builds-momentum-152400536.html",
+    "title": "ProLift Garage Doors Builds Momentum Through Expanded Franchise Opportunities",
+    "content": "PSB's recent acquisition of Wise Coatings is adding another opportunity for ProLift owners. ProLift already offers customers installation of garage organizational systems, holiday lighting, security and entrance gate maintenance. Now with the addition of Wise Coatings' floor coating, owners have yet another way to serve customers within the garage space. PSB's internal distribution network will also support the brands through bulk purchasing and direct product distribution. [...] CHARLOTTESVILLE, Va., Nov. 12, 2026 /PRNewswire/ -- ProLift Garage Doors, a leading residential garage door repair, maintenance, and replacement franchise and part of the Premium Service Brands (PSB) family, is building momentum as growing franchise interest, expanded service offerings, and continued investment in franchisee support create new opportunities for entrepreneurs in the residential and light commercial spaces.\n\nProLift Garage Doors Logo\n\nProLift Garage Doors Logo [...] Premium Service Brands (PSB) is a leading franchisor of home service brands, including 360° Painting, ProLift Garage Doors, Maid Right, Kitchen Wise | Closet Wise, Window Gang, Rubbish Works, The Grout Medic, House Doctors, RooterMan, and Wise Coatings. Founded on the principles of exceptional support and training for franchise owners, PSB is dedicated to helping entrepreneurs achieve their dreams and build successful businesses. For more information, visit www.premiumservicebrands.com.",
+    "score": 0.65742844,
+    "raw_content": null,
+    "published_date": null,
+    "id": "9d88d0-00"
+   },
+   {
+    "url": "https://www.franchising.com/news/20261112_prolift_garage_doors_builds_momentum_through_expanded_franchise_opportuniti.html",
+    "title": "ProLift Garage Doors Builds Momentum Through Expanded Franchise Opportunities",
+    "content": "PSB’s recent acquisition of Wise Coatings is adding another opportunity for ProLift owners. ProLift already offers customers installation of garage organizational systems, holiday lighting, security and entrance gate maintenance. Now with the addition of Wise Coatings’ floor coating, owners have yet another way to serve customers within the garage space. PSB’s internal distribution network will also support the brands through bulk purchasing and direct product distribution. [...] “Adding Wise Coatings gives our owners another opportunity to stack service concepts within the same customer relationship,” said Nathan Cowan, President of ProLift Garage Doors. “We’re excited about the ability to bring more services to our customers while leveraging the scale of the PSB platform to create advantages for our franchise owners.” [...] “There is still significant whitespace for a national garage door brand, and we see a tremendous opportunity ahead,” said Roxanne Conrad, Chief Operating Officer of Premium Service Brands. “Our focus is on giving entrepreneurs the tools, services, and support they need to build strong businesses in their communities while continuing to make ProLift stand out in the market.”\n\nSOURCE ProLift Garage Doors\n\n###\n\n|  |\n\n|  |\n\n﻿\n\nWienerschnitzel\n\n|  |  |\n --- |\n| ADVERTISE | SPONSORED CONTENT |",
+    "score": 0.6564381,
+    "raw_content": null,
+    "published_date": null,
+    "id": "c51ee4-01"
+   },
+   {
+    "url": "https://www.morningstar.com/news/pr-newswire/20261112cl96499/prolift-garage-doors-builds-momentum-through-expanded-franchise-opportunities",
+    "title": "ProLift Garage Doors Builds Momentum Through Expanded Franchise Opportunities | Morningstar",
+    "content": "PSB's recent acquisition of Wise Coatings is adding another opportunity for ProLift owners. ProLift already offers customers installation of garage organizational systems, holiday lighting, security and entrance gate maintenance. Now with the addition of Wise Coatings' floor coating, owners have yet another way to serve customers within the garage space. PSB's internal distribution network will also support the brands through bulk purchasing and direct product distribution. [...] CHARLOTTESVILLE, Va., Nov. 12, 2026 /PRNewswire/ -- ProLift Garage Doors, a leading residential garage door repair, maintenance, and replacement franchise and part of the Premium Service Brands (PSB) family, is building momentum as growing franchise interest, expanded service offerings, and continued investment in franchisee support create new opportunities for entrepreneurs in the residential and light commercial spaces.\n\nA Rapidly Expanding Industry [...] Premium Service Brands (PSB) is a leading franchisor of home service brands, including 360° Painting, ProLift Garage Doors, Maid Right, Kitchen Wise | Closet Wise, Window Gang, Rubbish Works, The Grout Medic, House Doctors, RooterMan, and Wise Coatings. Founded on the principles of exceptional support and training for franchise owners, PSB is dedicated to helping entrepreneurs achieve their dreams and build successful businesses. For more information, visit www.premiumservicebrands.com.",
+    "score": 0.6401861,
+    "raw_content": null,
+    "published_date": "Thu, 12 Nov 2026 15:24:00 GMT",
+    "id": "5d856f-02"
+   },
+   {
+    "url": "https://www.linkedin.com/posts/mark-milburn-49174b145_prolift-garage-doors-builds-momentum-through-activity-7526683020372901889-2iZ6",
+    "title": "ProLift Garage Doors Builds Momentum Through Expanded Franchise Opportunities - FranchisePressReleases.com | Franchise PR, Opportunities & Resources | Mark Milburn",
+    "content": "There's a lot happening at ProLift Garage Doors, and I think entrepreneurs exploring the home services industry should take notice. ProLift is building momentum by expanding the ways its franchise owners can serve customers, grow their businesses, and benefit from being part of the Premium Service Brands family. One exciting development is the addition of Wise Coatings Franchises to the PSB portfolio. It creates another opportunity for ProLift owners to offer garage floor coatings alongside [...] coatings alongside services such as garage door repair, replacement, maintenance, organization, and security gate services. Even more compelling is the cross-brand opportunity. Through PSB's network, franchise owners can build on existing customer relationships and connect homeowners with additional services across the family of brands. President Nathan Cowan, CFE and PSB COO Roxanne Conrad are focused on giving franchise owners more tools, stronger support, and new ways to grow. Investments in [...] Investments in technology, sales training, national marketing, and a planned first-year launch coach program reinforce that commitment. With veterans representing about one-third of the ProLift system and significant room for a national garage door brand to expand, this is a home services franchise opportunity worth watching. Discover what's driving ProLift's momentum:  #FranchisePR #FranchisePressReleases #FranchiseMarketing #FranchiseMediaGroup #ProLiftGarageDoors #HomeServicesFranchise",
+    "score": 0.5015297,
+    "raw_content": null,
+    "published_date": null,
+    "id": "8521b1-03"
+   },
+   {
+    "url": "https://dfi.wa.gov/documents/securities-orders/S-22-3399-22-CO02.pdf",
+    "title": "Pro-Lift Doors Franchise, LLC - S-22-3399-22-CO02 - Consent Order",
+    "content": "that is based in Charlottesville, Virginia. The Chief Executive Officer (CEO) of Pro-Lift Doors Franchise, LLC is Paul Flick. Pro-Lift Doors Franchise, LLC sells franchises involving the operation of businesses that provide garage door installation, maintenance, and repair services. During the relevant time period, Pro-Lift Doors Franchise, LLC was wholly owned by Premium Services Brands, LLC, a Delaware entity formed on January 20, 2015. Prior Enforcement Action 2. On November 19, 2021, the [...] Franchise, LLC filed an application with the Securities Division for the renewal of its franchise registration and included an amended FDD that was dated April 17, 2019. The amended FDD failed to disclose material information regarding a pending civil lawsuit that was filed against its parent company (Premium Service Brands, LLC) in March 2019. Registration Status 8. On July 11, 2017, Pro-Lift Doors Franchise, LLC filed an initial franchise registration application with the Securities Division [...] 19, 2021, the California Department of Financial Protection and Innovation entered into a Consent Order with Pro-Lift Doors Franchise, LLC and other franchisors owned by Premium CONSENT ORDER DEPARTMENT OF FINANCIAL INSTITUTIONS Securities Division PO Box 9033 Olympia, WA 98507-9033 360-902-8760 2 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 Service Brands, LLC, regarding alleged failure to disclose certain litigation, administrative, or material civil actions. Nature of the",
+    "score": 0.40145314,
+    "raw_content": null,
+    "published_date": null,
+    "id": "23a799-04"
+   },
+   {
+    "url": "https://www.premiumservicebrands.com",
+    "title": "Home Services Franchise | Premium Service Brands",
+    "content": "Our companies—360° Painting,\nMaid Right,\nProLift Garage Doors,\nKitchen Wise & Closet Wise,\nWindow Gang,\nRubbish Works Junk Removal,\nThe Grout Medic, House Doctors, RooterMan and\nWise Coatings —have been providing services to an ever-expanding customer base\nfor over 10 years, and our unrelenting commitment builds meaningful connections,\ncreating lifetime customers.\n\n#### Our corporate team is looking for franchise partners who: [...] Premium Service Brands\n\nWe provide you with the tools for success!\n\n### Our Brands\n\n360 Painting Logo\nRooterMan Logo\nProLift Logo\nMaidRight Logo\nKitchen Wise & Closet Wise Logo\nWindow Gang Logo\nWise Coatings Logo\nThe Grout Medic Logo\nHouse Doctors Logo\nRubbish Works Logo\n\n# Join a Leading Home Services Franchise\n\n## Premium Service Brands: Let Our Experience Help You Build Your Dream [...] With nine in-demand brands, we aim to be the lifetime connection for our\ncustomers’ home service needs.\n\nOur tried-and-true business models ensure you’re set up for success from\nthe very beginning.\n\nWe strive to make customer service our way of life, because customer satisfaction\nis the key to our—and your—success.\n\nPremium Service Brands\n\nAngela Clayton\n\nPremium Service Brands\n\nDean Ritchey\n\nPremium Service Brands\n\nTania Price\n\nPremium Service Brands",
+    "score": 0.3654567,
+    "raw_content": null,
+    "published_date": null,
+    "id": "e26555-05"
+   },
+   {
+    "url": "https://tavily.com/knowledge/company/dFeW0DXzRf5P",
+    "title": "ProLift Garage Doors",
+    "content": "# ProLift Garage Doors\nID: dFeW0DXzRf5P\nWebsite: www.proliftdoors.com\nHeadquarters: Ellisville, MO, United States\nLinkedIn: www.linkedin.com/company/prolift-garage-doors-of-st-louis · 432 followers\nIndustry: Construction\nCompany type: Privately Held\nBusiness model: B2C\nSaaS: no\nSocial profiles: www.facebook.com/proliftgaragedoors, www.instagram.com/proliftdoors, www.youtube.com/channel/ucoawcrnjnvjgzdutbhlbv4a\nPhone: (888) 926-9244 [...] Description: Promplt Garage Doors is a company that provides garage door repair and replacement services, installation, openers, and maintenance services. [...] ## Products and services\nBusiness areas: Garage Door Services, Home Improvement Services, Franchise Services\nProducts: Garage Door Repair, Garage Door Replacement, Garage Door Installation, Garage Door Openers Installation and Repair, Garage Door Maintenance and Tune-Up, Custom Garage Door Design\n\n## Headcount\n- Now: 5 · 0 yearly (0%) · 0 quarterly · 0 monthly\n\n## Reputation\n- Open roles: 0",
+    "score": 0.19806418,
+    "raw_content": null,
+    "id": "f5355b-06"
+   },
+   {
+    "url": "https://tavily.com/knowledge/company/QlWuOgfWCHsx",
+    "title": "Premium Service Brands",
+    "content": "# Premium Service Brands\nID: QlWuOgfWCHsx\nWebsite: www.premiumservicebrands.com\nHeadquarters: Charlottesville, Virginia, United States\nLinkedIn: www.linkedin.com/company/premium-service-brands · 3,354 followers\nIndustry: Business Consulting and Services\nIndustry codes: SIC 17, 175, NAICS 23, 238\nCompany type: Privately Held\nFounded: 2006\nBusiness model: B2B\nSaaS: no [...] ## Products and services\nBusiness areas: Home Services Franchising, Residential Service Business Development\nProducts: Painting Franchise, Handyman Services Franchise, Garage Door Installation and Repair Franchise, Cleaning Services Franchise, Kitchen and Closet Organization Franchise, Window Installation and Repair Franchise, Junk Removal Services Franchise, Tile Grout Repair Services Franchise, Plumbing Services Franchise, Coatings and Finishing Services Franchise [...] ## Funding\n- Rounds: 1\n- Investors: Susquehanna Private Capital\n- Last round: Private Equity Round 2021-03-23\n- Private Equity Round 2021-03-23\n\n## M&A\n- Wise Coatings (2026-06-01)\n- Window Gang, Inc. (2023-05-01)\n- ANDY OnCall (2022-03-01)\n- Rooter-Man (2022-01-01)\n- The Grout Medic. (2021-09-01)\n- Saltire Brands, LLC (2021-09-01)",
+    "score": 0.18802562,
+    "raw_content": null,
+    "id": "7d06c5-07"
+   },
+   {
+    "url": "https://tavily.com/knowledge/company/EHINKrz68pje",
+    "title": "ProLift Garage Doors",
+    "content": "# ProLift Garage Doors\nID: EHINKrz68pje\nWebsite: www.proliftdoors.com\nHeadquarters: Charlottesville, Virginia, United States\nLinkedIn: www.linkedin.com/company/pro-lift-garage-doors1 · 474 followers\nIndustry: Construction\nCompany type: Privately Held\nBusiness model: B2C, B2B\nSaaS: no\nSocial profiles: www.facebook.com/proliftgaragedoors, www.crunchbase.com/organization/prolift-garage-doors, www.instagram.com/proliftdoors, www.youtube.com/channel/ucoawcrnjnvjgzdutbhlbv4a [...] Email: service@proliftdoors.com\nPhone: 888-824-9947, +1 888 754-3063, (888) 926-9244\nDescription: Promplt Garage Doors is a company that provides garage door repair and replacement services, installation, openers, and maintenance services. [...] ## Products and services\nBusiness areas: Garage Door Services, Home Services, Franchise Opportunities\nProducts: Garage Door Repair, Garage Door Replacement, Garage Door Installation, Garage Door Openers Installation and Service, Garage Door Maintenance and Tune-Ups, Custom Garage Door Design",
+    "score": 0.1831549,
+    "raw_content": null,
+    "id": "02b308-08"
+   },
+   {
+    "url": "https://tavily.com/knowledge/company/G285EbvcLdR6",
+    "title": "ProLift Garage Doors",
+    "content": "# ProLift Garage Doors\nID: G285EbvcLdR6\nWebsite: www.proliftdoors.com/canyon-county/\nHeadquarters: Nampa, Idaho, United States\nLinkedIn: www.linkedin.com/company/proliftgaragedoorsofcanyoncounty · 122 followers\nIndustry: Construction\nCompany type: Privately Held\nFounded: 2021\nBusiness model: B2C\nSaaS: no\nSocial profiles: www.facebook.com/proliftdoorscanyoncounty, www.twitter.com/proliftidaho, www.instagram.com/proliftgaragedoorscanyoncounty, www.youtube.com/@proliftgaragedoorsboise [...] ## Products and services\nBusiness areas: Garage Door Services, Home Repair Services\nProducts: Garage Door Repair, Garage Door Installation, Garage Door Replacement, Garage Door Maintenance and Tune-Up, Garage Door Opener Installation and Repair, Torsion Spring Replacement, Cable and Roller Repair, Emergency Garage Door Service [...] Phone: (208) 951-2760, 208-951-2760\nDescription: ProLift Garage Doors of Canyon County offers same-day service with no service call fees.",
+    "score": 0.14128143,
+    "raw_content": null,
+    "id": "77650d-09"
+   }
+  ],
+  "response_time": 2.24,
+  "usage": {
+   "credits": 1
+  },
+  "request_id": "8fea0a50-e05b-480c-89f3-d4f0b6f9f741"
+ }
+}

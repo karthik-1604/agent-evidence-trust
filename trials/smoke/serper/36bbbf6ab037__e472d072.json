@@ -1,0 +1,222 @@
+{
+ "trial_id": "36bbbf6ab037__serper__e472d072__smoke",
+ "question_id": "36bbbf6ab037",
+ "vendor": "serper",
+ "config": {
+  "endpoint": "search"
+ },
+ "config_hash": "e472d072",
+ "run_label": "smoke",
+ "requested_at": "2026-11-18T10:12:50Z",
+ "age_hours": 7.814,
+ "status": "ok",
+ "error": "",
+ "latency_ms": 2063.453784999993,
+ "provider_cost": {
+  "credits": 1
+ },
+ "est_cost_usd": 0.001,
+ "request": {
+  "q": "How many steps does the NanoSense lancing system reduce the routine preparation process to?",
+  "num": 10
+ },
+ "results": [
+  {
+   "rank": 1,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10343226/",
+   "title": "A Chemical Reduction Approach to the Synthesis of Nanoparticles - PMC",
+   "snippet": "by P Szczyglewska · 2023 · Cited by 534 — Although nanotechnology is a new word, it is not an entirely new field. Nature has created many objects and processes that operate on the micro to nano scale.",
+   "published_date": null
+  },
+  {
+   "rank": 2,
+   "url": "https://www.youtube.com/watch?v=ZwYgDBBbuoM",
+   "title": "Scaling Nanoparticle Production from Bench to Clinic",
+   "snippet": "Scaling Nanoparticle Production from Bench to Clinic ... Rapid optimisation of mRNA LNP using microfluidics: Equipment, formulation and process.",
+   "published_date": null
+  },
+  {
+   "rank": 3,
+   "url": "https://www.azonano.com/article.aspx?ArticleID=6857",
+   "title": "Key Steps in the Sol-Gel Process for Nanoparticle Synthesis",
+   "snippet": "... nanoparticles by converting a liquid sol into a solid gel. It includes steps such as sol preparation, gelation, drying, aging, and heat",
+   "published_date": "Feb 10, 2025"
+  },
+  {
+   "rank": 4,
+   "url": "https://www.prnewswire.com/pl/komunikat-prasowy/sterilance-medical-launches-bgm-partnership-initiative-featuring-nanosense-lancing-system-302943087.html",
+   "title": "SteriLance Medical Launches BGM Partnership Initiative Featuring ...",
+   "snippet": "NanoSense combines a dedicated lancing device with proprietary disposable lancets. Its design simplifies routine preparation from nine steps to ...",
+   "published_date": "7 hours ago"
+  },
+  {
+   "rank": 5,
+   "url": "https://www.nano.gov/about-nanotechnology/working-at-nanoscale/",
+   "title": "Working at the Nanoscale",
+   "snippet": "Nanomanufacturing involves scaled-up, reliable, and cost-effective manufacturing of nanoscale materials, structures, devices, and systems. It also includes ...",
+   "published_date": null
+  },
+  {
+   "rank": 6,
+   "url": "https://insidetx.com/resources/reviews/fundamentals-of-lipid-nanoparticles-formation-mechanism/",
+   "title": "Lipid Nanoparticles: Nanoprecipitation Mechanisms",
+   "snippet": "Unravel the secrets of organic and lipid nanoparticle formation mechanism by nanoprecipitation, from nucleation to maturation.",
+   "published_date": "Apr 13, 2026"
+  },
+  {
+   "rank": 7,
+   "url": "https://www.youtube.com/watch?v=vtuMUq1R3Mc",
+   "title": "Preparation of Nano by Chemical Reduction Method by Dr. T ...",
+   "snippet": "Preparation of Nano by Chemical Reduction Method by Dr. T Dhananjay Rao. @iarehyderabad 10 likes 919 views 2y ago. more. Subscribe ...",
+   "published_date": null
+  },
+  {
+   "rank": 8,
+   "url": "https://education.nationalgeographic.org/resource/nanotechnology/",
+   "title": "Nanotechnology - National Geographic Education",
+   "snippet": "Nanotechnology involves the understanding and control of matter at the nanometer-scale. The so-called nanoscale deals with dimensions ...",
+   "published_date": "Jul 22, 2026"
+  },
+  {
+   "rank": 9,
+   "url": "https://www.researchgate.net/publication/353196766_Consideration_for_the_scale-up_manufacture_of_nanotherapeutics-A_critical_step_for_technology_transfer",
+   "title": "(PDF) Consideration for the scale‐up manufacture of nanotherapeutics ...",
+   "snippet": "Minimally, it includes raw materials, scale-up synthesis routes, batch sizes, stability check, analytical methods, and documentation. The ...",
+   "published_date": "Aug 1, 2026"
+  },
+  {
+   "rank": 10,
+   "url": "https://www.mdpi.com/2673-4532/4/2/20",
+   "title": "Gold Nanoparticles: A Didactic Step-by-Step of the Synthesis Using ...",
+   "snippet": "by AEF Oliveira · 2023 · Cited by 236 — In this study, gold nanoparticles (AuNPs) were synthesized using the Turkevich method. This article explains the didactic step-by-step ...",
+   "published_date": null
+  }
+ ],
+ "raw_sha256": "f317c80d047ba382ff05e160765626755dee4f443de5a04788843c5e02e87f9a",
+ "raw": {
+  "searchParameters": {
+   "q": "How many steps does the NanoSense lancing system reduce the routine preparation process to?",
+   "type": "search",
+   "num": 10,
+   "engine": "google"
+  },
+  "organic": [
+   {
+    "title": "A Chemical Reduction Approach to the Synthesis of Nanoparticles - PMC",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10343226/",
+    "displayedLink": "https://pmc.ncbi.nlm.nih.gov › articles › PMC10343226",
+    "snippet": "by P Szczyglewska · 2023 · Cited by 534 — Although nanotechnology is a new word, it is not an entirely new field. Nature has created many objects and processes that operate on the micro to nano scale.",
+    "position": 1
+   },
+   {
+    "title": "Scaling Nanoparticle Production from Bench to Clinic",
+    "link": "https://www.youtube.com/watch?v=ZwYgDBBbuoM",
+    "displayedLink": "https://www.youtube.com › watch",
+    "snippet": "Scaling Nanoparticle Production from Bench to Clinic ... Rapid optimisation of mRNA LNP using microfluidics: Equipment, formulation and process.",
+    "position": 2
+   },
+   {
+    "title": "Key Steps in the Sol-Gel Process for Nanoparticle Synthesis",
+    "link": "https://www.azonano.com/article.aspx?ArticleID=6857",
+    "displayedLink": "https://www.azonano.com › article.aspx",
+    "snippet": "... nanoparticles by converting a liquid sol into a solid gel. It includes steps such as sol preparation, gelation, drying, aging, and heat",
+    "date": "Feb 10, 2025",
+    "position": 3
+   },
+   {
+    "title": "SteriLance Medical Launches BGM Partnership Initiative Featuring ...",
+    "link": "https://www.prnewswire.com/pl/komunikat-prasowy/sterilance-medical-launches-bgm-partnership-initiative-featuring-nanosense-lancing-system-302943087.html",
+    "displayedLink": "https://www.prnewswire.com › pl › komunikat-prasowy › sterilance-medical-launches...",
+    "snippet": "NanoSense combines a dedicated lancing device with proprietary disposable lancets. Its design simplifies routine preparation from nine steps to ...",
+    "date": "7 hours ago",
+    "position": 4
+   },
+   {
+    "title": "Working at the Nanoscale",
+    "link": "https://www.nano.gov/about-nanotechnology/working-at-nanoscale/",
+    "displayedLink": "https://www.nano.gov › about-nanotechnology › working-at-nanoscale",
+    "snippet": "Nanomanufacturing involves scaled-up, reliable, and cost-effective manufacturing of nanoscale materials, structures, devices, and systems. It also includes ...",
+    "position": 5
+   },
+   {
+    "title": "Lipid Nanoparticles: Nanoprecipitation Mechanisms",
+    "link": "https://insidetx.com/resources/reviews/fundamentals-of-lipid-nanoparticles-formation-mechanism/",
+    "displayedLink": "https://insidetx.com › resources › reviews › fundamentals-of-lipid-nanop...",
+    "snippet": "Unravel the secrets of organic and lipid nanoparticle formation mechanism by nanoprecipitation, from nucleation to maturation.",
+    "date": "Apr 13, 2026",
+    "position": 6
+   },
+   {
+    "title": "Preparation of Nano by Chemical Reduction Method by Dr. T ...",
+    "link": "https://www.youtube.com/watch?v=vtuMUq1R3Mc",
+    "displayedLink": "https://www.youtube.com › watch",
+    "snippet": "Preparation of Nano by Chemical Reduction Method by Dr. T Dhananjay Rao. @iarehyderabad 10 likes 919 views 2y ago. more. Subscribe ...",
+    "position": 7
+   },
+   {
+    "title": "Nanotechnology - National Geographic Education",
+    "link": "https://education.nationalgeographic.org/resource/nanotechnology/",
+    "displayedLink": "https://education.nationalgeographic.org › resource › nanotechnology",
+    "snippet": "Nanotechnology involves the understanding and control of matter at the nanometer-scale. The so-called nanoscale deals with dimensions ...",
+    "date": "Jul 22, 2026",
+    "position": 8
+   },
+   {
+    "title": "(PDF) Consideration for the scale‐up manufacture of nanotherapeutics ...",
+    "link": "https://www.researchgate.net/publication/353196766_Consideration_for_the_scale-up_manufacture_of_nanotherapeutics-A_critical_step_for_technology_transfer",
+    "displayedLink": "https://www.researchgate.net › publication › 353196766_Consideration_for...",
+    "snippet": "Minimally, it includes raw materials, scale-up synthesis routes, batch sizes, stability check, analytical methods, and documentation. The ...",
+    "date": "Aug 1, 2026",
+    "position": 9
+   },
+   {
+    "title": "Gold Nanoparticles: A Didactic Step-by-Step of the Synthesis Using ...",
+    "link": "https://www.mdpi.com/2673-4532/4/2/20",
+    "displayedLink": "https://www.mdpi.com › 2673-4532 › ... › 20",
+    "snippet": "by AEF Oliveira · 2023 · Cited by 236 — In this study, gold nanoparticles (AuNPs) were synthesized using the Turkevich method. This article explains the didactic step-by-step ...",
+    "position": 10
+   }
+  ],
+  "peopleAlsoAsk": [
+   {
+    "question": "What are the steps involved in the sol-gel process?"
+   },
+   {
+    "question": "What is the process of chemical reduction in the synthesis of nanoparticles?"
+   },
+   {
+    "question": "What is nanotechnology in simple words?"
+   },
+   {
+    "question": "What is the top-down approach in nanotechnology?"
+   }
+  ],
+  "relatedSearches": [
+   {
+    "query": "Sol-gel process steps"
+   },
+   {
+    "query": "Sol-gel method PDF"
+   },
+   {
+    "query": "What is sol-gel method"
+   },
+   {
+    "query": "Hydrothermal method for nanoparticle synthesis"
+   },
+   {
+    "query": "Solvothermal method for Nanoparticle synthesis"
+   },
+   {
+    "query": "Microemulsion method for nanoparticle synthesis"
+   },
+   {
+    "query": "Classification of nanomaterials"
+   },
+   {
+    "query": "Co precipitation method for nanoparticle synthesis"
+   }
+  ],
+  "credits": 1
+ }
+}

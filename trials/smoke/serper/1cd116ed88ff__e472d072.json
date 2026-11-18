@@ -1,0 +1,197 @@
+{
+ "trial_id": "1cd116ed88ff__serper__e472d072__smoke",
+ "question_id": "1cd116ed88ff",
+ "vendor": "serper",
+ "config": {
+  "endpoint": "search"
+ },
+ "config_hash": "e472d072",
+ "run_label": "smoke",
+ "requested_at": "2026-11-18T10:12:48Z",
+ "age_hours": 138.814,
+ "status": "ok",
+ "error": "",
+ "latency_ms": 645.3791109999969,
+ "provider_cost": {
+  "credits": 1
+ },
+ "est_cost_usd": 0.001,
+ "request": {
+  "q": "What company did Premium Service Brands recently acquire that will now be offered as a service opportunity for ProLift Garage Doors owners?",
+  "num": 10
+ },
+ "results": [
+  {
+   "rank": 1,
+   "url": "https://www.morningstar.com/news/pr-newswire/20261112cl96499/prolift-garage-doors-builds-momentum-through-expanded-franchise-opportunities",
+   "title": "ProLift Garage Doors Builds Momentum Through Expanded ...",
+   "snippet": "PSB's recent acquisition of Wise Coatings is adding another opportunity for ProLift owners. ProLift already offers customers installation of ...",
+   "published_date": "6 days ago"
+  },
+  {
+   "rank": 2,
+   "url": "https://www.franchising.com/news/20261112_prolift_garage_doors_builds_momentum_through_expanded_franchise_opportuniti.html",
+   "title": "ProLift Garage Doors Builds Momentum Through Expanded ...",
+   "snippet": "PSB's recent acquisition of Wise Coatings is adding another opportunity for ProLift owners. ProLift already offers customers installation of ...",
+   "published_date": "6 days ago"
+  },
+  {
+   "rank": 3,
+   "url": "https://www.linkedin.com/posts/mark-milburn-49174b145_prolift-garage-doors-builds-momentum-through-activity-7526683020372901889-2iZ6",
+   "title": "Franchise PR, Opportunities & Resources | Mark Milburn",
+   "snippet": "One exciting development is the addition of Wise Coatings Franchises to the PSB portfolio. It creates another opportunity for ProLift owners to ...",
+   "published_date": null
+  },
+  {
+   "rank": 4,
+   "url": "https://finance.yahoo.com/small-business/articles/prolift-garage-doors-builds-momentum-152400536.html",
+   "title": "ProLift Garage Doors Builds Momentum Through Expanded ...",
+   "snippet": "PSB's recent acquisition of Wise Coatings is adding another opportunity for ProLift owners. ProLift already offers customers installation of ...",
+   "published_date": "6 days ago"
+  },
+  {
+   "rank": 5,
+   "url": "https://www.premiumservicebrands.com/why-us/our-blog/categories/news/",
+   "title": "News Blogs",
+   "snippet": "PSB Acquires RooterMan Premium Service Brands. RooterMan is the newest addition to the Premium Service Brands family. ProLift Garage Doors (3)",
+   "published_date": null
+  },
+  {
+   "rank": 6,
+   "url": "https://www.premiumservicebrands.com/franchise-brands/",
+   "title": "Our Brands: Home Improvement Franchises",
+   "snippet": "ProLift Garage Doors: Opening the Door to Success Professional garage door repairs and applications for residential and commercial properties make for a sought ...",
+   "published_date": null
+  },
+  {
+   "rank": 7,
+   "url": "https://www.prnewswire.com/news-releases/premium-service-brands-acquires-three-brands-launches-into-2020-301006769.html",
+   "title": "Premium Service Brands Acquires Three Brands, launches into 2020",
+   "snippet": "Since July 2018, Premium Service Brands has acquired three new brands with a combined revenue of approximately $20 million. Each acquisition ...",
+   "published_date": "Feb 18, 2020"
+  },
+  {
+   "rank": 8,
+   "url": "https://franchisesavailablenow.net/franchises/prolift-garage-doors-franchise-review/",
+   "title": "ProLift Garage Doors Franchise Review",
+   "snippet": "ProLift Garage Doors became part of Premium Service Brands, a franchise organization specializing in home improvement and property services.",
+   "published_date": "4 days ago"
+  },
+  {
+   "rank": 9,
+   "url": "https://www.premiumservicebrands.com/press-center/news-press/",
+   "title": "News & Press",
+   "snippet": "News & Press. Looking for a service-based franchise opportunity with an established company? Learn more about Premium Service Brands today!",
+   "published_date": null
+  },
+  {
+   "rank": 10,
+   "url": "https://1851franchise.com/prolift-garage-doors-franchise-deep-dive-costs-fees-profit-2730902",
+   "title": "ProLift Garage Doors Franchise Costs, Fees & Profit — 2025",
+   "snippet": "ProLift Garage Doors is a franchise providing a range of services including installation, repair and maintenance for both residential and ...",
+   "published_date": "Dec 2, 2025"
+  }
+ ],
+ "raw_sha256": "d9cf334b7c652f9edf9c449c9f8329246806618ff4785789e7f4843f9672980b",
+ "raw": {
+  "searchParameters": {
+   "q": "What company did Premium Service Brands recently acquire that will now be offered as a service opportunity for ProLift Garage Doors owners?",
+   "type": "search",
+   "num": 10,
+   "engine": "google"
+  },
+  "organic": [
+   {
+    "title": "ProLift Garage Doors Builds Momentum Through Expanded ...",
+    "link": "https://www.morningstar.com/news/pr-newswire/20261112cl96499/prolift-garage-doors-builds-momentum-through-expanded-franchise-opportunities",
+    "displayedLink": "https://www.morningstar.com › news › ... › prolift-garage-doors-builds...",
+    "snippet": "PSB's recent acquisition of Wise Coatings is adding another opportunity for ProLift owners. ProLift already offers customers installation of ...",
+    "date": "6 days ago",
+    "position": 1
+   },
+   {
+    "title": "ProLift Garage Doors Builds Momentum Through Expanded ...",
+    "link": "https://www.franchising.com/news/20261112_prolift_garage_doors_builds_momentum_through_expanded_franchise_opportuniti.html",
+    "displayedLink": "https://www.franchising.com › news › 20261112_prolift_garage_doo...",
+    "snippet": "PSB's recent acquisition of Wise Coatings is adding another opportunity for ProLift owners. ProLift already offers customers installation of ...",
+    "date": "6 days ago",
+    "position": 2
+   },
+   {
+    "title": "Franchise PR, Opportunities & Resources | Mark Milburn",
+    "link": "https://www.linkedin.com/posts/mark-milburn-49174b145_prolift-garage-doors-builds-momentum-through-activity-7526683020372901889-2iZ6",
+    "displayedLink": "https://www.linkedin.com › posts › mark-milburn-49174b145_prol...",
+    "snippet": "One exciting development is the addition of Wise Coatings Franchises to the PSB portfolio. It creates another opportunity for ProLift owners to ...",
+    "position": 3
+   },
+   {
+    "title": "ProLift Garage Doors Builds Momentum Through Expanded ...",
+    "link": "https://finance.yahoo.com/small-business/articles/prolift-garage-doors-builds-momentum-152400536.html",
+    "displayedLink": "https://finance.yahoo.com › small-business › articles › prolift-garage-doors-builds...",
+    "snippet": "PSB's recent acquisition of Wise Coatings is adding another opportunity for ProLift owners. ProLift already offers customers installation of ...",
+    "date": "6 days ago",
+    "position": 4
+   },
+   {
+    "title": "News Blogs",
+    "link": "https://www.premiumservicebrands.com/why-us/our-blog/categories/news/",
+    "displayedLink": "https://www.premiumservicebrands.com › why-us › ... › news",
+    "snippet": "PSB Acquires RooterMan Premium Service Brands. RooterMan is the newest addition to the Premium Service Brands family. ProLift Garage Doors (3)",
+    "position": 5
+   },
+   {
+    "title": "Our Brands: Home Improvement Franchises",
+    "link": "https://www.premiumservicebrands.com/franchise-brands/",
+    "displayedLink": "https://www.premiumservicebrands.com › franchise-brands",
+    "snippet": "ProLift Garage Doors: Opening the Door to Success Professional garage door repairs and applications for residential and commercial properties make for a sought ...",
+    "position": 6
+   },
+   {
+    "title": "Premium Service Brands Acquires Three Brands, launches into 2020",
+    "link": "https://www.prnewswire.com/news-releases/premium-service-brands-acquires-three-brands-launches-into-2020-301006769.html",
+    "displayedLink": "https://www.prnewswire.com › news-releases › premium-service-brands-acqu...",
+    "snippet": "Since July 2018, Premium Service Brands has acquired three new brands with a combined revenue of approximately $20 million. Each acquisition ...",
+    "date": "Feb 18, 2020",
+    "position": 7
+   },
+   {
+    "title": "ProLift Garage Doors Franchise Review",
+    "link": "https://franchisesavailablenow.net/franchises/prolift-garage-doors-franchise-review/",
+    "displayedLink": "https://franchisesavailablenow.net › franchises › prolift-garage-doors-franch...",
+    "snippet": "ProLift Garage Doors became part of Premium Service Brands, a franchise organization specializing in home improvement and property services.",
+    "date": "4 days ago",
+    "position": 8
+   },
+   {
+    "title": "News & Press",
+    "link": "https://www.premiumservicebrands.com/press-center/news-press/",
+    "displayedLink": "https://www.premiumservicebrands.com › press-center › news-press",
+    "snippet": "News & Press. Looking for a service-based franchise opportunity with an established company? Learn more about Premium Service Brands today!",
+    "position": 9
+   },
+   {
+    "title": "ProLift Garage Doors Franchise Costs, Fees & Profit — 2025",
+    "link": "https://1851franchise.com/prolift-garage-doors-franchise-deep-dive-costs-fees-profit-2730902",
+    "displayedLink": "https://1851franchise.com › prolift-garage-doors-franch...",
+    "snippet": "ProLift Garage Doors is a franchise providing a range of services including installation, repair and maintenance for both residential and ...",
+    "date": "Dec 2, 2025",
+    "position": 10
+   }
+  ],
+  "peopleAlsoAsk": [
+   {
+    "question": "Who owns A1 garage door services?"
+   },
+   {
+    "question": "Who is Genie Garage Door owned by?"
+   },
+   {
+    "question": "Who bought Overhead Door Corporation?"
+   },
+   {
+    "question": "Who owns Precision Door?"
+   }
+  ],
+  "credits": 1
+ }
+}

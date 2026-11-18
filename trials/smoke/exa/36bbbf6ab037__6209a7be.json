@@ -1,0 +1,262 @@
+{
+ "trial_id": "36bbbf6ab037__exa__6209a7be__smoke",
+ "question_id": "36bbbf6ab037",
+ "vendor": "exa",
+ "config": {
+  "type": "auto",
+  "contents": {
+   "highlights": {
+    "maxCharacters": 500
+   }
+  }
+ },
+ "config_hash": "6209a7be",
+ "run_label": "smoke",
+ "requested_at": "2026-11-18T10:12:44Z",
+ "age_hours": 7.812,
+ "status": "ok",
+ "error": "",
+ "latency_ms": 1690.011579,
+ "provider_cost": {
+  "total": 0.007,
+  "search": {
+   "neural": 0.007
+  }
+ },
+ "est_cost_usd": 0.007,
+ "request": {
+  "query": "How many steps does the NanoSense lancing system reduce the routine preparation process to?",
+  "numResults": 10,
+  "type": "auto",
+  "contents": {
+   "highlights": {
+    "maxCharacters": 500
+   }
+  }
+ },
+ "results": [
+  {
+   "rank": 1,
+   "url": "https://www.prnewswire.com/news-releases/sterilance-medical-launches-bgm-partnership-initiative-featuring-nanosense-lancing-system-302943087.html",
+   "title": "SteriLance Medical Launches BGM Partnership Initiative Featuring NanoSense Lancing System",
+   "snippet": "SteriLance Medical \n\nNov 17, 2026, 21:24 ET\n\n...\n\nSUZHOU, China, Nov. 18, 2026 /PRNewswire/ -- SteriLance Medical (Suzhou) Inc., a medical device manufacturer and the developer of the NanoSense brand, today announced an initiative to expand collaboration with blood glucose monitoring (BGM) brands through an integrated lancing solution designed to enhance everyday testing.\n\n \n\nNanoSense\n\nWhile BGM innovation often focuses on meter accuracy, connectivity and test strip performance, the lancing process is also an important part of the user experience. Every glucose test begins with a finger prick, making the ease of preparing and using a lancing device relevant to daily testing.\n\nNanoSense combines a dedicated lancing device with proprietary disposable lancets. Its design simplifies routine preparation from nine steps to five, including loading a lancet without removing the device cap. The needle remains concealed during loading and use. NanoSense also features TPC motion-control technology, designed to control lancet movement and reduce vibration associated with end-of-stroke impact, alongside nine adjustable depth settings.",
+   "published_date": "2026-11-18T02:24:00.000Z"
+  },
+  {
+   "rank": 2,
+   "url": "https://asiatechtimes.com/story/sterilance-opens-nanosense-lancing-tie-up-to-glucose-meter-brands",
+   "title": "SteriLance opens NanoSense lancing to BGM brands",
+   "snippet": "By Sofia Reyes 18 Nov 2026\n\n...\n\n## What the device does\n\nNanoSense pairs a dedicated lancing device with disposable lancets made by the company. SteriLance said routine preparation takes five steps instead of nine, and that a lancet can be loaded without removing the device cap, with the needle concealed while loading and in use. The device uses TPC motion-control technology intended to govern lancet movement and reduce vibration from end-of-stroke impact, and it has nine adjustable depth settings.",
+   "published_date": "2026-11-18T02:24:00.000Z"
+  },
+  {
+   "rank": 3,
+   "url": "https://medicalsupplierhub.com/news/sterilance-medical-expands-nanosense-partnerships-with-blood-glucose-monitoring-brands",
+   "title": "SteriLance Medical Expands NanoSense Partnerships with Blood Glucose Monitoring Brands",
+   "snippet": "To address this, SteriLance Medical has developed NanoSense, a lancing system that combines a dedicated lancing device with specially designed disposable lancets. The system simplifies the preparation process from nine steps to just five, allowing users to load a lancet without removing the device cap. The needle also remains concealed during loading and use, offering added convenience.",
+   "published_date": "2026-11-18T00:00:00.000Z"
+  },
+  {
+   "rank": 4,
+   "url": "https://en.sterilance.com/innovative_products/NANOSense-lancing-device",
+   "title": "\"NANOSense\" Lancing Device & SoftSense Lancet (for export only) - SteriLance Medical (Suzhou) Inc.",
+   "snippet": "NANOSense needle loading for safe, low-pain home testing\n\nOptimized for frequent blood-glucose self-monitoring by people with diabetes, SoftSense™ lancets are single-use only and lock exclusively into NANOSense™ lancing devices for secure, at-home",
+   "published_date": null
+  },
+  {
+   "rank": 5,
+   "url": "https://www.mynanosense.com/",
+   "title": "NanoSense",
+   "snippet": "### Why Choose NanoSense?\n\nOne-Step Load, One-Press Eject; Pain‑Free; 64 % Faster; Fear‑Free\n\n###\n...\nNanoSense lancing devices\n\n### Load and Go\n\nOne-step load, one-press eject. No learning curve.\n...\nLancet Device\n\nOne-step needle loading for safe,",
+   "published_date": null
+  },
+  {
+   "rank": 6,
+   "url": "https://www.linkedin.com/posts/sterilance-medical_sterilance-nanosenselancingdevice-medicaldevices-activity-7471139262697156608-zwtr",
+   "title": "NANOSense Lancing Device for Smoother Diabetes Management",
+   "snippet": "✨ A key innovation of the device is the one-step needle loading and ejecting mechanism. This eliminates the need for repeated cap removal, significantly supporting a more convenient and user-friendly workflow for everyday diabetes management.",
+   "published_date": "2026-06-12T00:00:00.000Z"
+  },
+  {
+   "rank": 7,
+   "url": "https://www.prnewswire.com/br/comunicados-para-a-imprensa/a-sterilance-medical-lanca-iniciativa-de-parceria-com-a-bgm-apresentando-o-sistema-de-puncao-nanosense-302943539.html",
+   "title": "A SteriLance Medical lança iniciativa de parceria com a BGM, apresentando o sistema de punção NanoSense.",
+   "snippet": "O NanoSense combina um dispositivo de punção específico com lancetas descartáveis patenteadas. Seu design simplifica o preparo de rotina de nove para cinco etapas, incluindo o carregamento da lanceta sem remover a tampa do dispositivo. A agulha permanece oculta durante o carregamento e o uso.",
+   "published_date": "2026-11-18T08:03:00.000Z"
+  },
+  {
+   "rank": 8,
+   "url": "https://www.prnewswire.com/news-releases/cap-free-hidden-needle-onestep-lancing-pen-debuts-in-spainfirst-step-of-sterilances-european-roll-out-302502067.html",
+   "title": "Cap-Free, Hidden-Needle Onestep Lancing Pen Debuts in Spain--First Step of SteriLance's European Roll-out",
+   "snippet": "Onestep is the world's first cap-free, four-step lancing pen that keeps the needle hidden from\n...\n- Single-step needle loading & removal — insert a SoftSense lancet ... .\n- Four-step workflow — insert, twist, press, eject — around 70 % fewer actions than",
+   "published_date": "2025-07-10T03:49:00.000Z"
+  },
+  {
+   "rank": 9,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440167/",
+   "title": "Integrated Self-Monitoring of Blood Glucose System: Handling Step Analysis",
+   "snippet": "J Diabetes Sci Technol\n\n. 2012 Jul 1;6(4):938–946. doi: 10.1177/193229681200600427\n\n#\n...\nRequired Handling Steps to Perform Additional Tasks for 100 Routine Blood Glucose Measurements\n...\n| Accu-Chek Compact Plus | Ascensia Breeze2 | Accu-Chek Aviva |",
+   "published_date": null
+  },
+  {
+   "rank": 10,
+   "url": "https://www.prnewswire.com/pl/komunikat-prasowy/sterilance-medical-launches-bgm-partnership-initiative-featuring-nanosense-lancing-system-302943087.html",
+   "title": "SteriLance Medical Launches BGM Partnership Initiative Featuring NanoSense Lancing System",
+   "snippet": "NanoSense combines a dedicated lancing device with proprietary disposable lancets. Its design simplifies routine preparation from nine steps to five, including loading a lancet without removing the device cap. The needle remains concealed during loading and use.",
+   "published_date": "2026-11-18T02:24:00.000Z"
+  }
+ ],
+ "raw_sha256": "2884f67a137ff328ea3ffc1887888946cac483d1c61bc57dfa19bb4c22ac06c6",
+ "raw": {
+  "requestId": "16bc98119fff0e0347c2499d60b62571",
+  "resolvedSearchType": "",
+  "results": [
+   {
+    "id": "https://www.prnewswire.com/news-releases/sterilance-medical-launches-bgm-partnership-initiative-featuring-nanosense-lancing-system-302943087.html",
+    "title": "SteriLance Medical Launches BGM Partnership Initiative Featuring NanoSense Lancing System",
+    "url": "https://www.prnewswire.com/news-releases/sterilance-medical-launches-bgm-partnership-initiative-featuring-nanosense-lancing-system-302943087.html",
+    "publishedDate": "2026-11-18T02:24:00.000Z",
+    "author": "SteriLance Medical",
+    "highlights": [
+     "SteriLance Medical \n\nNov 17, 2026, 21:24 ET\n\n...\n\nSUZHOU, China, Nov. 18, 2026 /PRNewswire/ -- SteriLance Medical (Suzhou) Inc., a medical device manufacturer and the developer of the NanoSense brand, today announced an initiative to expand collaboration with blood glucose monitoring (BGM) brands through an integrated lancing solution designed to enhance everyday testing.\n\n \n\nNanoSense\n\nWhile BGM innovation often focuses on meter accuracy, connectivity and test strip performance, the lancing process is also an important part of the user experience. Every glucose test begins with a finger prick, making the ease of preparing and using a lancing device relevant to daily testing.\n\nNanoSense combines a dedicated lancing device with proprietary disposable lancets. Its design simplifies routine preparation from nine steps to five, including loading a lancet without removing the device cap. The needle remains concealed during loading and use. NanoSense also features TPC motion-control technology, designed to control lancet movement and reduce vibration associated with end-of-stroke impact, alongside nine adjustable depth settings."
+    ],
+    "image": "https://mmx.prnewswire.com/media/MS2031999/20261110101843EST_image_1.jpg?id=OA3086736&p=facebook"
+   },
+   {
+    "id": "https://asiatechtimes.com/story/sterilance-opens-nanosense-lancing-tie-up-to-glucose-meter-brands",
+    "title": "SteriLance opens NanoSense lancing to BGM brands",
+    "url": "https://asiatechtimes.com/story/sterilance-opens-nanosense-lancing-tie-up-to-glucose-meter-brands",
+    "publishedDate": "2026-11-18T02:24:00.000Z",
+    "author": "Sofia Reyes",
+    "highlights": [
+     "By Sofia Reyes 18 Nov 2026\n\n...\n\n## What the device does\n\nNanoSense pairs a dedicated lancing device with disposable lancets made by the company. SteriLance said routine preparation takes five steps instead of nine, and that a lancet can be loaded without removing the device cap, with the needle concealed while loading and in use. The device uses TPC motion-control technology intended to govern lancet movement and reduce vibration from end-of-stroke impact, and it has nine adjustable depth settings."
+    ],
+    "image": "https://asiatechtimes.com/uploads/c9dab5404dade6e32d945904.jpg"
+   },
+   {
+    "id": "https://medicalsupplierhub.com/news/sterilance-medical-expands-nanosense-partnerships-with-blood-glucose-monitoring-brands",
+    "title": "SteriLance Medical Expands NanoSense Partnerships with Blood Glucose Monitoring Brands",
+    "url": "https://medicalsupplierhub.com/news/sterilance-medical-expands-nanosense-partnerships-with-blood-glucose-monitoring-brands",
+    "publishedDate": "2026-11-18T00:00:00.000Z",
+    "highlights": [
+     "To address this, SteriLance Medical has developed NanoSense, a lancing system that combines a dedicated lancing device with specially designed disposable lancets. The system simplifies the preparation process from nine steps to just five, allowing users to load a lancet without removing the device cap. The needle also remains concealed during loading and use, offering added convenience."
+    ],
+    "image": "https://medicalsupplierhub.com/logo_dark_bg-removebg-preview.png"
+   },
+   {
+    "id": "https://en.sterilance.com/innovative_products/NANOSense-lancing-device",
+    "title": "\"NANOSense\" Lancing Device & SoftSense Lancet (for export only) - SteriLance Medical (Suzhou) Inc.",
+    "url": "https://en.sterilance.com/innovative_products/NANOSense-lancing-device",
+    "highlights": [
+     "NANOSense needle loading for safe, low-pain home testing\n\nOptimized for frequent blood-glucose self-monitoring by people with diabetes, SoftSense™ lancets are single-use only and lock exclusively into NANOSense™ lancing devices for secure, at-home"
+    ]
+   },
+   {
+    "id": "https://www.mynanosense.com/",
+    "title": "NanoSense",
+    "url": "https://www.mynanosense.com/",
+    "highlights": [
+     "### Why Choose NanoSense?\n\nOne-Step Load, One-Press Eject; Pain‑Free; 64 % Faster; Fear‑Free\n\n###\n...\nNanoSense lancing devices\n\n### Load and Go\n\nOne-step load, one-press eject. No learning curve.\n...\nLancet Device\n\nOne-step needle loading for safe,"
+    ]
+   },
+   {
+    "id": "https://www.linkedin.com/posts/sterilance-medical_sterilance-nanosenselancingdevice-medicaldevices-activity-7471139262697156608-zwtr",
+    "title": "NANOSense Lancing Device for Smoother Diabetes Management",
+    "url": "https://www.linkedin.com/posts/sterilance-medical_sterilance-nanosenselancingdevice-medicaldevices-activity-7471139262697156608-zwtr",
+    "publishedDate": "2026-06-12T00:00:00.000Z",
+    "highlights": [
+     "✨ A key innovation of the device is the one-step needle loading and ejecting mechanism. This eliminates the need for repeated cap removal, significantly supporting a more convenient and user-friendly workflow for everyday diabetes management."
+    ]
+   },
+   {
+    "id": "https://www.prnewswire.com/br/comunicados-para-a-imprensa/a-sterilance-medical-lanca-iniciativa-de-parceria-com-a-bgm-apresentando-o-sistema-de-puncao-nanosense-302943539.html",
+    "title": "A SteriLance Medical lança iniciativa de parceria com a BGM, apresentando o sistema de punção NanoSense.",
+    "url": "https://www.prnewswire.com/br/comunicados-para-a-imprensa/a-sterilance-medical-lanca-iniciativa-de-parceria-com-a-bgm-apresentando-o-sistema-de-puncao-nanosense-302943539.html",
+    "publishedDate": "2026-11-18T08:03:00.000Z",
+    "author": "SteriLance Medical",
+    "highlights": [
+     "O NanoSense combina um dispositivo de punção específico com lancetas descartáveis patenteadas. Seu design simplifica o preparo de rotina de nove para cinco etapas, incluindo o carregamento da lanceta sem remover a tampa do dispositivo. A agulha permanece oculta durante o carregamento e o uso."
+    ],
+    "image": "https://mmx.prnewswire.com/media/MS2031999/20261110101843EST_image_1.jpg?id=OA3086738&p=facebook"
+   },
+   {
+    "id": "https://www.prnewswire.com/news-releases/cap-free-hidden-needle-onestep-lancing-pen-debuts-in-spainfirst-step-of-sterilances-european-roll-out-302502067.html",
+    "title": "Cap-Free, Hidden-Needle Onestep Lancing Pen Debuts in Spain--First Step of SteriLance's European Roll-out",
+    "url": "https://www.prnewswire.com/news-releases/cap-free-hidden-needle-onestep-lancing-pen-debuts-in-spainfirst-step-of-sterilances-european-roll-out-302502067.html",
+    "publishedDate": "2025-07-10T03:49:00.000Z",
+    "author": "SteriLance Medical",
+    "highlights": [
+     "Onestep is the world's first cap-free, four-step lancing pen that keeps the needle hidden from\n...\n- Single-step needle loading & removal — insert a SoftSense lancet ... .\n- Four-step workflow — insert, twist, press, eject — around 70 % fewer actions than"
+    ],
+    "image": "https://mma.prnewswire.com/media/2728413/image_5020157_8534348.jpg?p=facebook"
+   },
+   {
+    "id": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440167/",
+    "title": "Integrated Self-Monitoring of Blood Glucose System: Handling Step Analysis",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440167/",
+    "highlights": [
+     "J Diabetes Sci Technol\n\n. 2012 Jul 1;6(4):938–946. doi: 10.1177/193229681200600427\n\n#\n...\nRequired Handling Steps to Perform Additional Tasks for 100 Routine Blood Glucose Measurements\n...\n| Accu-Chek Compact Plus | Ascensia Breeze2 | Accu-Chek Aviva |"
+    ],
+    "image": "https://cdn.ncbi.nlm.nih.gov/pmc/cms/images/pmc-card-share.jpg?_=0",
+    "entities": [
+     {
+      "id": "https://exa.ai/library/publication/4jw15t7frd4",
+      "type": "publication",
+      "version": 1,
+      "properties": {
+       "title": "Integrated Self-Monitoring of Blood Glucose System: Handling Step Analysis",
+       "year": 2012,
+       "date": "2012-07-01",
+       "type": "article",
+       "language": "en",
+       "citationCount": 10,
+       "authors": [
+        {
+         "name": "Guido Freckmann",
+         "id": null
+        },
+        {
+         "name": "Christina Schmid",
+         "id": null
+        },
+        {
+         "name": "K Ruhland",
+         "id": null
+        },
+        {
+         "name": "Annette Baumstark",
+         "id": null
+        },
+        {
+         "name": "Cornelia Haug",
+         "id": null
+        }
+       ],
+       "referenceCount": 13,
+       "abstract": "Self-monitoring of blood glucose (SMBG) implicates a number of handling steps with the meter and the lancing device. Numerous user errors can occur during SMBG, and each step adds to the complexity of use. This report compares the required steps to perform SMBG of one fully integrated (the second generation of the Accu-Chek® Mobile), three partly integrated (Accu-Chek Compact Plus, Ascensia® Breeze®2, and Accu-Chek Aviva), and six conventional (Bayer Contour®, Bayer Contour USB, BGStar™, FreeStyle Lite®, OneTouch® Ultra® 2, and OneTouch Verio™Pro) systems. The results show that the fully integrated system reduces the number of steps to perform SMBG. The mean decrease is approximately 70% compared with the other systems. We assume that a reduction of handling steps also reduces the risk of potential user errors and improves the user-friendliness of the system.",
+       "doi": "10.1177/193229681200600427"
+      }
+     }
+    ]
+   },
+   {
+    "id": "https://www.prnewswire.com/pl/komunikat-prasowy/sterilance-medical-launches-bgm-partnership-initiative-featuring-nanosense-lancing-system-302943087.html",
+    "title": "SteriLance Medical Launches BGM Partnership Initiative Featuring NanoSense Lancing System",
+    "url": "https://www.prnewswire.com/pl/komunikat-prasowy/sterilance-medical-launches-bgm-partnership-initiative-featuring-nanosense-lancing-system-302943087.html",
+    "publishedDate": "2026-11-18T02:24:00.000Z",
+    "author": "SteriLance Medical",
+    "highlights": [
+     "NanoSense combines a dedicated lancing device with proprietary disposable lancets. Its design simplifies routine preparation from nine steps to five, including loading a lancet without removing the device cap. The needle remains concealed during loading and use."
+    ],
+    "image": "https://mmx.prnewswire.com/media/MS2031999/20261110101843EST_image_1.jpg?id=OA3086736&p=facebook"
+   }
+  ],
+  "searchTime": 1548.6,
+  "costDollars": {
+   "total": 0.007,
+   "search": {
+    "neural": 0.007
+   }
+  }
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "trial_id": "17f1772e5fc9__serper__e472d072__smoke",
+ "question_id": "17f1772e5fc9",
+ "vendor": "serper",
+ "config": {
+  "endpoint": "search"
+ },
+ "config_hash": "e472d072",
+ "run_label": "smoke",
+ "requested_at": "2026-11-18T10:12:46Z",
+ "age_hours": 331.963,
+ "status": "ok",
+ "error": "",
+ "latency_ms": 1115.7062340000011,
+ "provider_cost": {
+  "credits": 1
+ },
+ "est_cost_usd": 0.001,
+ "request": {
+  "q": "What is the abstract number for the TuHURA Biosciences poster presentation titled 'Inhibition of the delta opioid receptor (DOR) on myeloid-derived suppressor cells (MDSCs) significantly reduces Cxcl10, Saa3 and Acod1 gene expression'?",
+  "num": 10
+ },
+ "results": [
+  {
+   "rank": 1,
+   "url": "https://ir.tuhurabio.com/news-events/press-releases/detail/54/tuhura-biosciences-announces-three-presentations-at-the-68th-american-society-of-hematology-annual-meeting-and-exposition",
+   "title": "TuHURA Biosciences Announces Three Presentations at the 68th ...",
+   "snippet": "Presentations highlight the role of the Delta Opioid Receptor (DOR) as a novel target central to the regulation of multiple genes involved ...",
+   "published_date": "Nov 4, 2026"
+  },
+  {
+   "rank": 2,
+   "url": "https://www.prnewswire.com/news-releases/tuhura-biosciences-announces-three-presentations-at-the-68th-american-society-of-hematology-annual-meeting-and-exposition-302929038.html",
+   "title": "TuHURA Biosciences Announces Three Presentations at the 68th ...",
+   "snippet": "Presentations highlight the role of the Delta Opioid Receptor (DOR) as a novel target central to the regulation of multiple genes involved ...",
+   "published_date": "Nov 4, 2026"
+  },
+  {
+   "rank": 3,
+   "url": "https://ir.tuhurabio.com/_assets/_0be24dfcc7889479aebfead638860be5/tuhurabio/news/2025-11-03_TuHURA_Biosciences_Discovery_Research_on_29.pdf",
+   "title": "TuHURA Biosciences Discovery Research",
+   "snippet": "TuHURA will present these updated results along with a poster presentation of the effects of DOR inhibition on TAMs, another immunosuppressive ...",
+   "published_date": "Nov 3, 2025"
+  },
+  {
+   "rank": 4,
+   "url": "https://tuhurabio.com/dor/",
+   "title": "Delta Opioid Receptor (DOR) Technology",
+   "snippet": "Inhibiting and reprograming MDSC function represents a promising novel approach to overcome MDSC-induced tumor microenvironment immunosuppression and acquired ...",
+   "published_date": null
+  },
+  {
+   "rank": 5,
+   "url": "https://scr.zacks.com/news/news-details/2025/HURA-Focus-on-the-Delta-Opioid-Receptor-article/default.aspx",
+   "title": "HURA: Focus on the Delta Opioid Receptor",
+   "snippet": "The content highlighted DOR expression on myeloid-derived suppressor cells (MDSCs) and the effects of DOR inhibition on tumor-associated ...",
+   "published_date": "Dec 22, 2025"
+  },
+  {
+   "rank": 6,
+   "url": "https://www.prnewswire.com/news-releases/tuhura-biosciences-discovery-research-on-targeting-the-delta-opioid-receptor-dor-to-reprogram-myeloid-derived-suppressor-cells-mdscs-selected-for-oral-presentation-at-the-67th-ash-annual-meeting-and-exposition-302602298.html",
+   "title": "TuHURA Biosciences Discovery Research on Targeting the Delta ...",
+   "snippet": "TuHURA Biosciences Discovery Research on Targeting the Delta Opioid Receptor (DOR) to Reprogram Myeloid-Derived Suppressor Cells (MDSCs) ...",
+   "published_date": "Nov 3, 2025"
+  },
+  {
+   "rank": 7,
+   "url": "https://tuhurabio.com/tumor-microenvironment-modulators/",
+   "title": "Tumor Microenvironment Modulators - TuHURA Biosciences, Inc.",
+   "snippet": "Myeloid-Derived Suppressor Cells Hinder the Anti-Cancer Activity of Immune Checkpoint Inhibitors. Targeting MDSC for Immune-Checkpoint Blockade in Cancer ...",
+   "published_date": null
+  },
+  {
+   "rank": 8,
+   "url": "https://jglobal.jst.go.jp/en/detail?JGLOBAL_ID=202602291290258640",
+   "title": "Delta opioid receptor (DOR) expression on myeloid-derived ...",
+   "snippet": "J-GLOBAL ID：202602291290258640 Reference number：26A0246173. Delta opioid receptor (DOR) expression on myeloid-derived suppressor cells (MDSCs) represents a ...",
+   "published_date": null
+  },
+  {
+   "rank": 9,
+   "url": "https://www.marketscreener.com/news/tuhura-biosciences-presents-data-demonstrating-the-delta-opioid-receptor-as-a-new-target-in-overcomi-ce7d51d2d88bf12d",
+   "title": "TuHURA Biosciences Presents Data Demonstrating the Delta Opioid ...",
+   "snippet": "The study showed that antagonism of the DOR with a specific inhibitor modulated a variety of direct and indirect MDSC-mediated immunosuppressive ...",
+   "published_date": "Dec 8, 2025"
+  },
+  {
+   "rank": 10,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10331502/",
+   "title": "Regulation of delta opioid receptor expression by anti-CD3-epsilon ...",
+   "snippet": "by MD Li · 1999 · Cited by 42 — Abstract. Previous studies have shown that low levels of delta opioid receptor (DOR) mRNA were detectable by reverse transcription polymerase chain reaction (RT ...",
+   "published_date": null
+  }
+ ],
+ "raw_sha256": "2746230e7f8cab56090d9fc5a9bd9e446c41953485bee7f9e67af9889063d74d",
+ "raw": {
+  "searchParameters": {
+   "q": "What is the abstract number for the TuHURA Biosciences poster presentation titled 'Inhibition of the delta opioid receptor (DOR) on myeloid-derived suppressor cells (MDSCs) significantly reduces Cxcl10, Saa3 and Acod1 gene expression'?",
+   "type": "search",
+   "num": 10,
+   "engine": "google"
+  },
+  "organic": [
+   {
+    "title": "TuHURA Biosciences Announces Three Presentations at the 68th ...",
+    "link": "https://ir.tuhurabio.com/news-events/press-releases/detail/54/tuhura-biosciences-announces-three-presentations-at-the-68th-american-society-of-hematology-annual-meeting-and-exposition",
+    "displayedLink": "https://ir.tuhurabio.com › news-events › ... › tuhura-biosciences-announce...",
+    "snippet": "Presentations highlight the role of the Delta Opioid Receptor (DOR) as a novel target central to the regulation of multiple genes involved ...",
+    "date": "Nov 4, 2026",
+    "position": 1
+   },
+   {
+    "title": "TuHURA Biosciences Announces Three Presentations at the 68th ...",
+    "link": "https://www.prnewswire.com/news-releases/tuhura-biosciences-announces-three-presentations-at-the-68th-american-society-of-hematology-annual-meeting-and-exposition-302929038.html",
+    "displayedLink": "https://www.prnewswire.com › news-releases › tuhura-biosciences-announce...",
+    "snippet": "Presentations highlight the role of the Delta Opioid Receptor (DOR) as a novel target central to the regulation of multiple genes involved ...",
+    "date": "Nov 4, 2026",
+    "position": 2
+   },
+   {
+    "title": "TuHURA Biosciences Discovery Research",
+    "link": "https://ir.tuhurabio.com/_assets/_0be24dfcc7889479aebfead638860be5/tuhurabio/news/2025-11-03_TuHURA_Biosciences_Discovery_Research_on_29.pdf",
+    "displayedLink": "https://ir.tuhurabio.com › _assets › ... › 2025-11-03_TuHURA_Bioscienc...",
+    "snippet": "TuHURA will present these updated results along with a poster presentation of the effects of DOR inhibition on TAMs, another immunosuppressive ...",
+    "date": "Nov 3, 2025",
+    "position": 3
+   },
+   {
+    "title": "Delta Opioid Receptor (DOR) Technology",
+    "link": "https://tuhurabio.com/dor/",
+    "displayedLink": "https://tuhurabio.com › dor",
+    "snippet": "Inhibiting and reprograming MDSC function represents a promising novel approach to overcome MDSC-induced tumor microenvironment immunosuppression and acquired ...",
+    "position": 4
+   },
+   {
+    "title": "HURA: Focus on the Delta Opioid Receptor",
+    "link": "https://scr.zacks.com/news/news-details/2025/HURA-Focus-on-the-Delta-Opioid-Receptor-article/default.aspx",
+    "displayedLink": "https://scr.zacks.com › news › ... › default.aspx",
+    "snippet": "The content highlighted DOR expression on myeloid-derived suppressor cells (MDSCs) and the effects of DOR inhibition on tumor-associated ...",
+    "date": "Dec 22, 2025",
+    "position": 5
+   },
+   {
+    "title": "TuHURA Biosciences Discovery Research on Targeting the Delta ...",
+    "link": "https://www.prnewswire.com/news-releases/tuhura-biosciences-discovery-research-on-targeting-the-delta-opioid-receptor-dor-to-reprogram-myeloid-derived-suppressor-cells-mdscs-selected-for-oral-presentation-at-the-67th-ash-annual-meeting-and-exposition-302602298.html",
+    "displayedLink": "https://www.prnewswire.com › news-releases › tuhura-biosciences-discover...",
+    "snippet": "TuHURA Biosciences Discovery Research on Targeting the Delta Opioid Receptor (DOR) to Reprogram Myeloid-Derived Suppressor Cells (MDSCs) ...",
+    "date": "Nov 3, 2025",
+    "position": 6
+   },
+   {
+    "title": "Tumor Microenvironment Modulators - TuHURA Biosciences, Inc.",
+    "link": "https://tuhurabio.com/tumor-microenvironment-modulators/",
+    "displayedLink": "https://tuhurabio.com › tumor-microenvironment-modu...",
+    "snippet": "Myeloid-Derived Suppressor Cells Hinder the Anti-Cancer Activity of Immune Checkpoint Inhibitors. Targeting MDSC for Immune-Checkpoint Blockade in Cancer ...",
+    "position": 7
+   },
+   {
+    "title": "Delta opioid receptor (DOR) expression on myeloid-derived ...",
+    "link": "https://jglobal.jst.go.jp/en/detail?JGLOBAL_ID=202602291290258640",
+    "displayedLink": "https://jglobal.jst.go.jp › en › detail",
+    "snippet": "J-GLOBAL ID：202602291290258640 Reference number：26A0246173. Delta opioid receptor (DOR) expression on myeloid-derived suppressor cells (MDSCs) represents a ...",
+    "position": 8
+   },
+   {
+    "title": "TuHURA Biosciences Presents Data Demonstrating the Delta Opioid ...",
+    "link": "https://www.marketscreener.com/news/tuhura-biosciences-presents-data-demonstrating-the-delta-opioid-receptor-as-a-new-target-in-overcomi-ce7d51d2d88bf12d",
+    "displayedLink": "https://www.marketscreener.com › news › tuhura-biosciences-presents...",
+    "snippet": "The study showed that antagonism of the DOR with a specific inhibitor modulated a variety of direct and indirect MDSC-mediated immunosuppressive ...",
+    "date": "Dec 8, 2025",
+    "position": 9
+   },
+   {
+    "title": "Regulation of delta opioid receptor expression by anti-CD3-epsilon ...",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/10331502/",
+    "displayedLink": "https://pubmed.ncbi.nlm.nih.gov › 10331502",
+    "snippet": "by MD Li · 1999 · Cited by 42 — Abstract. Previous studies have shown that low levels of delta opioid receptor (DOR) mRNA were detectable by reverse transcription polymerase chain reaction (RT ...",
+    "position": 10
+   }
+  ],
+  "credits": 1
+ }
+}
