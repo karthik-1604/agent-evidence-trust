@@ -86,4 +86,9 @@ every provider accepted `tool_choice="required"` and returned a valid tool call 
   analysis checks that results don't depend on collection day.
 
 ## Deviations
-_None yet._
+- **2026-11-18, error handling (collection only; analysis unchanged).** The Gemini key turned out to
+  be on the free tier (500 requests/day), so the first run stopped with HTTP 429 "quota exceeded".
+  A quota or rate-limit response is not a model answer, so it is no longer saved as a trial with
+  status `error`. Such calls are simply re-run later, and the "re-run once, then exclude" rule
+  applies only to genuine errors. The 10 quota-error files saved before this change are re-run under
+  the new rule. Collection for Gemini is spread over days, like the Groq models.

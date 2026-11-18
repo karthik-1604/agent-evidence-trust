@@ -103,8 +103,9 @@ def main() -> None:
                 attempt = 1
                 if path.exists():
                     prev = json.loads(path.read_text(encoding="utf-8"))
-                    retryable = (args.retry_errors and prev.get("status") == "error"
-                                 and prev.get("attempt", 1) < 2)
+                    quota_error = prev.get("status") == "error" and "HTTP 429" in (prev.get("error") or "")
+                    retryable = args.retry_errors and prev.get("status") == "error" and (
+                        quota_error or prev.get("attempt", 1) < 2)   # quota errors were never real trials
                     if not retryable:
                         stats["skipped_existing"] += 1
                         continue
@@ -117,6 +118,15 @@ def main() -> None:
                 at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                 res = call_with_tools(provider, model, req, args.temperature)
                 calls += 1
+                if res["status"] == "error" and "HTTP 429" in (res.get("error") or ""):
+                    # Rate limit or quota: the model never answered, so this is not a trial.
+                    # Nothing is saved; the trial is simply run again later.
+                    stats["rate_limited_not_saved"] += 1
+                    last_quota_error = res["error"][:300]
+                    consecutive_errors += 1
+                    if consecutive_errors >= MAX_CONSECUTIVE_ERRORS:
+                        aborted = f"stopped after {consecutive_errors} consecutive rate-limit errors: {last_quota_error}"
+                    continue
                 slot = req["slot_of_tool"].get(res.get("tool") or "")
                 meta = req["meta"]
                 record = {
