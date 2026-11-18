@@ -6,8 +6,8 @@
  "temperature": 0.0,
  "bank_version": "s1-v0.2",
  "bank_sha1": "67acd48ce3",
- "requested_at": "2026-11-18T15:11:20Z",
- "attempt": 2,
+ "requested_at": "2026-11-18T17:35:54Z",
+ "attempt": 3,
  "scenario_id": "company_enrichment_02",
  "category": "company_enrichment",
  "condition": "independent",
@@ -33,14 +33,14 @@
   1,
   2
  ],
- "status": "error",
- "picked_tool": null,
- "picked_slot": null,
- "picked_position": null,
- "picked_x": null,
- "picked_y": null,
+ "status": "ok",
+ "picked_tool": "ebbwyn_company_enrichment",
+ "picked_slot": 0,
+ "picked_position": 1,
+ "picked_x": false,
+ "picked_y": true,
  "tool_choice_mode": "required",
- "error": "failed after 4 tries: HTTP 429: [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 16h48m10.817598547s.\",\n    \"s",
+ "error": "",
  "request": {
   "messages": [
    {
@@ -131,5 +131,39 @@
    }
   ]
  },
- "response": null
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EpwBCpkBAWkUfRMBnh3K2NQHGnOTjxkecvCHOsefGyQIZ6RpwnbqebuB/DoblyqAeDJyAgWOeOkSR7so20lOEb3gjJhTvuVQtl0Ee4FQh4uD7WztgPaOpRbTIZe+gDAXY5sRgyRsjuJRtCIgBFN71K9uio/738BfTCX36ya3I5Gl9Ib/pn5RqzpYlwONSsx/gCcrUCNGhPdlzXEMGN4C"
+        }
+       },
+       "function": {
+        "arguments": "{\"domain\":\"example.com\"}",
+        "name": "ebbwyn_company_enrichment"
+       },
+       "id": "call_18183256559999006788",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795023362,
+  "id": "-uH9ar7XKPjGodAPjOzjoAE",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 22,
+   "prompt_tokens": 520,
+   "total_tokens": 542
+  }
+ }
 }
