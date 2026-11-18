@@ -1,7 +1,9 @@
 # private planning and assistant files — never public
 CLAUDE.md
 PLAN.md
+DESIGN.md
 summary.md
+_private/
 notes/
 *.private.md
 

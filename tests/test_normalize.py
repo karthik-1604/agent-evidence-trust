@@ -1,4 +1,4 @@
-from sfb.normalize import answer_forms, contains_answer, norm, numeric_variants, url_key
+from aet.common.normalize import answer_forms, contains_answer, norm, numeric_variants, url_key
 
 
 def test_norm_strips_currency_and_separators():

@@ -51,14 +51,14 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python -c "from sfb import llm; [print(p, sorted(llm.list_models(p))) for p in ('groq','gemini')]"
+        run: python -c "from aet.common import llm; [print(p, sorted(llm.list_models(p))) for p in ('groq','gemini')]"
 
       - name: Build questions
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: >
-          python -m sfb.build_questions
+          python -m aet.benchmark.build_questions
           --batch "${{ inputs.batch }}"
           --per-bucket "${{ inputs.per_bucket }}"
           --buckets "${{ inputs.buckets }}"

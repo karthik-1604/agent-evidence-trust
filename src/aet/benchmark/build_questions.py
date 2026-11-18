@@ -1,6 +1,6 @@
 """Build an age-stratified batch of questions.
 
-    python -m sfb.build_questions --batch pilot-2026-11-19 --per-bucket 3
+    python -m aet.benchmark.build_questions --batch pilot-2026-11-19 --per-bucket 3
 
 Writes to --out (the checked-out `data` branch):
     questions/<question_id>.json     one record per kept question (review.status = pending)
@@ -19,8 +19,9 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import author, llm, newswire
-from .config import AGE_BUCKETS, MAX_CONSECUTIVE_ERRORS, PRICES_PER_M
+from . import author, newswire
+from ..common import llm
+from ..common.config import AGE_BUCKETS, MAX_CONSECUTIVE_ERRORS, PRICES_PER_M
 
 
 def _qid(url: str, question: str) -> str:

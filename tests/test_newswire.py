@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sfb.newswire import parse_et, parse_listing, parse_release
+from aet.benchmark.newswire import parse_et, parse_listing, parse_release
 
 LISTING = """
 <div class="row newsCards">

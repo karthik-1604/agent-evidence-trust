@@ -1,4 +1,4 @@
-from sfb.author import prefilter
+from aet.benchmark.author import prefilter
 
 EN = ("Acme Corp today announced that it has raised $40 million in a Series B round led by Example "
       "Ventures. The company will use the funding to expand its platform and to hire engineers in "

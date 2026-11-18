@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 import requests
 from bs4 import BeautifulSoup
 
-from .config import NEWSWIRE_DELAY_S, USER_AGENT
+from ..common.config import NEWSWIRE_DELAY_S, USER_AGENT
 
 BASE = "https://www.prnewswire.com"
 LIST_URL = BASE + "/news-releases/news-releases-list/?page={page}&pagesize={size}"

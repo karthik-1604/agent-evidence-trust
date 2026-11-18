@@ -7,10 +7,10 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from . import llm
-from .config import AUTHOR_MODEL, GATE_MODEL, MAX_RELEASE_CHARS
+from ..common import llm
+from ..common.config import AUTHOR_MODEL, GATE_MODEL, MAX_RELEASE_CHARS
 from .newswire import Release
-from .normalize import contains_answer, norm
+from ..common.normalize import contains_answer, norm
 
 AUTHOR_SYSTEM = (
     "You write questions for a benchmark that tests whether web search engines have indexed a "

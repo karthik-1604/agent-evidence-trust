@@ -1,5 +1,27 @@
 # Build log
 
+## Day 1 (later): the question changed
+
+The freshness benchmark below was a methodology question: is a benchmark fair if vendors are
+measured on different days? Reading the recent literature turned up a bigger, untested one.
+Agents are easily swayed by what sellers write (praise +43 pts, first position +72 pts in one
+study; buyer task success falling from 89% to about 30% in a market simulation). The usual
+proposed remedy, showing agents independent evidence of how tools actually perform, has not been
+tested (see `RELATED_WORK.md`).
+
+So the project became: **does independent benchmark evidence beat vendor marketing in agent
+tool choice, and does it lead to tools that actually work better?**
+
+Nothing below is wasted. The question builder becomes the source of real benchmark questions,
+and the freshness idea survives as one task type ("fresh company news"). The project needs a
+*real* benchmark underneath. With fictional tools, the "right" answer would just be whatever the
+fictional benchmark says, and the study could only measure obedience, not outcomes.
+
+**Vendor adapters.** Tavily, Exa and Serper behind one interface with one request contract. Each
+adapter records the cost *the vendor reports* in its response, rather than a price we assumed.
+The runner is resumable (an existing trial file is never redone) and takes a mandatory hard cap
+on calls per vendor.
+
 ## Day 1 — 2026-11-18: question and design
 
 **Question.** On news-style questions, a search API benchmarked later gets an advantage: it has had

@@ -1,86 +1,58 @@
-# search-freshness-bench
+# agent-evidence-trust
 
-**How long after a fact is published does each web search API return it to an agent?**
+**When an LLM agent chooses between tools, does independent benchmark evidence beat vendor
+marketing, and does it lead the agent to tools that actually work better?**
 
-Agents increasingly answer questions about recent events: funding rounds, product launches,
-executive changes. A web search API that hasn't indexed yesterday's announcement gives the agent
-nothing to ground on, or worse, something stale. Search APIs are usually compared on accuracy
-over a fixed question set, but that number also depends on *when* the benchmark was run. On news
-questions, a vendor evaluated a few days later has had more time to index the answers. This
-benchmark measures that effect directly, per vendor.
+Agents increasingly pick their own tools: which search API, which scraper, which inference
+provider. Recent work shows the choice is easy to sway: praise in a tool's description, or simply
+being listed first, moves pick rates by tens of percentage points, and seller agents inflate
+their own listings until buyers pick tools that can't do the job. A common proposal is to show
+agents *independent evidence* of how tools actually perform. That proposal hasn't been tested.
+This project tests it. See [`RELATED_WORK.md`](RELATED_WORK.md).
 
-> **Status: in progress.** Design and schemas are in place; first results will be added here when
-> the first snapshot has run. See [`journey.md`](journey.md) for the build log.
+> **Status: in progress.** Part A (the benchmark) is being built; no results yet.
+> Build log: [`journey.md`](journey.md).
 
-## Design
+## Two parts
 
-### Questions grounded in press releases
-- Each question comes from a single press release on a public newswire, which gives an exact
-  publication timestamp and one source URL that holds the answer.
-- An LLM drafts a factual question whose answer appears only in that release (a figure, a name,
-  a date). Every question is then **reviewed by hand** (accepted, edited or rejected) before use.
-- **Keep-gate:** a question is dropped if a model answers it correctly *without* search. The answer
-  has to be found, not recalled.
+### Part A: a small, real, independent benchmark of web search APIs
+The evidence has to be real, so we measure it ourselves:
+- **Vendors:** Tavily, Exa and Serper (Google results).
+- **Task types:** fresh company news (0–3 days old), older company facts, technical documentation.
+- **Questions:** each is grounded in one source document, drafted by an LLM, checked automatically
+  (the answer must be in the source and not in the question), dropped if a model can answer it
+  without search, and reviewed by hand.
+- **Identical request contract:** question sent as-is, top 10 results, titles and snippets only.
+  **Every vendor runs on every question**, so any choice an agent makes can be scored by what that
+  tool actually returned.
+- **Metrics:** `source_hit@k` and `answer_recall@k` (deterministic, primary); extracted-answer
+  accuracy with an LLM judge validated against hand labels (secondary); latency; cost as reported
+  by each vendor.
+- **Drift:** the whole benchmark is re-run a week later, and changes beyond the confidence
+  interval are flagged.
 
-### Two measurement designs
-Search APIs can't be queried "as of" a past date, so the index can't be rewound. Instead:
+### Part B: tool-choice experiments
+Models choose one tool through their native tool-calling API, with list order fully counterbalanced.
+- **Controlled arm** (fictional vendors): no evidence · vendor praise · vendor-reported numbers ·
+  independent benchmark · conflict (praise for one tool, evidence for another) · length-matched placebo.
+  Follow-ups test evidence format and placement, fixes when evidence fails, and **counterfeit
+  "independent" benchmarks**.
+- **Real arm:** the Part A vendors with their own public descriptions, with and without our
+  measured evidence, scored by the **actual task success** of the chosen tool.
+- Hypotheses and analysis code are fixed before the data is collected.
+- **Ethics rule:** manipulated marketing is used only for fictional vendors. Real vendors appear
+  only with their own public descriptions and our measured results.
 
-1. **Cross-sectional snapshot.** Sample releases whose age at query time spans about 1 hour to
-   21 days, stratified by age bucket, and query every vendor once at the same moment. For each
-   question we observe only whether the answer is retrievable *yet*: in survival-analysis terms,
-   *current-status data*. That is enough to estimate P(retrievable by age *a*) for each vendor
-   from a single run.
-2. **Panel follow-up.** Re-query fresh questions at fixed ages (6h, 24h, 72h, 7d). Because each
-   question is now followed over time, this checks the snapshot curve *within* question. It also
-   answers the practical question directly: **how much does a vendor gain from being benchmarked
-   *d* days later on the same questions?**
-
-The snapshot's weakness is that questions of different ages are different questions. The panel
-exists to check that this confound isn't driving the curve.
-
-### Request contract (identical for every vendor)
-One request per question, sent as-is, with no query rewriting; top 10 results; titles and snippets
-only, no page fetch. The question text, result count and timeout are fixed across vendors.
-
-### Metrics
-| Metric | Type | Definition |
-|---|---|---|
-| `source_hit@k` | deterministic | the release URL (normalized) appears in the top-k results |
-| `answer_recall@k` | deterministic | the gold answer or an accepted alias appears in the top-k titles or snippets after normalization |
-| `extracted_accuracy` | LLM-judged | an extractor model answers from the snippets; a judge from a *different* model family grades it against the gold answer |
-| latency, cost | measured | wall time of the search request; list-price cost per call |
-
-The judge is validated against hand labels on a sample (agreement and Cohen's kappa are reported).
-Deterministic metrics are the primary results.
-
-### Uncertainty
-Every curve and vendor difference gets **question-clustered bootstrap** confidence intervals. The
-same questions go to every vendor, so vendor comparisons are paired. Failures (timeouts, errors,
-empty results) stay in the denominator.
-
-## Repository layout
+## Layout
 ```
-schemas/                 JSON schemas: question records and per-trial artifacts
-src/sfb/newswire.py      press-release listing archive + release pages (age-stratified sampling)
-src/sfb/author.py        question drafting, deterministic validation, keep-gate
-src/sfb/normalize.py     text normalization and answer matching shared by every stage
-src/sfb/build_questions.py   builds a batch; writes questions, the full authoring funnel, a review file
-.github/workflows/       tests on every push; manual question-building run (writes to the `data` branch)
-journey.md               build log
+src/aet/common/       LLM client (pinned models, spend report), text normalization, constants
+src/aet/benchmark/    Part A: question sources, authoring + keep-gate, vendor adapters, runner
+src/aet/choice/       Part B: scenarios, tool-choice runner, analysis (in progress)
+schemas/              question and trial record formats
+.github/workflows/    tests on every push; manual question-building and vendor runs
 ```
-Benchmark data lives on the `data` branch, written by CI.
-More directories are added as each stage lands (ingest, authoring, runner, scoring, analysis).
-
-## Reproducibility
-Each trial is written as one immutable JSON artifact keyed by (question, vendor, probe time),
-recording the exact request, raw response, timestamps and cost. Runs are resumable and idempotent.
-Collection runs on a schedule in CI; no local compute is required.
-
-## Related work
-- Vu et al., *FreshLLMs: Refreshing Large Language Models with Search Engine Augmentation* (2023),
-  the FreshQA benchmark: freshness from the *model's* side. This project measures it from the
-  *search API's* side.
-- Miller, *Adding Error Bars to Evals* (2024): clustered standard errors and paired comparisons for evals.
+Data (questions, per-trial artifacts, authoring logs) lives on the `data` branch, written by CI.
+Every run is manual, capped (`--max-calls` per vendor) and prints its measured cost.
 
 ## License
-MIT. Benchmark data: CC-BY-4.0 (questions link to their public source releases).
+Code: MIT. Data: CC-BY-4.0.

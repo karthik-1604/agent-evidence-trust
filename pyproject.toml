@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "sfb"
+name = "aet"
 version = "0.1.0"
-description = "Freshness benchmark for web search APIs used by agents"
+description = "Do LLM agents trust independent benchmarks over vendor claims? Benchmark + tool-choice experiments"
 requires-python = ">=3.11"
 dependencies = [
   "requests>=2.31",
