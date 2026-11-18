@@ -1,0 +1,33 @@
+{
+  "question_id": "d924214363ae",
+  "question": "What is the capacity of the new Phuoc Dan wind project in Vietnam announced by Envision Energy and Tai Tam Group?",
+  "gold_answer": "45 MW",
+  "aliases": [
+    "45MW"
+  ],
+  "answer_type": "number",
+  "source": {
+    "url": "https://www.prnewswire.com/news-releases/envision-energy-strengthens-partnership-with-vietnams-tai-tam-group-with-45-mw-wind-project-and-15-year-service-to-unlock-low-wind-potential-302943139.html",
+    "newswire": "prnewswire",
+    "company": "Envision Energy",
+    "published_at": "2026-11-18T03:30:00Z"
+  },
+  "evidence_sentence": "Envision Energy, a global leader in green technology, has strengthened its partnership with Vietnam's Tai Tam Group through a new 45 MW Phuoc Dan wind project.",
+  "authoring": {
+    "model": "gemini-3.1-flash-lite",
+    "created_at": "2026-11-18T09:27:51Z",
+    "keep_gate": {
+      "model": "openai/gpt-oss-120b",
+      "closed_book_answer": "300 MW",
+      "passed": true
+    }
+  },
+  "review": {
+    "status": "pending"
+  },
+  "design": {
+    "arm": "snapshot",
+    "age_bucket": "0-6h",
+    "batch": "pilot-2026-11-18c"
+  }
+}

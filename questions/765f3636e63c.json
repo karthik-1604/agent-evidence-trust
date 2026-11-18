@@ -1,0 +1,33 @@
+{
+  "question_id": "765f3636e63c",
+  "question": "By what percentage does Strada claim its pre-built recruiting framework can reduce time-to-hire?",
+  "gold_answer": "75%",
+  "aliases": [
+    "75 percent"
+  ],
+  "answer_type": "number",
+  "source": {
+    "url": "https://www.prnewswire.com/news-releases/strada-deepens-workday-partnership-to-deploy-talent-ai-capabilities-expand-uk-public-sector-access-and-advance-payroll-innovation-at-workday-rising-emea-2026-302942094.html",
+    "newswire": "prnewswire",
+    "company": "Strada",
+    "published_at": "2026-11-17T12:18:00Z"
+  },
+  "evidence_sentence": "Strada combines these Workday solutions with its proprietary pre-built recruiting framework, integration templates and industry-leading assessment partners to accelerate implementation, reduce time-to-hire by 75% and help talent and recruiting teams deliver more efficient, personalised candidate experiences.",
+  "authoring": {
+    "model": "gemini-3.1-flash-lite",
+    "created_at": "2026-11-18T09:27:51Z",
+    "keep_gate": {
+      "model": "openai/gpt-oss-120b",
+      "closed_book_answer": "50%",
+      "passed": true
+    }
+  },
+  "review": {
+    "status": "pending"
+  },
+  "design": {
+    "arm": "snapshot",
+    "age_bucket": "6-24h",
+    "batch": "pilot-2026-11-18c"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "question_id": "489083769cac",
+  "question": "What is the street address of the new office location for Dr. Paul Durand's plastic surgery practice in Miami?",
+  "gold_answer": "1441 Brickell Avenue",
+  "aliases": [
+    "1441 Brickell Ave"
+  ],
+  "answer_type": "place",
+  "source": {
+    "url": "https://www.prnewswire.com/news-releases/miami-plastic-surgeon-dr-paul-durand-launches-new-website-with-expanded-procedure-information-before-and-after-gallery-and-patient-resources-302928836.html",
+    "newswire": "prnewswire",
+    "company": "Dr. Paul Durand Plastic Surgery",
+    "published_at": "2026-11-04T14:03:00Z"
+  },
+  "evidence_sentence": "Dr. Paul Durand Plastic Surgery has launched a new website at www.drpauldurand.com, the redesigned site introduces patients to Paul Durand, MD, a board-certified plastic surgeon practicing at 1441 Brickell Avenue in Miami, and presents the aesthetic procedures he performs in a clear, easy-to-navigate format.",
+  "authoring": {
+    "model": "gemini-3.1-flash-lite",
+    "created_at": "2026-11-18T09:27:51Z",
+    "keep_gate": {
+      "model": "openai/gpt-oss-120b",
+      "closed_book_answer": "unknown",
+      "passed": true
+    }
+  },
+  "review": {
+    "status": "pending"
+  },
+  "design": {
+    "arm": "snapshot",
+    "age_bucket": "7-14d",
+    "batch": "pilot-2026-11-18c"
+  }
+}

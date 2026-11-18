@@ -1,0 +1,33 @@
+{
+  "question_id": "f66be94d3d56",
+  "question": "How many MAXHUB devices were deployed in Canon Hong Kong's new head office for the Co-Create 100 project?",
+  "gold_answer": "39",
+  "aliases": [
+    "thirty-nine"
+  ],
+  "answer_type": "number",
+  "source": {
+    "url": "https://www.prnewswire.com/news-releases/maxhub-and-canon-hong-kong-launch-the-worlds-first-co-create-100-project-302943217.html",
+    "newswire": "prnewswire",
+    "company": "MAXHUB",
+    "published_at": "2026-11-18T04:29:00Z"
+  },
+  "evidence_sentence": "Across the meeting rooms, boardroom, training room and Business Experience Centre in Canon Hong Kong's new head office, 39 MAXHUB devices in 13 models have been deployed.",
+  "authoring": {
+    "model": "gemini-3.1-flash-lite",
+    "created_at": "2026-11-18T09:27:51Z",
+    "keep_gate": {
+      "model": "openai/gpt-oss-120b",
+      "closed_book_answer": "unknown",
+      "passed": true
+    }
+  },
+  "review": {
+    "status": "pending"
+  },
+  "design": {
+    "arm": "snapshot",
+    "age_bucket": "0-6h",
+    "batch": "pilot-2026-11-18c"
+  }
+}

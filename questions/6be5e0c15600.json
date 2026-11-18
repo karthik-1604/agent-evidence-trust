@@ -1,0 +1,33 @@
+{
+  "question_id": "6be5e0c15600",
+  "question": "What was the percentage increase in flow-mediated dilation (FMD) from baseline for the NOVOS Core group in the STAMINA trial?",
+  "gold_answer": "47%",
+  "aliases": [
+    "47 percent"
+  ],
+  "answer_type": "number",
+  "source": {
+    "url": "https://www.prnewswire.com/news-releases/peer-reviewed-university-trial-finds-novos-core-improved-three-key-measures-of-cardiovascular-health-in-healthy-adults-302928323.html",
+    "newswire": "prnewswire",
+    "company": "NOVOS",
+    "published_at": "2026-11-04T10:01:00Z"
+  },
+  "evidence_sentence": "Flow-mediated dilation (FMD), the trial's primary endpoint and an established measure of how well arteries widen as blood flow increases, increased by 47% from baseline in the NOVOS Core group.",
+  "authoring": {
+    "model": "gemini-3.1-flash-lite",
+    "created_at": "2026-11-18T09:27:51Z",
+    "keep_gate": {
+      "model": "openai/gpt-oss-120b",
+      "closed_book_answer": "unknown",
+      "passed": true
+    }
+  },
+  "review": {
+    "status": "pending"
+  },
+  "design": {
+    "arm": "snapshot",
+    "age_bucket": "7-14d",
+    "batch": "pilot-2026-11-18c"
+  }
+}

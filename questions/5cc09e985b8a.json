@@ -1,0 +1,34 @@
+{
+  "question_id": "5cc09e985b8a",
+  "question": "What is the starting price for new construction luxury townhomes at Heritage at South Brunswick as of November 2026?",
+  "gold_answer": "$839,990",
+  "aliases": [
+    "839990",
+    "839,990 dollars"
+  ],
+  "answer_type": "money",
+  "source": {
+    "url": "https://www.prnewswire.com/news-releases/a-diwali-celebration-with-heritage-at-south-brunswick-residents--american-properties-302943149.html",
+    "newswire": "prnewswire",
+    "company": "American Properties Realty, Inc.",
+    "published_at": "2026-11-18T03:38:00Z"
+  },
+  "evidence_sentence": "Interested homebuyers are encouraged to join the community starting at $839,990 for new construction luxury townhomes spanning up to 4 bedrooms, 3 1/2 baths, and 3,058 sq.ft. with optional finished basement.",
+  "authoring": {
+    "model": "gemini-3.1-flash-lite",
+    "created_at": "2026-11-18T09:27:51Z",
+    "keep_gate": {
+      "model": "openai/gpt-oss-120b",
+      "closed_book_answer": "unknown",
+      "passed": true
+    }
+  },
+  "review": {
+    "status": "pending"
+  },
+  "design": {
+    "arm": "snapshot",
+    "age_bucket": "0-6h",
+    "batch": "pilot-2026-11-18c"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "question_id": "1cd116ed88ff",
+  "question": "What company did Premium Service Brands recently acquire that will now be offered as a service opportunity for ProLift Garage Doors owners?",
+  "gold_answer": "Wise Coatings",
+  "aliases": [
+    "Wise Coatings"
+  ],
+  "answer_type": "organization",
+  "source": {
+    "url": "https://www.prnewswire.com/news-releases/prolift-garage-doors-builds-momentum-through-expanded-franchise-opportunities-302938039.html",
+    "newswire": "prnewswire",
+    "company": "ProLift Garage Doors",
+    "published_at": "2026-11-12T15:24:00Z"
+  },
+  "evidence_sentence": "PSB's recent acquisition of Wise Coatings is adding another opportunity for ProLift owners.",
+  "authoring": {
+    "model": "gemini-3.1-flash-lite",
+    "created_at": "2026-11-18T09:27:51Z",
+    "keep_gate": {
+      "model": "openai/gpt-oss-120b",
+      "closed_book_answer": "Garage Door Service Solutions",
+      "passed": true
+    }
+  },
+  "review": {
+    "status": "pending"
+  },
+  "design": {
+    "arm": "snapshot",
+    "age_bucket": "3-7d",
+    "batch": "pilot-2026-11-18c"
+  }
+}
