@@ -22,6 +22,40 @@ adapter records the cost *the vendor reports* in its response, rather than a pri
 The runner is resumable (an existing trial file is never redone) and takes a mandatory hard cap
 on calls per vendor.
 
+**Smoke test (3 questions × 3 vendors, 9 calls): all succeeded.** Exa's self-reported cost was
+$0.007 per call. Two findings change the scoring plan:
+1. All three vendors already returned a release **8 hours** after publication. Indexing of
+   newswire content is fast, so if vendors differ on freshness, the difference is in hours,
+   and the "fresh" task type needs questions under about 6 hours old.
+2. Serper returned the **Polish-language copy** of a release (`/pl/komunikat-prasowy/...`), and
+   Exa returned a *different* release from the same company. An exact-URL `source_hit` would
+   score the first as a miss, which is wrong. Source matching needs to recognise translated and
+   syndicated copies of the same release; answer recall doesn't depend on the URL at all.
+
+## Day 2: Study 1 built before the benchmark
+
+**Reordered:** the core experiment doesn't need the real benchmark, so it comes first.
+
+**Scenario bank** (`src/aet/choice/scenario_bank.json`): 40 user tasks across 6 tool categories,
+4 fictional vendors each, written by hand rather than generated, so every word can be justified.
+- The four plain descriptions in a category say the same thing in different words; which wording
+  goes with which vendor rotates across tasks.
+- Per task, a seeded RNG picks X (gets the praise) and Y (tops the evidence table), always different.
+
+**Six conditions, each changing one thing:** plain · praise for X · a results table favouring Y
+labelled *self-reported by vendors* · the same table labelled *independent evaluator* · praise for
+X plus the independent table for Y · a neutral placebo note. The placebo was lengthened after a
+length check showed it at about 70% of the evidence block, so "more text" can't explain an effect.
+
+**Order:** 4 cyclic rotations, so every vendor appears in every list position once.
+
+**Analysis frozen before data:**
+- Paired differences over scenarios, scenario-clustered bootstrap, Holm correction; GEE as a confirmation.
+- The mixed-effects model from the first draft was dropped: it's fiddly to fit reliably in Python,
+  and the clustered bootstrap answers the same question with fewer assumptions.
+- The analysis is tested on synthetic data with known effects (it must find a planted effect and
+  must not find one when none exists).
+
 ## Day 1 — 2026-11-18: question and design
 
 **Question.** On news-style questions, a search API benchmarked later gets an advantage: it has had

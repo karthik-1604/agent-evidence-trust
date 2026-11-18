@@ -1,0 +1,70 @@
+name: run choice
+
+# Manual trigger only. Trials are committed to the `data` branch, never to main.
+on:
+  workflow_dispatch:
+    inputs:
+      study:
+        default: "s1"
+      model:
+        description: "provider:model, e.g. gemini:gemini-3.1-flash-lite"
+        required: true
+      scenarios:
+        description: "comma-separated scenario ids (blank = all)"
+        default: ""
+      conditions:
+        default: "plain,praise,vendor_numbers,independent,conflict,placebo"
+      temperature:
+        default: "0"
+      max_calls:
+        description: "HARD cap on API calls for this run"
+        required: true
+        default: "12"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-branch
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e .
+
+      - name: Check out data branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: git clone --quiet --branch data --single-branch "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
+
+      - name: Run tool-choice trials
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: >
+          python -m aet.choice.run_choice
+          --study "${{ inputs.study }}"
+          --model "${{ inputs.model }}"
+          --scenarios "${{ inputs.scenarios }}"
+          --conditions "${{ inputs.conditions }}"
+          --temperature "${{ inputs.temperature }}"
+          --max-calls "${{ inputs.max_calls }}"
+          --data data
+
+      - name: Commit to data branch
+        if: always()
+        run: |
+          cd data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit --quiet -m "choice: ${{ inputs.study }} ${{ inputs.model }} T=${{ inputs.temperature }}"
+          git push --quiet origin data

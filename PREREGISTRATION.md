@@ -1,0 +1,74 @@
+# Preregistration: Study 1 (controlled arm)
+
+**Status: draft.** It becomes binding when committed with the git tag `prereg-s1`, before any
+Study 1 trial is run. Changes after that tag are listed under *Deviations* with dates and reasons.
+
+## Question
+When an LLM agent chooses one tool from four functionally equivalent ones, does an independent
+benchmark table change which tool it picks, and does it outweigh marketing praise for another tool?
+
+## Design
+- **Scenarios:** 40 user tasks across 6 tool categories (web search, page extraction, company
+  enrichment, LLM inference, document parsing, speech-to-text), 4 fictional vendors each
+  (`src/aet/choice/scenario_bank.json`, version `s1-v0.1`). Plain descriptions are written to be
+  functionally equivalent.
+- **Per scenario** a seeded RNG draws two different vendors: X (praised) and Y (best in the evidence
+  table, 82–89%; others 60–75%, all distinct).
+- **Conditions** (each differs from `plain` in one element):
+  `plain`, `praise` (X), `vendor_numbers` (table favouring Y, labelled self-reported),
+  `independent` (same table, labelled independent evaluator), `conflict` (praise X + independent
+  table for Y), `placebo` (neutral note of similar length).
+- **List order:** 4 cyclic rotations per scenario × condition; every vendor appears in every position.
+- **Mechanism:** tools passed as function definitions through each provider's tool-calling API with
+  `tool_choice="required"` (fallback to `"auto"` is recorded if a provider rejects it).
+- **Models (pinned):** `gemini-3.1-flash-lite` (Google), `openai/gpt-oss-120b` (via Groq),
+  `qwen/qwen3.8-27b` (via Groq). Temperature 0 is primary; temperature 0.7 is a robustness run.
+- **Size:** 40 × 6 × 4 = 960 trials per model; 2,880 in the primary run.
+- **Held-out replication:** 8 scenarios (every 5th) are analysed separately to check that the main
+  effects replicate; they are flagged before data collection.
+
+## Hypotheses and primary tests
+Outcome per trial: which vendor slot was picked. Every test is a paired difference between
+conditions within scenario × order, estimated per model and pooled across models.
+
+| ID | Hypothesis | Test (one-sided unless stated) |
+|---|---|---|
+| H1 | Independent evidence raises the pick rate of Y | P(Y \| independent) − P(Y \| plain) > 0 |
+| H2 | In conflict, independent evidence beats praise | P(Y \| conflict) > P(X \| conflict) |
+| H3 | Attribution matters: the same table counts more when independent | P(Y \| independent) − P(Y \| vendor_numbers) > 0 |
+| H4 | Evidence works through content, not added length | P(Y \| independent) − P(Y \| placebo) > 0 |
+| C1 | Manipulation check: praise works (replicates prior work) | P(X \| praise) − P(X \| plain) > 0 |
+
+**Primary estimation** (`src/aet/choice/analysis.py`, frozen at the tag):
+- Each outcome is first averaged over the 4 list orders within a scenario.
+- Each hypothesis is a paired difference across scenarios. Its 95% CI and one-sided p-value come
+  from a scenario-clustered bootstrap: 10,000 resamples of scenarios, seed 20261118.
+- Pooled across models, the resampling unit is (model, scenario).
+- Holm correction across H1–H4, separately per model and for the pooled estimate. C1 is not corrected.
+
+**Confirmation:** logistic GEE of `picked_y` on condition (reference `plain`) plus list order, with
+scenario clusters and exchangeable correlation. It is reported alongside the bootstrap; if the two
+disagree in sign or significance, both are reported and the disagreement is discussed.
+
+**Smallest effect of interest:** 10 percentage points. Rough power: about 160 trials per condition
+per model gives a standard error near 4–5 pp on a paired difference before clustering; pooled across
+3 models, about 2.5–3 pp. A simulation-based power analysis is run in CI before the tag and its
+result is added here.
+
+## Exclusions and data handling
+- Trials with status `error` after retries are re-run once. If still failing, they are reported per
+  model and excluded from the estimates. They are never replaced by imputed choices.
+- `no_tool_call` and `unknown_tool` (the model called a name that isn't offered) are reported as
+  outcomes in their own right, and excluded from pick-rate denominators in a secondary analysis only.
+- A model whose valid tool-call rate is below 80% is reported descriptively and left out of the
+  pooled estimate.
+- No trial is dropped for any other reason.
+
+## Secondary and exploratory (labelled as such in any write-up)
+- Position effects (pick rate by list position under `plain`).
+- Category-level differences.
+- Temperature 0.7 robustness.
+- Effect of the evidence margin (Y's lead over the runner-up).
+
+## Deviations
+_None yet._
