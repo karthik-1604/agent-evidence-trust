@@ -4,10 +4,11 @@ Authoring model and keep-gate model come from different model families on purpos
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from . import llm
-from .config import MAX_RELEASE_CHARS
+from .config import AUTHOR_MODEL, GATE_MODEL, MAX_RELEASE_CHARS
 from .newswire import Release
 from .normalize import contains_answer, norm
 
@@ -48,12 +49,23 @@ Question: {question}"""
 ANSWER_TYPES = {"number", "money", "person", "organization", "date", "place", "other"}
 
 # Preference order for automatic model choice (first regex with an available match wins).
-# Author: a stable, versioned Flash model (not the newest preview-era release, which timed out in
-# the first pilot). Override with SFB_AUTHOR_MODEL.
-AUTHOR_PREFS = [r"gemini-2\.5-flash", r"gemini-\d+(?:\.\d+)?-flash"]
-# Gate: a different family from the author. gpt-oss is a reasoning model, so it gets low reasoning
-# effort and enough tokens to finish thinking (see keep_gate).
-GATE_PREFS = [r"openai/gpt-oss-120b", r"qwen/qwen3[\d.]*-\d+b", r"llama-\d+(?:\.\d+)?-70b.*"]
+_LEGAL_RE = re.compile(
+    r"class action|investor alert|shareholder alert|securities fraud|lawsuit|law firm|"
+    r"investors who (lost|purchased)|deadline alert|reminds investors|encourages investors|"
+    r"announces investigation|investigation on behalf", re.I)
+_EN_FUNCTION_WORDS = {"the", "and", "of", "to", "in", "for", "with", "is", "on", "that", "its", "by", "as", "will"}
+
+
+def prefilter(title: str, text: str) -> str | None:
+    """Free checks run BEFORE any paid LLM call. Returns a rejection reason or None."""
+    if _LEGAL_RE.search(title):
+        return "prefilter_legal_notice"
+    tokens = re.findall(r"[a-z]+", text[:3000].lower())
+    if len(tokens) < 80:
+        return "prefilter_too_short"
+    if sum(t in _EN_FUNCTION_WORDS for t in tokens) / len(tokens) < 0.12:
+        return "prefilter_not_english"
+    return None
 
 
 @dataclass
@@ -64,9 +76,10 @@ class Draft:
 
 
 def resolve_models() -> dict:
+    (ap, am), (gp, gm) = AUTHOR_MODEL, GATE_MODEL
     return {
-        "author": ("gemini", llm.pick_model("gemini", "SFB_AUTHOR_MODEL", AUTHOR_PREFS)),
-        "gate": ("groq", llm.pick_model("groq", "SFB_GATE_MODEL", GATE_PREFS)),
+        "author": (ap, llm.require_model(ap, "SFB_AUTHOR_MODEL", am)),
+        "gate": (gp, llm.require_model(gp, "SFB_GATE_MODEL", gm)),
     }
 
 

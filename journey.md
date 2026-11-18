@@ -57,3 +57,23 @@ release* (amount raised, new hire), not background (HQ, founding year). A backgr
 already be indexed from older pages, which would make a fresh question look "found" for the
 wrong reason. The prompt can't guarantee this, which is one more reason the `source_hit@k`
 metric (did *this release's* URL come back?) is reported alongside answer recall.
+
+## Day 1, continued: first pilot runs failed, cheaply
+
+- **Run 1:** auto-selecting "the newest Flash model" picked a model whose first call took more
+  than 120 s, and the client didn't retry network timeouts.
+- **Run 2:** every authoring call returned 404, because that model is closed to new API users.
+  404s aren't billed, but nothing was produced.
+- **Also caught:** the keep-gate fell back to a reasoning model with a 64-token cap. It would have
+  spent the tokens thinking and returned an empty answer, and empty counted as "can't answer",
+  so every question would have passed the gate.
+
+**Fixes, all about cost and silent failure:**
+1. Models are **pinned**, never auto-upgraded (a newer model can cost several times more). If a
+   pinned model is missing, the run stops and says so instead of switching.
+2. The author is a Flash-Lite model: this is structured extraction, and Lite is enough.
+3. **Free pre-filters run before any paid call:** law-firm investor notices, non-English
+   releases (a function-word ratio check), and too-short texts.
+4. The run **stops after 3 consecutive LLM errors** instead of trying every candidate.
+5. An empty model answer is an error, never a pass.
+6. Every run prints tokens used and an estimated cost per model.

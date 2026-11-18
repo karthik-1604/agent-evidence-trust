@@ -18,3 +18,18 @@ NEWSWIRE_DELAY_S = 1.0
 
 # Release text sent to the authoring model is truncated to this many characters.
 MAX_RELEASE_CHARS = 6000
+
+# Models are PINNED, never auto-upgraded: a newer model can cost several times more.
+# Override only deliberately, via SFB_AUTHOR_MODEL / SFB_GATE_MODEL.
+AUTHOR_MODEL = ("gemini", "gemini-3.1-flash-lite")   # structured extraction; Lite is enough
+GATE_MODEL = ("groq", "openai/gpt-oss-120b")         # different family from the author
+
+# Approximate list prices, USD per 1M tokens (input, output), checked 2026-11-18.
+# Used only to print a spend estimate after each run; the provider's bill is the truth.
+PRICES_PER_M = {
+    "gemini-3.1-flash-lite": (0.25, 1.50),
+    "openai/gpt-oss-120b": (0.15, 0.60),   # Groq free tier costs 0 within its daily limits
+}
+
+# Stop a run after this many consecutive LLM errors instead of burning through every candidate.
+MAX_CONSECUTIVE_ERRORS = 3

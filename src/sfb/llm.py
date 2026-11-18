@@ -33,20 +33,30 @@ def list_models(provider: str) -> list[str]:
     return [m["id"].removeprefix("models/") for m in r.json().get("data", [])]
 
 
-def _version(name: str) -> tuple[float, ...]:
-    return tuple(float(x) for x in re.findall(r"\d+(?:\.\d+)?", name)) or (0.0,)
+# Token usage per model for the current process: {model: [prompt_tokens, completion_tokens, calls]}
+USAGE: dict[str, list[int]] = {}
 
 
-def pick_model(provider: str, env_var: str, preferences: list[str]) -> str:
-    """Env override, else the first preference regex with a match (highest version wins within it)."""
-    if os.environ.get(env_var):
-        return os.environ[env_var]
+def require_model(provider: str, env_var: str, pinned: str) -> str:
+    """Return the pinned model (or a deliberate env override) after checking it is available.
+    Never falls back to a different model: a silent switch could change cost and results."""
+    name = os.environ.get(env_var) or pinned
     available = list_models(provider)
-    for pattern in preferences:
-        hits = [m for m in available if re.fullmatch(pattern, m)]
-        if hits:
-            return max(hits, key=_version)
-    raise RuntimeError(f"no {provider} model matches {preferences}; available: {available}")
+    if name not in available:
+        raise RuntimeError(f"{provider} model '{name}' is not available to this key. "
+                           f"Pick one deliberately (set {env_var}). Available: {sorted(available)}")
+    return name
+
+
+def spend_report(prices: dict[str, tuple[float, float]]) -> list[str]:
+    lines, total = [], 0.0
+    for model, (pin, pout, calls) in sorted(USAGE.items()):
+        p_in, p_out = prices.get(model, (0.0, 0.0))
+        usd = pin / 1e6 * p_in + pout / 1e6 * p_out
+        total += usd
+        lines.append(f"| `{model}` | {calls} | {pin:,} | {pout:,} | ${usd:.4f} |")
+    return ["| model | calls | input tokens | output tokens | est. list-price cost |",
+            "|---|---|---|---|---|", *lines, f"| **total** | | | | **${total:.4f}** |"]
 
 
 def chat(provider: str, model: str, messages: list[dict], *, json_mode: bool = False,
@@ -66,7 +76,13 @@ def chat(provider: str, model: str, messages: list[dict], *, json_mode: bool = F
             time.sleep(2 ** attempt * 5)
             continue
         if r.status_code == 200:
-            content = (r.json()["choices"][0]["message"].get("content") or "").strip()
+            body = r.json()
+            usage = body.get("usage") or {}
+            u = USAGE.setdefault(model, [0, 0, 0])
+            u[0] += int(usage.get("prompt_tokens") or 0)
+            u[1] += int(usage.get("completion_tokens") or 0)  # includes reasoning tokens where reported
+            u[2] += 1
+            content = (body["choices"][0]["message"].get("content") or "").strip()
             if not content:
                 raise RuntimeError(f"{provider} {model} returned empty content")
             return content

@@ -19,8 +19,8 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import author, newswire
-from .config import AGE_BUCKETS
+from . import author, llm, newswire
+from .config import AGE_BUCKETS, MAX_CONSECUTIVE_ERRORS, PRICES_PER_M
 
 
 def _qid(url: str, question: str) -> str:
@@ -64,9 +64,10 @@ def main() -> None:
     kept_rows: list[dict] = []
     log_path = out / "authoring_log" / f"{args.batch}.jsonl"
 
+    consecutive_errors, aborted = 0, ""
     with log_path.open("a", encoding="utf-8") as log:
         for label, lo_h, hi_h in AGE_BUCKETS:
-            if label not in wanted:
+            if label not in wanted or aborted:
                 continue
             c = funnel.setdefault(label, Counter())
             candidates = newswire.sample_bucket(lo_h, hi_h, now, args.pages_per_bucket, rng)
@@ -85,6 +86,8 @@ def main() -> None:
                     entry["outcome"] = "fetch_or_parse_failed"
                 elif not release.lang.startswith("en"):
                     entry["outcome"] = f"lang_{release.lang or 'unknown'}"
+                elif reason := author.prefilter(release.title or cand.title, release.text):
+                    entry["outcome"] = reason  # rejected for free, before any paid call
                 else:
                     try:
                         draft = author.draft_question(release, models["author"])
@@ -131,6 +134,13 @@ def main() -> None:
                             entry["question_id"] = qid
                 c[entry["outcome"].split(":")[0]] += 1
                 log.write(json.dumps(entry, ensure_ascii=False) + "\n")
+                if entry["outcome"].startswith(("author_error", "gate_error")):
+                    consecutive_errors += 1
+                    if consecutive_errors >= MAX_CONSECUTIVE_ERRORS:
+                        aborted = f"stopped after {consecutive_errors} consecutive LLM errors: {entry['outcome'][:200]}"
+                        break
+                else:
+                    consecutive_errors = 0
             c["kept"] = kept
 
     review_path = out / "review" / f"{args.batch}.csv"
@@ -149,11 +159,16 @@ def main() -> None:
     for label, c in funnel.items():
         reasons = ", ".join(f"{k} {v}" for k, v in c.most_common() if k not in ("tried", "kept"))[:200]
         lines.append(f"| {label} | {c['tried']} | {c['kept']} | {reasons} |")
+    lines += ["", "### Spend", *llm.spend_report(PRICES_PER_M)]
+    if aborted:
+        lines += ["", f"**ABORTED:** {aborted}"]
     summary = "\n".join(lines)
     print(summary)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             f.write(summary + "\n")
+    if aborted:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
