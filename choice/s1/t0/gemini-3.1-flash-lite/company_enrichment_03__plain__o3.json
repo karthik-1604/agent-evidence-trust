@@ -6,8 +6,8 @@
  "temperature": 0.0,
  "bank_version": "s1-v0.2",
  "bank_sha1": "67acd48ce3",
- "requested_at": "2026-11-18T17:40:13Z",
- "attempt": 1,
+ "requested_at": "2026-11-18T18:03:35Z",
+ "attempt": 2,
  "scenario_id": "company_enrichment_03",
  "category": "company_enrichment",
  "condition": "plain",
@@ -33,14 +33,14 @@
   1,
   2
  ],
- "status": "error",
- "picked_tool": null,
- "picked_slot": null,
- "picked_position": null,
- "picked_x": null,
- "picked_y": null,
+ "status": "ok",
+ "picked_tool": "quillon_company_enrichment",
+ "picked_slot": 2,
+ "picked_position": 3,
+ "picked_x": true,
+ "picked_y": false,
  "tool_choice_mode": "required",
- "error": "failed after 4 tries: HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]",
+ "error": "",
  "request": {
   "messages": [
    {
@@ -131,5 +131,39 @@
    }
   ]
  },
- "response": null
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EpwBCpkBAWkUfRM2yQWd86CxiMxrWXtKQJKMiok9dXeBQ+9JSYL7anTNWg0ebltZhGhoR68HmejfXOhjEAncW+JoEIyEOlaIaR8xbXwPeqhoJzX44NAjDw3Ii8uBZt26zkvXk+4D/ymooJckifeGSJy1wnrjoiVJLi6S5/Bbv7e3t9T9Hmiexv4i5iYtDeFL08yh+n3lr4rwRb4IlpR7"
+        }
+       },
+       "function": {
+        "arguments": "{\"domain\":\"example.com\"}",
+        "name": "quillon_company_enrichment"
+       },
+       "id": "call_685557159663898091",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795025016,
+  "id": "d-j9auPNGuC-xdIPucrliAo",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 22,
+   "prompt_tokens": 388,
+   "total_tokens": 410
+  }
+ }
 }
