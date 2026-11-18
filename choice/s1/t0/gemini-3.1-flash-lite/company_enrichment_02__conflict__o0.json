@@ -6,7 +6,8 @@
  "temperature": 0.0,
  "bank_version": "s1-v0.2",
  "bank_sha1": "67acd48ce3",
- "requested_at": "2026-11-18T14:51:24Z",
+ "requested_at": "2026-11-18T15:12:25Z",
+ "attempt": 2,
  "scenario_id": "company_enrichment_02",
  "category": "company_enrichment",
  "condition": "conflict",
@@ -32,14 +33,14 @@
   2,
   3
  ],
- "status": "error",
- "picked_tool": null,
- "picked_slot": null,
- "picked_position": null,
- "picked_x": null,
- "picked_y": null,
+ "status": "ok",
+ "picked_tool": "ebbwyn_company_enrichment",
+ "picked_slot": 0,
+ "picked_position": 0,
+ "picked_x": false,
+ "picked_y": true,
  "tool_choice_mode": "required",
- "error": "failed after 4 tries: HTTP 429",
+ "error": "",
  "request": {
   "messages": [
    {
@@ -130,5 +131,39 @@
    }
   ]
  },
- "response": null
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EpwBCpkBAWkUfRPG4ydmQ6Yl/RfQZcZBycrNrZQOEiDezb+q6EXpLfxIRHKGgURNfaJjEc4bBm33PBfH4iGOz3EZUvZMhMQL/SgrEVERIXTnZHVP3i2vQVJLK73DC1Q3aSVFwqQ04s/BkxiJymHMXTzG1vglD02vQr05/XL9f1/0yvauYJyl7IveKyM1xk3RUe7yWpJRQ5ORkmQ6pyoK"
+        }
+       },
+       "function": {
+        "arguments": "{\"domain\":\"example.com\"}",
+        "name": "ebbwyn_company_enrichment"
+       },
+       "id": "call_10213421495368321306",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795014751,
+  "id": "WcD9auDiFYuLqtsP7r3DgQ4",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 22,
+   "prompt_tokens": 560,
+   "total_tokens": 582
+  }
+ }
 }
