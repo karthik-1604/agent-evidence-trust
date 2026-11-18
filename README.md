@@ -60,9 +60,15 @@ empty results) stay in the denominator.
 
 ## Repository layout
 ```
-schemas/          JSON schemas: question records and per-trial artifacts
-journey.md        build log
+schemas/                 JSON schemas: question records and per-trial artifacts
+src/sfb/newswire.py      press-release listing archive + release pages (age-stratified sampling)
+src/sfb/author.py        question drafting, deterministic validation, keep-gate
+src/sfb/normalize.py     text normalization and answer matching shared by every stage
+src/sfb/build_questions.py   builds a batch; writes questions, the full authoring funnel, a review file
+.github/workflows/       tests on every push; manual question-building run (writes to the `data` branch)
+journey.md               build log
 ```
+Benchmark data lives on the `data` branch, written by CI.
 More directories are added as each stage lands (ingest, authoring, runner, scoring, analysis).
 
 ## Reproducibility

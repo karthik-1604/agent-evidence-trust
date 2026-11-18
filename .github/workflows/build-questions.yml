@@ -1,0 +1,77 @@
+name: build questions
+
+# Manual trigger only. Results are committed to the `data` branch, never to main.
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: "batch name, e.g. pilot-2026-11-19"
+        required: true
+      per_bucket:
+        description: "questions to keep per age bucket"
+        default: "3"
+      buckets:
+        description: "comma-separated buckets (default all)"
+        default: "0-6h,6-24h,1-3d,3-7d,7-14d,14-21d"
+      arm:
+        description: "snapshot or panel"
+        default: "snapshot"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-branch
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e .
+
+      - name: Check out data branch (create it if missing)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git clone --quiet --branch data --single-branch "$remote" data
+          else
+            mkdir data && cd data && git init --quiet -b data && git remote add origin "$remote"
+            printf '# data\n\nBenchmark data written by CI. Code lives on `main`.\n' > README.md
+          fi
+
+      - name: List available models (for the log)
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -c "from sfb import llm; [print(p, sorted(llm.list_models(p))) for p in ('groq','gemini')]"
+
+      - name: Build questions
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: >
+          python -m sfb.build_questions
+          --batch "${{ inputs.batch }}"
+          --per-bucket "${{ inputs.per_bucket }}"
+          --buckets "${{ inputs.buckets }}"
+          --arm "${{ inputs.arm }}"
+          --out data
+
+      - name: Commit to data branch
+        if: always()
+        run: |
+          cd data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit --quiet -m "questions: batch ${{ inputs.batch }}"
+          git push --quiet origin data

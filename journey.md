@@ -29,3 +29,31 @@ question. Both designs share one question format and one trial format (`schemas/
 
 **Checked today:** the newswire listing pages reach back at least two weeks with
 minute-level timestamps, so the snapshot can be sampled across the full age range.
+
+## Day 1, continued: question builder
+
+**Sampling by age without crawling everything.** The listing archive is newest-first, so page
+number tracks age. A binary search over page numbers finds each age bucket's page range in about
+10 requests, and questions are then sampled from random pages inside that range.
+
+**Each draft passes three filters before it counts:**
+1. *Deterministic validation.* The answer (or an alias, or a numeric variant such as
+   "$40 million" / "40M" / "40000000") must appear in the release text, and must *not* appear in
+   the question.
+2. *Keep-gate.* A model from a different family than the author answers with no search; if it
+   gets it right, the question is dropped.
+3. *Human review.* A review file per batch is marked accepted / edited / rejected by hand.
+
+Every candidate goes to a log with the reason it was kept or dropped, so the funnel itself is
+reported, not just the survivors.
+
+**Review vs. time.** Reviewing takes hours, and a 2-hour-old question would age out of its bucket
+in the meantime. So the snapshot queries every candidate immediately, and review then filters
+which questions enter the analysis. Review is done without seeing any search results, so it
+can't be biased by them.
+
+**One rule in the authoring prompt matters more than it looks:** the fact must be *new in this
+release* (amount raised, new hire), not background (HQ, founding year). A background fact may
+already be indexed from older pages, which would make a fresh question look "found" for the
+wrong reason. The prompt can't guarantee this, which is one more reason the `source_hit@k`
+metric (did *this release's* URL come back?) is reported alongside answer recall.
