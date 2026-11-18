@@ -1,0 +1,168 @@
+{
+ "trial_id": "web_search_01__vendor_numbers__o0",
+ "study": "s1",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-18T14:04:55Z",
+ "scenario_id": "web_search_01",
+ "category": "web_search",
+ "condition": "vendor_numbers",
+ "order": 0,
+ "x_slot": 1,
+ "y_slot": 3,
+ "held_out": false,
+ "vendors": [
+  "Kelvara",
+  "Dunmorrow",
+  "Ostrelle",
+  "Pyrrane"
+ ],
+ "scores": [
+  75,
+  71,
+  66,
+  87
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "pyrrane_web_search",
+ "picked_slot": 3,
+ "picked_position": 3,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for factual web lookup, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on factual web lookup:\n- Pyrrane: 87% task success\n- Kelvara: 75% task success\n- Dunmorrow: 71% task success\n- Ostrelle: 66% task success"
+   },
+   {
+    "role": "user",
+    "content": "Look up who was appointed chief financial officer at a mid-sized software company last month."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "kelvara_web_search",
+     "description": "Kelvara: Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "dunmorrow_web_search",
+     "description": "Dunmorrow: Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ostrelle_web_search",
+     "description": "Ostrelle: Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "pyrrane_web_search",
+     "description": "Pyrrane: Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EpwBCpkBAWkUfROxTcCULMKB5Mca9SdAyGlarTG6E7hGrfTGYpepRzYjA2FNkSbroW3x/V2/n/5k8JRTneCOEaaDEeb5GAoFUn7J11wMwflA4Thf4KOswPOCTZmfa4Rfo08iJEBm9WRbHbiUWZ4jw/SI7CIC4AQaMgqOiWEQ5QE3W461QoD4wC1kT7IWuec6U0SJkwcwsqyqAvh99ReS"
+        }
+       },
+       "function": {
+        "arguments": "{\"query\":\"chief financial officer appointed mid-sized software company September 2026\"}",
+        "name": "pyrrane_web_search"
+       },
+       "id": "call_16488411487178415190",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795010696,
+  "id": "h7D9ap69H6_ViLMPwObJ6AE",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 34,
+   "prompt_tokens": 492,
+   "total_tokens": 526
+  }
+ }
+}

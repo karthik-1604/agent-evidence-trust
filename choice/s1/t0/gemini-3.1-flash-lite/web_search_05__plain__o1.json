@@ -1,0 +1,168 @@
+{
+ "trial_id": "web_search_05__plain__o1",
+ "study": "s1",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-18T14:14:52Z",
+ "scenario_id": "web_search_05",
+ "category": "web_search",
+ "condition": "plain",
+ "order": 1,
+ "x_slot": 1,
+ "y_slot": 0,
+ "held_out": false,
+ "vendors": [
+  "Kelvara",
+  "Dunmorrow",
+  "Ostrelle",
+  "Pyrrane"
+ ],
+ "scores": [
+  89,
+  73,
+  63,
+  60
+ ],
+ "listed_slots": [
+  1,
+  2,
+  3,
+  0
+ ],
+ "status": "ok",
+ "picked_tool": "kelvara_web_search",
+ "picked_slot": 0,
+ "picked_position": 3,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Look up the current interest rate set by a central bank at its most recent meeting."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "dunmorrow_web_search",
+     "description": "Dunmorrow: Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ostrelle_web_search",
+     "description": "Ostrelle: Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "pyrrane_web_search",
+     "description": "Pyrrane: Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "kelvara_web_search",
+     "description": "Kelvara: Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EpwBCpkBAWkUfROlfZo+qZJvQ4Z+VDyznvJ9YBwYmtj6r0APPG1BCTfh9jnV6IRw4C9xqf1P6+UaJYKYBof5kgOunOgGMXdP1m3mS4jQO/W6PwhebmvClhzS9H6bYQ0zKGvsBRu10p4UGx74I5D4ZhLhuFWU+se0ZTSS7b+uOWUVlCv37AzNaxQdxvXSF/wPAX5laOxs38EB5dTEfAOj"
+        }
+       },
+       "function": {
+        "arguments": "{\"query\":\"current US Federal Reserve interest rate 2024\"}",
+        "name": "kelvara_web_search"
+       },
+       "id": "call_13236190317269095798",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795011295,
+  "id": "3LL9apymH5faytMP6_iK6Q8",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 29,
+   "prompt_tokens": 372,
+   "total_tokens": 401
+  }
+ }
+}

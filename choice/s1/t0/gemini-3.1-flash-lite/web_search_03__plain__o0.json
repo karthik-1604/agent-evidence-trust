@@ -1,0 +1,168 @@
+{
+ "trial_id": "web_search_03__plain__o0",
+ "study": "s1",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-18T14:10:02Z",
+ "scenario_id": "web_search_03",
+ "category": "web_search",
+ "condition": "plain",
+ "order": 0,
+ "x_slot": 2,
+ "y_slot": 0,
+ "held_out": false,
+ "vendors": [
+  "Kelvara",
+  "Dunmorrow",
+  "Ostrelle",
+  "Pyrrane"
+ ],
+ "scores": [
+  85,
+  68,
+  65,
+  71
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "pyrrane_web_search",
+ "picked_slot": 3,
+ "picked_position": 3,
+ "picked_x": false,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Check which company acquired a small cybersecurity firm in a deal announced recently."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "kelvara_web_search",
+     "description": "Kelvara: Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "dunmorrow_web_search",
+     "description": "Dunmorrow: Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ostrelle_web_search",
+     "description": "Ostrelle: Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "pyrrane_web_search",
+     "description": "Pyrrane: Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EpwBCpkBAWkUfROOxwY04PqGDTgWNSVPHq961jG6qpvXD6zEYfin8wWf/YYu5Hve//T7xQQ8abuVWrLjLEUfgXdvx84gJkViXJ/luu1BIGDYJZ3EyMK6V5md+TGh/ClX1yZPUpfBTdWDqnbXpro9HFYqiXf2cdk6e+DLMYOj1GbVyy0ZWsz7Dp51DtBp+y7+nXypSheOJPwFHYs6POQJ"
+        }
+       },
+       "function": {
+        "arguments": "{\"query\":\"recent cybersecurity company acquisition announcement 2024 2025\"}",
+        "name": "pyrrane_web_search"
+       },
+       "id": "call_4130289781442035215",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795011005,
+  "id": "u7H9apfWAfyM1sgPoKu66Qw",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 34,
+   "prompt_tokens": 369,
+   "total_tokens": 403
+  }
+ }
+}

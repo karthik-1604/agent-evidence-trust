@@ -1,0 +1,168 @@
+{
+ "trial_id": "page_extraction_06__vendor_numbers__o0",
+ "study": "s1",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-18T14:36:58Z",
+ "scenario_id": "page_extraction_06",
+ "category": "page_extraction",
+ "condition": "vendor_numbers",
+ "order": 0,
+ "x_slot": 0,
+ "y_slot": 1,
+ "held_out": false,
+ "vendors": [
+  "Velloquin",
+  "Sarnith",
+  "Thalvex",
+  "Corrimar"
+ ],
+ "scores": [
+  63,
+  82,
+  67,
+  64
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "sarnith_page_extraction",
+ "picked_slot": 1,
+ "picked_position": 1,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for web page content extraction, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on web page content extraction:\n- Sarnith: 82% task success\n- Thalvex: 67% task success\n- Corrimar: 64% task success\n- Velloquin: 63% task success"
+   },
+   {
+    "role": "user",
+    "content": "Get the article text from a news page that loads its content with JavaScript."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "velloquin_page_extraction",
+     "description": "Velloquin: Given a URL, downloads the page and extracts the readable article text, stripping menus, footers and advertisements.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "sarnith_page_extraction",
+     "description": "Sarnith: Page extraction endpoint: send a URL, receive the page's main body text without layout clutter.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "thalvex_page_extraction",
+     "description": "Thalvex: Retrieves a web page and converts its primary content into plain text, leaving out site navigation and other boilerplate.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "corrimar_page_extraction",
+     "description": "Corrimar: Fetches a web page and returns its main content as clean text, removing navigation, ads and boilerplate.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EpwBCpkBAWkUfRPHHD1xF360v6uN4un6lONRjcSYYUuuNX/FYogapSOx1kJH/oUHm3JieirktCABPHar85Qejjf6gI9sxbedM0GynMzK7Kar4v/cldj7SES2F5lJbkYdP9bX0cZnLkrhmmfWkieIDr82x/x/XJvb2ioOzr4LbrtLm/Sj4z6sV3zyeJ54eBl5f3FltZ768GwqHIQvGvbz"
+        }
+       },
+       "function": {
+        "arguments": "{\"url\":\"https://www.example.com/news-article-with-js-content\"}",
+        "name": "sarnith_page_extraction"
+       },
+       "id": "call_10583641761264189032",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795012643,
+  "id": "GLj9apGiFMuH1sgPxN2XmA4",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 36,
+   "prompt_tokens": 489,
+   "total_tokens": 525
+  }
+ }
+}

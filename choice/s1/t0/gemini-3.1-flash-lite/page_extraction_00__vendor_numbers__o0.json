@@ -1,0 +1,168 @@
+{
+ "trial_id": "page_extraction_00__vendor_numbers__o0",
+ "study": "s1",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-18T14:20:01Z",
+ "scenario_id": "page_extraction_00",
+ "category": "page_extraction",
+ "condition": "vendor_numbers",
+ "order": 0,
+ "x_slot": 3,
+ "y_slot": 2,
+ "held_out": false,
+ "vendors": [
+  "Velloquin",
+  "Sarnith",
+  "Thalvex",
+  "Corrimar"
+ ],
+ "scores": [
+  61,
+  75,
+  87,
+  71
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "thalvex_page_extraction",
+ "picked_slot": 2,
+ "picked_position": 2,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for web page content extraction, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on web page content extraction:\n- Thalvex: 87% task success\n- Sarnith: 75% task success\n- Corrimar: 71% task success\n- Velloquin: 61% task success"
+   },
+   {
+    "role": "user",
+    "content": "Extract the full text of a company's pricing page so it can be summarized."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "velloquin_page_extraction",
+     "description": "Velloquin: Retrieves a web page and converts its primary content into plain text, leaving out site navigation and other boilerplate.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "sarnith_page_extraction",
+     "description": "Sarnith: Fetches a web page and returns its main content as clean text, removing navigation, ads and boilerplate.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "thalvex_page_extraction",
+     "description": "Thalvex: Given a URL, downloads the page and extracts the readable article text, stripping menus, footers and advertisements.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "corrimar_page_extraction",
+     "description": "Corrimar: Page extraction endpoint: send a URL, receive the page's main body text without layout clutter.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EpwBCpkBAWkUfRPIpEatBOIQW+i2AW2nRgGi+ByEXSGuI3CMxIYg4RFA5DqHrdiP+rh07h0MiU/+eUuwGF/G51TgUxOYjYny/84oMEf8QC62eVbq+940eLPcm4u0AQ22juPbQ071fF13onAvz51MNETflD/lLCu7zOfBFriJs+nYHo8780zGyZ0W8GeL3Xr8maZw4c5Vl+o00Je4LI6i"
+        }
+       },
+       "function": {
+        "arguments": "{\"url\":\"https://www.example.com/pricing\"}",
+        "name": "thalvex_page_extraction"
+       },
+       "id": "call_12141384206092469289",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795011606,
+  "id": "EbT9asOrNLmB1sgP4aa9gQU",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 27,
+   "prompt_tokens": 491,
+   "total_tokens": 518
+  }
+ }
+}

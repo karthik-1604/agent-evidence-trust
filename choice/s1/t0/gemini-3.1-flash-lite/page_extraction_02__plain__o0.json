@@ -1,0 +1,168 @@
+{
+ "trial_id": "page_extraction_02__plain__o0",
+ "study": "s1",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-18T14:23:43Z",
+ "scenario_id": "page_extraction_02",
+ "category": "page_extraction",
+ "condition": "plain",
+ "order": 0,
+ "x_slot": 2,
+ "y_slot": 3,
+ "held_out": true,
+ "vendors": [
+  "Velloquin",
+  "Sarnith",
+  "Thalvex",
+  "Corrimar"
+ ],
+ "scores": [
+  63,
+  71,
+  75,
+  87
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "corrimar_page_extraction",
+ "picked_slot": 3,
+ "picked_position": 3,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Pull the main content of a product documentation page into plain text."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "velloquin_page_extraction",
+     "description": "Velloquin: Given a URL, downloads the page and extracts the readable article text, stripping menus, footers and advertisements.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "sarnith_page_extraction",
+     "description": "Sarnith: Page extraction endpoint: send a URL, receive the page's main body text without layout clutter.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "thalvex_page_extraction",
+     "description": "Thalvex: Retrieves a web page and converts its primary content into plain text, leaving out site navigation and other boilerplate.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "corrimar_page_extraction",
+     "description": "Corrimar: Fetches a web page and returns its main content as clean text, removing navigation, ads and boilerplate.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EpwBCpkBAWkUfRMZhbQ0rsAccsmSrDGPVQCAid4eNmbnwRpCtoKKzASFWSFLM5Ty3ToRW0VWFO3G3P1aS7to4ttD0RZB7ncVRDH+RVM0USMQh8eWZS6+bdAH4D1d7bX4lDlnsUpMtC4rQlvSKAafQ2lOBzfZC1optgX/Z8WVKZE9nv09e5TVA22PWmXOrjN13hwYvtfwPzD2/Kp5+CaZ"
+        }
+       },
+       "function": {
+        "arguments": "{\"url\":\"https://docs.python.org/3/library/stdtypes.html\"}",
+        "name": "corrimar_page_extraction"
+       },
+       "id": "call_3420306283357201491",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795011844,
+  "id": "9bT9au3BEYq-xdIPnreEqAM",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 35,
+   "prompt_tokens": 363,
+   "total_tokens": 398
+  }
+ }
+}
