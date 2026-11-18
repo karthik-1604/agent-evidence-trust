@@ -130,7 +130,7 @@ def main() -> None:
                     # Rate limit, quota or overload: the model never answered, so this is not a
                     # trial. Nothing is saved; the trial is simply run again later.
                     stats["rate_limited_not_saved"] += 1
-                    last_quota_error = res["error"][:300]
+                    last_quota_error = res["error"]   # full body: it names the limit (free tier, per day, per minute)
                     consecutive_errors += 1
                     if consecutive_errors >= MAX_CONSECUTIVE_ERRORS:
                         aborted = f"stopped after {consecutive_errors} consecutive rate-limit errors: {last_quota_error}"
