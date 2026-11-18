@@ -1,0 +1,21 @@
+# private planning and assistant files — never public
+CLAUDE.md
+PLAN.md
+summary.md
+notes/
+*.private.md
+
+# secrets
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# local scratch
+.scratch/

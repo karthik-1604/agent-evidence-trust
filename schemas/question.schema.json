@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "question.schema.json",
+  "title": "Benchmark question grounded in one press release",
+  "type": "object",
+  "required": ["question_id", "question", "gold_answer", "aliases", "source", "authoring", "review"],
+  "properties": {
+    "question_id": { "type": "string", "description": "stable id: sha1 of source URL + question text, first 12 hex chars" },
+    "question": { "type": "string", "description": "sent to every vendor verbatim" },
+    "gold_answer": { "type": "string", "description": "short canonical answer (a figure, a name, a date)" },
+    "aliases": {
+      "type": "array", "items": { "type": "string" },
+      "description": "accepted surface forms of the answer, e.g. '$40 million', '40M', 'USD 40 million'"
+    },
+    "answer_type": { "enum": ["number", "money", "person", "organization", "date", "place", "other"] },
+    "source": {
+      "type": "object",
+      "required": ["url", "newswire", "published_at"],
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "newswire": { "type": "string" },
+        "company": { "type": "string" },
+        "published_at": { "type": "string", "format": "date-time", "description": "UTC, from the newswire timestamp" }
+      }
+    },
+    "authoring": {
+      "type": "object",
+      "required": ["model", "created_at", "keep_gate"],
+      "properties": {
+        "model": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "keep_gate": {
+          "type": "object",
+          "required": ["model", "closed_book_answer", "passed"],
+          "properties": {
+            "model": { "type": "string" },
+            "closed_book_answer": { "type": "string" },
+            "passed": { "type": "boolean", "description": "true = the model could NOT answer without search, so the question is kept" }
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["pending", "accepted", "edited", "rejected"] },
+        "reviewed_at": { "type": "string", "format": "date-time" },
+        "note": { "type": "string" }
+      }
+    },
+    "design": {
+      "type": "object",
+      "properties": {
+        "arm": { "enum": ["snapshot", "panel"] },
+        "age_bucket": { "type": "string", "description": "snapshot stratum, e.g. '0-6h', '1-3d'" }
+      }
+    }
+  }
+}

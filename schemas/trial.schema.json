@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trial.schema.json",
+  "title": "One immutable search trial: one question x one vendor configuration x one probe time",
+  "type": "object",
+  "required": ["trial_id", "question_id", "vendor", "config", "requested_at", "age_hours", "status", "request", "results"],
+  "properties": {
+    "trial_id": { "type": "string", "description": "question_id + vendor + config hash + requested_at; written once, never modified" },
+    "question_id": { "type": "string" },
+    "vendor": { "type": "string" },
+    "config": { "type": "object", "description": "vendor-specific parameters, e.g. {\"search_depth\": \"basic\"}" },
+    "arm": { "enum": ["snapshot", "panel"] },
+    "probe_label": { "type": "string", "description": "panel only: '6h', '24h', '72h', '7d'" },
+    "requested_at": { "type": "string", "format": "date-time", "description": "UTC wall clock when the request was sent" },
+    "age_hours": { "type": "number", "description": "requested_at minus source.published_at, in hours: the real age, not the scheduled one" },
+    "status": { "enum": ["ok", "empty", "error", "timeout", "rate_limited"], "description": "every status stays in the denominator" },
+    "error": { "type": "string" },
+    "latency_ms": { "type": "number" },
+    "cost_usd": { "type": "number", "description": "list price per call at run date" },
+    "request": { "type": "object", "description": "exact payload sent, with the API key removed" },
+    "results": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["rank", "url", "title", "snippet"],
+        "properties": {
+          "rank": { "type": "integer", "minimum": 1 },
+          "url": { "type": "string" },
+          "title": { "type": "string" },
+          "snippet": { "type": "string" },
+          "published_date": { "type": ["string", "null"], "description": "as reported by the vendor, if any" }
+        }
+      }
+    },
+    "raw_response_sha256": { "type": "string", "description": "hash of the raw vendor response, which is stored alongside" }
+  }
+}
