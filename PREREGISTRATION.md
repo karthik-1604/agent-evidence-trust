@@ -92,3 +92,8 @@ every provider accepted `tool_choice="required"` and returned a valid tool call 
   status `error`. Such calls are simply re-run later, and the "re-run once, then exclude" rule
   applies only to genuine errors. The 10 quota-error files saved before this change are re-run under
   the new rule. Collection for Gemini is spread over days, like the Groq models.
+- **2026-11-18, overload handling (collection only; analysis unchanged).** After billing was
+  enabled, the next run stopped on HTTP 503 "model is currently experiencing high demand". Like a
+  quota response, this means the model never answered, so 503 is now treated the same way as 429:
+  not saved as a trial, re-run later. Calls also wait longer before giving up (6 tries instead of
+  4). The 2 trials saved with a 503 before this change are re-run under this rule.

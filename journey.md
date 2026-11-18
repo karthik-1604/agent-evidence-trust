@@ -84,6 +84,13 @@ profiles" vs "LinkedIn URL", and "word timings" vs "timestamps". All fixed (bank
 2. Errored trials can be re-run once, as preregistered. Before, an error file counted as
    "done" and would never have been retried.
 
+The saved body then showed the real cause: the calls were being counted against the **free-tier**
+limit (500 requests per day). Once paid usage applied, the next run hit HTTP 503 "high demand"
+instead. A quota refusal isn't a model answer, so it shouldn't count as a failed trial
+that gets excluded. Rate-limit (429) and overload (503) responses are now not saved at all and are
+simply re-run. Both changes are logged as dated deviations in the preregistration; the analysis
+itself didn't change.
+
 ## Day 1 — 2026-11-18: question and design
 
 **Question.** On news-style questions, a search API benchmarked later gets an advantage: it has had

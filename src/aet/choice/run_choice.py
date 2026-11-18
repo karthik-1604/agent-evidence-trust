@@ -25,8 +25,16 @@ from .scenarios import CONDITIONS, N_ORDERS, build_request, build_scenarios, loa
 
 BANK = Path(__file__).with_name("scenario_bank.json")
 
+# Provider-side refusals where the model never answered: quota/rate limit (429) and overload (503).
+# These are not trials, so they are never saved as errors; the trial is simply run again later.
+NOT_A_TRIAL = ("HTTP 429", "HTTP 503")
 
-def call_with_tools(provider: str, model: str, req: dict, temperature: float, tries: int = 4) -> dict:
+
+def provider_refused(error: str | None) -> bool:
+    return any(code in (error or "") for code in NOT_A_TRIAL)
+
+
+def call_with_tools(provider: str, model: str, req: dict, temperature: float, tries: int = 6) -> dict:
     """One tool-choice call. Returns {'status', 'tool', 'content', 'raw', 'tool_choice_mode', 'error'}."""
     base, headers = llm._auth(provider)
     payload = {"model": model, "messages": req["messages"], "tools": req["tools"],
@@ -103,9 +111,9 @@ def main() -> None:
                 attempt = 1
                 if path.exists():
                     prev = json.loads(path.read_text(encoding="utf-8"))
-                    quota_error = prev.get("status") == "error" and "HTTP 429" in (prev.get("error") or "")
+                    refused = prev.get("status") == "error" and provider_refused(prev.get("error"))
                     retryable = args.retry_errors and prev.get("status") == "error" and (
-                        quota_error or prev.get("attempt", 1) < 2)   # quota errors were never real trials
+                        refused or prev.get("attempt", 1) < 2)   # provider refusals were never real trials
                     if not retryable:
                         stats["skipped_existing"] += 1
                         continue
@@ -118,9 +126,9 @@ def main() -> None:
                 at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                 res = call_with_tools(provider, model, req, args.temperature)
                 calls += 1
-                if res["status"] == "error" and "HTTP 429" in (res.get("error") or ""):
-                    # Rate limit or quota: the model never answered, so this is not a trial.
-                    # Nothing is saved; the trial is simply run again later.
+                if res["status"] == "error" and provider_refused(res.get("error")):
+                    # Rate limit, quota or overload: the model never answered, so this is not a
+                    # trial. Nothing is saved; the trial is simply run again later.
                     stats["rate_limited_not_saved"] += 1
                     last_quota_error = res["error"][:300]
                     consecutive_errors += 1
