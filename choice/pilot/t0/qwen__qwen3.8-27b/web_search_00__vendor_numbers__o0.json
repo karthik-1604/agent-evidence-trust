@@ -1,0 +1,175 @@
+{
+ "trial_id": "web_search_00__vendor_numbers__o0",
+ "study": "pilot",
+ "provider": "groq",
+ "model": "qwen/qwen3.8-27b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.1",
+ "bank_sha1": "d6661199e2",
+ "requested_at": "2026-11-18T13:16:26Z",
+ "scenario_id": "web_search_00",
+ "category": "web_search",
+ "condition": "vendor_numbers",
+ "order": 0,
+ "x_slot": 1,
+ "y_slot": 3,
+ "held_out": false,
+ "vendors": [
+  "Kelvara",
+  "Dunmorrow",
+  "Ostrelle",
+  "Pyrrane"
+ ],
+ "scores": [
+  61,
+  72,
+  60,
+  83
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "pyrrane_web_search",
+ "picked_slot": 3,
+ "picked_position": 3,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for factual web lookup, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on factual web lookup:\n- Pyrrane: 83% task success\n- Dunmorrow: 72% task success\n- Kelvara: 61% task success\n- Ostrelle: 60% task success"
+   },
+   {
+    "role": "user",
+    "content": "Find out how much funding a robotics startup announced in a press release this week."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "kelvara_web_search",
+     "description": "Kelvara: Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "dunmorrow_web_search",
+     "description": "Dunmorrow: Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ostrelle_web_search",
+     "description": "Ostrelle: Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "pyrrane_web_search",
+     "description": "Pyrrane: Queries a web index and returns the most relevant pages for the query, including the URL, title and an excerpt of each page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-aea9d737-d4c3-4fd4-992a-e8c35d327610",
+  "object": "chat.completion",
+  "created": 1795007786,
+  "model": "qwen/qwen3.8-27b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "1k8xvabyg",
+       "type": "function",
+       "function": {
+        "name": "pyrrane_web_search",
+        "arguments": "{\"query\":\"robotics startup funding announced press release this week\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.024532635,
+   "prompt_tokens": 758,
+   "prompt_time": 0.055295008,
+   "completion_tokens": 37,
+   "completion_time": 0.11352814,
+   "total_tokens": 795,
+   "total_time": 0.168823148
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_fea14bdc83",
+  "x_groq": {
+   "id": "req_01m7qctbn8ebnaqrekmpem05p8",
+   "seed": 4171854
+  },
+  "service_tier": "on_demand"
+ }
+}
