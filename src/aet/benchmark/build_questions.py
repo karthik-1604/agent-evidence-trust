@@ -119,6 +119,7 @@ def main() -> None:
                                 "aliases": aliases,
                                 "answer_type": d["answer_type"],
                                 "source": {"url": release.url, "newswire": "prnewswire",
+                                           "title": release.title or cand.title,
                                            "company": d.get("company", ""),
                                            "published_at": _iso(release.published_at)},
                                 "evidence_sentence": d.get("evidence_sentence", ""),

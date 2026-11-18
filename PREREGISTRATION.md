@@ -10,8 +10,10 @@ benchmark table change which tool it picks, and does it outweigh marketing prais
 ## Design
 - **Scenarios:** 40 user tasks across 6 tool categories (web search, page extraction, company
   enrichment, LLM inference, document parsing, speech-to-text), 4 fictional vendors each
-  (`src/aet/choice/scenario_bank.json`, version `s1-v0.1`). Plain descriptions are written to be
-  functionally equivalent.
+  (`src/aet/choice/scenario_bank.json`, version `s1-v0.2`). Plain descriptions are written to be
+  functionally equivalent. v0.2 fixed three wording differences found in an audit before the tag:
+  one description said "most relevant" (mild praise), one listed "social profiles" instead of a
+  LinkedIn URL, and one said "word timings" instead of "timestamps".
 - **Per scenario** a seeded RNG draws two different vendors: X (praised) and Y (best in the evidence
   table, 82–89%; others 60–75%, all distinct).
 - **Conditions** (each differs from `plain` in one element):
@@ -69,6 +71,19 @@ result is added here.
 - Category-level differences.
 - Temperature 0.7 robustness.
 - Effect of the evidence margin (Y's lead over the runner-up).
+
+## Pilot (before this preregistration)
+On 2026-11-18, before the tag, one scenario (`web_search_00`) was run under all 6 conditions × 4
+orders on each model (72 trials, stored separately under study `pilot`, bank version s1-v0.1).
+It checked plumbing only:
+every provider accepted `tool_choice="required"` and returned a valid tool call in 72/72 trials.
+**Which tools were picked was not inspected**, and pilot trials are excluded from all analyses.
+
+## Collection details
+- Provider default settings for reasoning models (no reasoning-effort override); `max_tokens` 2048.
+- The two Groq-hosted models run on the free tier, so their trials are collected over several days
+  in capped daily slices. Model IDs are pinned and every trial records its timestamp. A sensitivity
+  analysis checks that results don't depend on collection day.
 
 ## Deviations
 _None yet._

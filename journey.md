@@ -56,6 +56,24 @@ length check showed it at about 70% of the evidence block, so "more text" can't 
 - The analysis is tested on synthetic data with known effects (it must find a planted effect and
   must not find one when none exists).
 
+**Pilot (plumbing only):** one scenario, all conditions and orders, on all three models: 72/72
+valid tool calls, every provider accepted `tool_choice=required`, about $0.01 total. Which tools
+were picked was deliberately not looked at. The pilot also measured tokens per call, which set the
+daily slice sizes for the free-tier models (about 3–4 days to finish Study 1).
+
+**Part A scoring, shaped by the smoke test:**
+- *Source hit* accepts the exact URL, any URL with the same newswire release ID (translations: the
+  Polish copy shares the English release's ID), or a near-identical title on another site
+  (syndication). A strict exact-URL version is reported too.
+- *Answer recall* needs the answer **and** an anchor (the company name) in the same result. One
+  smoke-test question had the answer "five", and the results were unrelated nanoparticle pages, so
+  any stray "5" would have counted. The raw, unanchored version is reported alongside.
+
+**Real-arm descriptions:** taken verbatim from the vendors' own agent tools (official MCP servers
+for Tavily and Exa, with commit SHAs). Serper publishes none, so the most-used community server
+stands in, which is a stated limitation. Even here, vendors already write *for agents*: one
+description tells the agent to use it "before answering any question about specific facts".
+
 ## Day 1 — 2026-11-18: question and design
 
 **Question.** On news-style questions, a search API benchmarked later gets an advantage: it has had

@@ -1,5 +1,5 @@
 {
-  "version": "s1-v0.1",
+  "version": "s1-v0.2",
   "notes": [
     "Fictional vendors only. Names were invented to carry no quality signal; any overlap with a real company is unintended.",
     "Within a category the four plain descriptions are written to be functionally equivalent: same capabilities, similar length, neutral tone. Differences are wording only.",
@@ -25,7 +25,7 @@
         "Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
         "Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
         "Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
-        "Queries a web index and returns the most relevant pages for the query, including the URL, title and an excerpt of each page."
+        "Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page."
       ],
       "tasks": [
         "Find out how much funding a robotics startup announced in a press release this week.",
@@ -70,8 +70,8 @@
       "descriptions": [
         "Returns firmographic data for a company domain: headquarters, industry, employee count range, founding year and LinkedIn URL.",
         "Given a company's web domain, looks up its profile: industry, headquarters location, headcount band, year founded and LinkedIn page.",
-        "Company enrichment endpoint: send a domain, receive structured company facts such as industry, size, location and founding year.",
-        "Enriches a company domain with structured attributes including employee range, headquarters, industry, founding year and social profiles."
+        "Company enrichment endpoint: send a domain, receive structured company facts: industry, employee range, headquarters, founding year and LinkedIn URL.",
+        "Enriches a company domain with structured attributes: employee range, headquarters, industry, founding year and LinkedIn page."
       ],
       "tasks": [
         "Find the headquarters city and employee count of a sales lead's company.",
@@ -138,7 +138,7 @@
         "Transcribes recorded audio into text with timestamps and speaker labels.",
         "Converts an audio recording into a text transcript, including timestamps and labels for each speaker.",
         "Speech-to-text endpoint: send an audio file, receive a timestamped transcript with speaker labels.",
-        "Produces a written transcript of an audio file, with word timings and speaker identification."
+        "Produces a written transcript of an audio file, with timestamps and speaker labels."
       ],
       "tasks": [
         "Transcribe a recorded customer support call that includes account numbers and email addresses.",

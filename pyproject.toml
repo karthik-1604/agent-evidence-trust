@@ -17,7 +17,7 @@ test = ["pytest>=8", "numpy>=1.26", "pandas>=2.1"]
 analysis = ["numpy>=1.26", "pandas>=2.1", "statsmodels>=0.14"]
 
 [tool.setuptools.package-data]
-"aet.choice" = ["scenario_bank.json"]
+"aet.choice" = ["scenario_bank.json", "real_vendor_descriptions.json"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

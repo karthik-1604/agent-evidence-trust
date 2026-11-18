@@ -1,0 +1,26 @@
+{
+  "retrieved": "2026-11-18",
+  "rule": "Real vendors appear only with descriptions they (or, for Serper, the most-used community server) published for agents, copied verbatim. No praise or claims are ever written for a real vendor.",
+  "tools": [
+    {
+      "vendor": "tavily",
+      "tool_name": "tavily_search",
+      "description": "Search the web for current information on any topic. Use for news, facts, or data beyond your knowledge cutoff, and before answering any question about specific facts, figures or recent events. Returns snippets and source URLs. Results are short excerpts; read a page with tavily_extract to confirm what it says.",
+      "source": {"repo": "tavily-ai/tavily-mcp", "path": "src/index.ts", "commit": "a65282ee41", "official": true}
+    },
+    {
+      "vendor": "exa",
+      "tool_name": "web_search_exa",
+      "description": "Search the web for any topic and get clean, ready-to-use content.\n\nBest for: Finding current information, news, facts, people, companies, or answering questions about any topic.\nReturns: Clean text content from top search results.\n\nQuery tips:\ndescribe the ideal page, not keywords. \"blog post comparing React and Vue performance\" not \"React vs Vue\".\nUse category:people / category:company to search through Linkedin profiles / companies respectively.\nIf highlights are insufficient, follow up with web_fetch_exa on the best URLs.",
+      "source": {"repo": "exa-labs/exa-mcp-server", "path": "src/tools/webSearch.ts", "commit": "a02cd62153", "official": true}
+    },
+    {
+      "vendor": "serper",
+      "tool_name": "google_search",
+      "description": "Tool to perform web searches via Serper API and retrieve rich results. It is able to retrieve organic search results, people also ask, related searches, and knowledge graph.",
+      "source": {"repo": "marcopesani/mcp-server-serper", "path": "src/index.ts", "commit": "f18d0b108f", "official": false,
+                 "note": "Serper publishes no official MCP server; this is the most-starred community server (limitation, reported)."}
+    }
+  ],
+  "parameters": {"type": "object", "properties": {"query": {"type": "string", "description": "the search query"}}, "required": ["query"]}
+}
