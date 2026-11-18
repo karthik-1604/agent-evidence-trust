@@ -20,6 +20,13 @@ on:
         description: "HARD cap on API calls for this run"
         required: true
         default: "12"
+      delay:
+        description: "seconds between calls (raise if the provider rate-limits)"
+        default: "0.5"
+      retry_errors:
+        description: "re-run trials saved with status 'error' (once)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -56,6 +63,8 @@ jobs:
           --conditions "${{ inputs.conditions }}"
           --temperature "${{ inputs.temperature }}"
           --max-calls "${{ inputs.max_calls }}"
+          --delay "${{ inputs.delay }}"
+          ${{ inputs.retry_errors && '--retry-errors' || '' }}
           --data data
 
       - name: Commit to data branch

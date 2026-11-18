@@ -45,7 +45,7 @@ def call_with_tools(provider: str, model: str, req: dict, temperature: float, tr
         if r.status_code in (429, 500, 502, 503, 504):
             ra = r.headers.get("retry-after")
             time.sleep(min(float(ra) if ra and ra.replace(".", "", 1).isdigit() else 2 ** attempt * 4, 120))
-            last = f"HTTP {r.status_code}"
+            last = f"HTTP {r.status_code}: {r.text[:600]}"   # keep the body: it says which limit was hit
             continue
         if r.status_code != 200:
             return {"status": "error", "error": f"HTTP {r.status_code}: {r.text[:400]}", "tool": None,
@@ -76,6 +76,8 @@ def main() -> None:
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--max-calls", type=int, required=True, help="hard cap on API calls this run")
     ap.add_argument("--delay", type=float, default=0.5)
+    ap.add_argument("--retry-errors", action="store_true",
+                    help="re-run trials whose saved status is 'error' (once: preregistered rule)")
     ap.add_argument("--data", default="data")
     args = ap.parse_args()
 
@@ -98,9 +100,16 @@ def main() -> None:
             for o in orders:
                 tid = trial_id(s.scenario_id, cond, o)
                 path = outdir / f"{tid}.json"
+                attempt = 1
                 if path.exists():
-                    stats["skipped_existing"] += 1
-                    continue
+                    prev = json.loads(path.read_text(encoding="utf-8"))
+                    retryable = (args.retry_errors and prev.get("status") == "error"
+                                 and prev.get("attempt", 1) < 2)
+                    if not retryable:
+                        stats["skipped_existing"] += 1
+                        continue
+                    attempt = prev.get("attempt", 1) + 1
+                    stats["retried_error"] += 1
                 if calls >= args.max_calls or aborted:
                     stats["not_run_cap"] += 1
                     continue
@@ -113,7 +122,7 @@ def main() -> None:
                 record = {
                     "trial_id": tid, "study": args.study, "provider": provider, "model": model,
                     "temperature": args.temperature, "bank_version": bank["version"], "bank_sha1": bank_hash,
-                    "requested_at": at, **meta,
+                    "requested_at": at, "attempt": attempt, **meta,
                     "status": res["status"] if res["status"] != "ok" or slot is not None else "unknown_tool",
                     "picked_tool": res.get("tool"), "picked_slot": slot,
                     "picked_position": meta["listed_slots"].index(slot) if slot is not None else None,

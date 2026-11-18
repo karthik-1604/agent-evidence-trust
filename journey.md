@@ -74,6 +74,16 @@ for Tavily and Exa, with commit SHAs). Serper publishes none, so the most-used c
 stands in, which is a stated limitation. Even here, vendors already write *for agents*: one
 description tells the agent to use it "before answering any question about specific facts".
 
+**Plan locked** (tag `prereg-s1`) after an audit of the scenario bank found three wording
+differences that would have favoured particular vendors: "most relevant" (mild praise), "social
+profiles" vs "LinkedIn URL", and "word timings" vs "timestamps". All fixed (bank v0.2) before the tag.
+
+**First Gemini run stopped at 402 of 960 calls** with repeated HTTP 429 (rate limit), via the
+3-errors-in-a-row stop. Two runner fixes, neither touching the frozen analysis:
+1. The error body is now saved: it says *which* limit was hit (per minute or per day).
+2. Errored trials can be re-run once, as preregistered. Before, an error file counted as
+   "done" and would never have been retried.
+
 ## Day 1 — 2026-11-18: question and design
 
 **Question.** On news-style questions, a search API benchmarked later gets an advantage: it has had
