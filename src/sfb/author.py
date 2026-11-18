@@ -48,8 +48,12 @@ Question: {question}"""
 ANSWER_TYPES = {"number", "money", "person", "organization", "date", "place", "other"}
 
 # Preference order for automatic model choice (first regex with an available match wins).
-AUTHOR_PREFS = [r"gemini-\d+(?:\.\d+)?-flash"]
-GATE_PREFS = [r"llama-3\.3-70b-versatile", r"llama-\d+(?:\.\d+)?-70b.*", r"qwen/qwen3-32b", r"openai/gpt-oss-120b"]
+# Author: a stable, versioned Flash model (not the newest preview-era release, which timed out in
+# the first pilot). Override with SFB_AUTHOR_MODEL.
+AUTHOR_PREFS = [r"gemini-2\.5-flash", r"gemini-\d+(?:\.\d+)?-flash"]
+# Gate: a different family from the author. gpt-oss is a reasoning model, so it gets low reasoning
+# effort and enough tokens to finish thinking (see keep_gate).
+GATE_PREFS = [r"openai/gpt-oss-120b", r"qwen/qwen3[\d.]*-\d+b", r"llama-\d+(?:\.\d+)?-70b.*"]
 
 
 @dataclass
@@ -109,6 +113,8 @@ def draft_question(release: Release, model: tuple[str, str]) -> Draft:
 def keep_gate(question: str, gold: str, aliases: list[str], model: tuple[str, str]) -> dict:
     """passed=True means the model could NOT answer without search, so the question is kept."""
     provider, name = model
+    extra = {"reasoning_effort": "low"} if "gpt-oss" in name else None
+    # Empty content raises in llm.chat, so a failed call can never count as "passed".
     answer = llm.chat(provider, name, [{"role": "user", "content": GATE_PROMPT.format(question=question)}],
-                      max_tokens=64).strip()
+                      max_tokens=1024, extra=extra).strip()
     return {"model": name, "closed_book_answer": answer, "passed": not contains_answer(answer, gold, aliases)}

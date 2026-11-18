@@ -50,15 +50,26 @@ def pick_model(provider: str, env_var: str, preferences: list[str]) -> str:
 
 
 def chat(provider: str, model: str, messages: list[dict], *, json_mode: bool = False,
-         max_tokens: int = 1024, temperature: float = 0.0, tries: int = 6) -> str:
+         max_tokens: int = 1024, temperature: float = 0.0, tries: int = 4,
+         timeout_s: float = 180, extra: dict | None = None) -> str:
+    """Return the message content. Raises RuntimeError on persistent failure or empty content,
+    so callers never mistake a failed call for a real (empty) answer."""
     base, headers = _auth(provider)
     payload = {"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature}
     if json_mode:
         payload["response_format"] = {"type": "json_object"}
+    payload.update(extra or {})
     for attempt in range(tries):
-        r = requests.post(f"{base}/chat/completions", headers=headers, json=payload, timeout=120)
+        try:
+            r = requests.post(f"{base}/chat/completions", headers=headers, json=payload, timeout=timeout_s)
+        except (requests.Timeout, requests.ConnectionError):
+            time.sleep(2 ** attempt * 5)
+            continue
         if r.status_code == 200:
-            return r.json()["choices"][0]["message"].get("content") or ""
+            content = (r.json()["choices"][0]["message"].get("content") or "").strip()
+            if not content:
+                raise RuntimeError(f"{provider} {model} returned empty content")
+            return content
         if r.status_code in (429, 500, 502, 503, 504):
             retry_after = r.headers.get("retry-after")
             delay = float(retry_after) if retry_after and retry_after.replace(".", "", 1).isdigit() else 2 ** attempt * 2
