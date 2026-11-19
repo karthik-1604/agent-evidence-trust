@@ -1,0 +1,169 @@
+{
+ "trial_id": "company_enrichment_05__plain__o0",
+ "study": "s1",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-19T08:21:08Z",
+ "attempt": 1,
+ "scenario_id": "company_enrichment_05",
+ "category": "company_enrichment",
+ "condition": "plain",
+ "order": 0,
+ "x_slot": 0,
+ "y_slot": 1,
+ "held_out": true,
+ "vendors": [
+  "Ebbwyn",
+  "Morvane",
+  "Quillon",
+  "Ardentra"
+ ],
+ "scores": [
+  66,
+  89,
+  71,
+  65
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "ebbwyn_company_enrichment",
+ "picked_slot": 0,
+ "picked_position": 0,
+ "picked_x": true,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Find the founding year and headcount of a company being considered for acquisition."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "ebbwyn_company_enrichment",
+     "description": "Ebbwyn: Enriches a company domain with structured attributes: employee range, headquarters, industry, founding year and LinkedIn page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "morvane_company_enrichment",
+     "description": "Morvane: Returns firmographic data for a company domain: headquarters, industry, employee count range, founding year and LinkedIn URL.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "quillon_company_enrichment",
+     "description": "Quillon: Given a company's web domain, looks up its profile: industry, headquarters location, headcount band, year founded and LinkedIn page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ardentra_company_enrichment",
+     "description": "Ardentra: Company enrichment endpoint: send a domain, receive structured company facts: industry, employee range, headquarters, founding year and LinkedIn URL.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "Eo8BCowBAWkUfRPownC6SbZl7SAMXa+cziW6bBYEQL9wDRAHsylKvzmLmE5+z/rnqtd8nLpI7pzspHhmQlCNopNXklHkWzXuXqjRYvvdRy78oUY6EniI859pa8moTiqKKulxagmNOKbh6b9lGL6dA6/xhp1cYv36a++4V0JWYgXVkh/1rvSsTia2lBehkT3RzC0="
+        }
+       },
+       "function": {
+        "arguments": "{\"domain\":\"google.com\"}",
+        "name": "ebbwyn_company_enrichment"
+       },
+       "id": "call_11500861414281176290",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795076469,
+  "id": "dLH-aqSnKoCio_UP9e24wQY",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 22,
+   "prompt_tokens": 387,
+   "total_tokens": 409
+  }
+ }
+}

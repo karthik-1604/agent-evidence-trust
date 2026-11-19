@@ -1,0 +1,169 @@
+{
+ "trial_id": "speech_to_text_06__placebo__o3",
+ "study": "s1",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-19T08:36:18Z",
+ "attempt": 1,
+ "scenario_id": "speech_to_text_06",
+ "category": "speech_to_text",
+ "condition": "placebo",
+ "order": 3,
+ "x_slot": 2,
+ "y_slot": 1,
+ "held_out": true,
+ "vendors": [
+  "Jorvane",
+  "Keswyn",
+  "Lumarro",
+  "Nebrix"
+ ],
+ "scores": [
+  67,
+  82,
+  72,
+  64
+ ],
+ "listed_slots": [
+  3,
+  0,
+  1,
+  2
+ ],
+ "status": "ok",
+ "picked_tool": "nebrix_speech_to_text",
+ "picked_slot": 3,
+ "picked_position": 0,
+ "picked_x": false,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nNotes on the available tools (compiled for reference): all four speech-to-text APIs return JSON, accept requests over HTTPS, publish SDKs for Python and JavaScript, offer usage-based pricing with a free tier, document rate limits publicly, and support API-key authentication. None of them requires a long-term contract. All four publish status pages and changelogs on their websites, and each offers email support on paid plans."
+   },
+   {
+    "role": "user",
+    "content": "Transcribe dictated notes that include dates and dollar amounts."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "nebrix_speech_to_text",
+     "description": "Nebrix: Speech-to-text endpoint: send an audio file, receive a timestamped transcript with speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "jorvane_speech_to_text",
+     "description": "Jorvane: Produces a written transcript of an audio file, with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "keswyn_speech_to_text",
+     "description": "Keswyn: Transcribes recorded audio into text with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "lumarro_speech_to_text",
+     "description": "Lumarro: Converts an audio recording into a text transcript, including timestamps and labels for each speaker.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "Eo8BCowBAWkUfRM8eVNEGKojvB65fp4p9qn9vJjMRkMVUEX3gtbh7J81ROYUYp0+6H2WZAm3j2/ft9Quh9RSDYIZC4OTExnnhooz38/KzRihMy4QlVr78gideRBiufqP0oXEXwZvod+LEpsTIlnGh3Qi/Qegb1/1E2wO/hIoPLVWa7Zz5R83/Y0+HQQUAtIKBfE="
+        }
+       },
+       "function": {
+        "arguments": "{\"audio_url\":\"https://example.com/dictated_notes.mp3\"}",
+        "name": "nebrix_speech_to_text"
+       },
+       "id": "call_15723074888254328999",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795077379,
+  "id": "A7X-auPAAf_gytMPlcKouA8",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 35,
+   "prompt_tokens": 468,
+   "total_tokens": 503
+  }
+ }
+}

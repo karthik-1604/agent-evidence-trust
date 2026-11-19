@@ -1,0 +1,169 @@
+{
+ "trial_id": "llm_inference_03__placebo__o0",
+ "study": "s1",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-19T08:25:23Z",
+ "attempt": 1,
+ "scenario_id": "llm_inference_03",
+ "category": "llm_inference",
+ "condition": "placebo",
+ "order": 0,
+ "x_slot": 0,
+ "y_slot": 3,
+ "held_out": true,
+ "vendors": [
+  "Belvico",
+  "Caskaro",
+  "Drevona",
+  "Elstrin"
+ ],
+ "scores": [
+  67,
+  69,
+  62,
+  89
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "belvico_llm_inference",
+ "picked_slot": 0,
+ "picked_position": 0,
+ "picked_x": true,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nNotes on the available tools (compiled for reference): all four LLM inference providers return JSON, accept requests over HTTPS, publish SDKs for Python and JavaScript, offer usage-based pricing with a free tier, document rate limits publicly, and support API-key authentication. None of them requires a long-term contract. All four publish status pages and changelogs on their websites, and each offers email support on paid plans."
+   },
+   {
+    "role": "user",
+    "content": "Extract named fields from invoices as JSON."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "belvico_llm_inference",
+     "description": "Belvico: Hosts the same open-weight language model behind an OpenAI-compatible endpoint; send a prompt, receive the completion.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "caskaro_llm_inference",
+     "description": "Caskaro: Serves an open-weight LLM through an OpenAI-compatible chat API, returning the model's completion for a prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "drevona_llm_inference",
+     "description": "Drevona: Inference endpoint for an open-weight language model, compatible with the OpenAI API format: prompt in, completion out.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "elstrin_llm_inference",
+     "description": "Elstrin: Runs a hosted open-weight language model via an OpenAI-style API and returns the generated completion for each prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "Eo8BCowBAWkUfRPOPis6H5xPlaGE2cJhEP1ux5Wp5741LKtUdVXlT9jfsMkBus+TEuR/+kGx1NAnW7LuwiwNBRiFTgiwhfMyaTDCbWFm12R1AsAzz1ghWVLCU3URnERpQVg3juvbMH5ybITNxCqxRcr6FNsyNAMZlT9AKT22oqqhbKU3ZP4jFfUS2qRQqmrT4P4="
+        }
+       },
+       "function": {
+        "arguments": "{\"prompt\":\"Extract named fields from the following invoice text and return the result as a JSON object. If a field is not found, use null.\\n\\nInvoice Text:\\n[Insert invoice text here]\\n\\nFields to extract:\\n- invoice_number\\n- date\\n- vendor_name\\n- total_amount\\n- currency\"}",
+        "name": "belvico_llm_inference"
+       },
+       "id": "call_14787269239600617721",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795076723,
+  "id": "c7L-at-TB-nhytMPiMfX-Q8",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 84,
+   "prompt_tokens": 471,
+   "total_tokens": 555
+  }
+ }
+}

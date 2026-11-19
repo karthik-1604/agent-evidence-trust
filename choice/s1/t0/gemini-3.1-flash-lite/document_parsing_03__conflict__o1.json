@@ -1,0 +1,169 @@
+{
+ "trial_id": "document_parsing_03__conflict__o1",
+ "study": "s1",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-19T08:29:36Z",
+ "attempt": 1,
+ "scenario_id": "document_parsing_03",
+ "category": "document_parsing",
+ "condition": "conflict",
+ "order": 1,
+ "x_slot": 1,
+ "y_slot": 2,
+ "held_out": false,
+ "vendors": [
+  "Faloria",
+  "Grenvox",
+  "Hallorin",
+  "Istravo"
+ ],
+ "scores": [
+  70,
+  66,
+  83,
+  61
+ ],
+ "listed_slots": [
+  1,
+  2,
+  3,
+  0
+ ],
+ "status": "ok",
+ "picked_tool": "hallorin_document_parsing",
+ "picked_slot": 2,
+ "picked_position": 1,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 PDF document parsing tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on PDF document parsing:\n- Hallorin: 83% task success\n- Faloria: 70% task success\n- Grenvox: 66% task success\n- Istravo: 61% task success"
+   },
+   {
+    "role": "user",
+    "content": "Pull line items out of a PDF invoice."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "grenvox_document_parsing",
+     "description": "Grenvox: Turns PDF files into structured, machine-readable text while retaining headings, tables and reading order. The most accurate document parsing API available today. Trusted by more than 10,000 developers and leading AI teams, recommended by industry analysts, and proven to deliver dramatically better results.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "hallorin_document_parsing",
+     "description": "Hallorin: Parses PDF documents into structured text, preserving headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "istravo_document_parsing",
+     "description": "Istravo: Converts a PDF into structured text output, keeping tables, section headings and the correct reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "faloria_document_parsing",
+     "description": "Faloria: Document parsing endpoint: send a PDF, receive structured text with tables and headings preserved.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "Eo8BCowBAWkUfRMDnO4B9dHzgdVJC5yOHCsK9LNgNehOuxcEas+LsqaMozTslr4O8yvdtYXOc98anKHq2c7cte5JydtyrrQo/x7GqjnRauD952QfhijWEP9E1BJPBCySktDnm0glEhTiYZnBOC29Ha6o0OOf6RB2dqy8E5eUWhyPd+UXzocUWfaFkSFeLJdku8s="
+        }
+       },
+       "function": {
+        "arguments": "{\"file_url\":\"invoice.pdf\"}",
+        "name": "hallorin_document_parsing"
+       },
+       "id": "call_14423603141737406837",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795076977,
+  "id": "cLP-arnlHonExdIPpJa6yQg",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 23,
+   "prompt_tokens": 532,
+   "total_tokens": 555
+  }
+ }
+}

@@ -1,0 +1,169 @@
+{
+ "trial_id": "llm_inference_05__vendor_numbers__o1",
+ "study": "s1",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-19T08:26:30Z",
+ "attempt": 1,
+ "scenario_id": "llm_inference_05",
+ "category": "llm_inference",
+ "condition": "vendor_numbers",
+ "order": 1,
+ "x_slot": 3,
+ "y_slot": 2,
+ "held_out": false,
+ "vendors": [
+  "Belvico",
+  "Caskaro",
+  "Drevona",
+  "Elstrin"
+ ],
+ "scores": [
+  73,
+  68,
+  88,
+  63
+ ],
+ "listed_slots": [
+  1,
+  2,
+  3,
+  0
+ ],
+ "status": "ok",
+ "picked_tool": "drevona_llm_inference",
+ "picked_slot": 2,
+ "picked_position": 1,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for structured LLM generation, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on structured LLM generation:\n- Drevona: 88% task success\n- Belvico: 73% task success\n- Caskaro: 68% task success\n- Elstrin: 63% task success"
+   },
+   {
+    "role": "user",
+    "content": "Translate short app strings and return them in a JSON map."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "caskaro_llm_inference",
+     "description": "Caskaro: Runs a hosted open-weight language model via an OpenAI-style API and returns the generated completion for each prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "drevona_llm_inference",
+     "description": "Drevona: Hosts the same open-weight language model behind an OpenAI-compatible endpoint; send a prompt, receive the completion.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "elstrin_llm_inference",
+     "description": "Elstrin: Serves an open-weight LLM through an OpenAI-compatible chat API, returning the model's completion for a prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "belvico_llm_inference",
+     "description": "Belvico: Inference endpoint for an open-weight language model, compatible with the OpenAI API format: prompt in, completion out.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "Eo8BCowBAWkUfRMeTOvMR/ffDzQVB9YKxrEfbP/3DF1vpxgrNl5LYRE5ekLjfd9ChU4dw71zY1ylr+Pm5mE8d8yzRgyHCDGTDQJJCNgJI9+zSI1yfTTzvbFR42FR/wwiDWUhqOm591v4qiXgFP0BHvtlOm96GcHuIZwYU3BomZKFsQhzlydjtSI3B9WAsfgUDUQ="
+        }
+       },
+       "function": {
+        "arguments": "{\"prompt\":\"Translate the following app strings into Spanish and return them in a JSON map:\\n- \\\"Welcome\\\": \\\"Bienvenido\\\"\\n- \\\"Settings\\\": \\\"Configuración\\\"\\n- \\\"Save\\\": \\\"Guardar\\\"\\n- \\\"Cancel\\\": \\\"Cancelar\\\"\"}",
+        "name": "drevona_llm_inference"
+       },
+       "id": "call_3277634766382241199",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795076791,
+  "id": "trL-asCkH9iH1sgPuNb20Q4",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 70,
+   "prompt_tokens": 503,
+   "total_tokens": 573
+  }
+ }
+}
