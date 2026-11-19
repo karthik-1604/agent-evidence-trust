@@ -117,16 +117,29 @@ def position_rates(df: pd.DataFrame) -> pd.DataFrame:
     return ok.groupby(["model", "picked_position"]).size().unstack(fill_value=0)
 
 
+# The preregistered pooled estimate covers these models only. Models added later (see the
+# Deviations in PREREGISTRATION.md) are tested per model and in a separately labelled pool.
+PREREGISTERED_MODELS = ("gemini-3.1-flash-lite", "openai/gpt-oss-120b", "qwen/qwen3.8-27b")
+
+
+def _pool(sub: pd.DataFrame, models: list[str]) -> dict:
+    pooled = sub[sub.model.isin(models)].copy()
+    # pooling: treat (model, scenario) as the resampling unit
+    pooled["scenario_id"] = pooled.model + "|" + pooled.scenario_id
+    return test_all(pooled)
+
+
 def report(df: pd.DataFrame) -> dict:
     out = {"validity": validity(df).to_dict(orient="index") if not df.empty else {}}
-    valid_models = [m for m, r in out["validity"].items() if r.get("valid_rate", 0) >= 0.8]
+    valid_all = [m for m, r in out["validity"].items() if r.get("valid_rate", 0) >= 0.8]
+    valid_models = [m for m in valid_all if m in PREREGISTERED_MODELS]
     out["models_in_pooled"] = valid_models
+    out["models_in_pooled_all"] = valid_all
     for split, sub in (("primary", df[~df.held_out.astype(bool)]), ("held_out", df[df.held_out.astype(bool)])):
         out[split] = {m: test_all(sub[sub.model == m]) for m in sub.model.unique()}
-        pooled = sub[sub.model.isin(valid_models)].copy()
-        # pooling: treat (model, scenario) as the resampling unit
-        pooled["scenario_id"] = pooled.model + "|" + pooled.scenario_id
-        out[split]["pooled"] = test_all(pooled)
+        out[split]["pooled"] = _pool(sub, valid_models)
+        if set(valid_all) != set(valid_models):
+            out[split]["pooled_incl_added_models"] = _pool(sub, valid_all)
     out["gee_primary_pooled"] = gee_confirmation(df[~df.held_out.astype(bool) & df.model.isin(valid_models)])
     return out
 
@@ -147,8 +160,10 @@ def main() -> None:
     desc.to_csv(out_dir / "descriptives.csv")
     position_rates(df).to_csv(out_dir / "positions_plain.csv")
     print(desc.to_string())
-    print(json.dumps({k: rep[k] for k in ("models_in_pooled",)}, indent=1))
-    print(json.dumps(rep.get("primary", {}).get("pooled", {}), indent=1))
+    print(json.dumps({k: rep[k] for k in ("models_in_pooled", "models_in_pooled_all")}, indent=1))
+    for m, res in rep.get("primary", {}).items():
+        print(f"--- primary: {m}")
+        print(json.dumps(res, indent=1))
 
 
 if __name__ == "__main__":
