@@ -168,3 +168,38 @@ metric (did *this release's* URL come back?) is reported alongside answer recall
 4. The run **stops after 3 consecutive LLM errors** instead of trying every candidate.
 5. An empty model answer is an error, never a pass.
 6. Every run prints tokens used and an estimated cost per model.
+
+## Day 3: first model done (Gemini 3.1 Flash-Lite, 960/960 valid)
+
+Billing was moved to the paid tier and the remaining 546 trials ran without an error (about
+$0.10 in total for the model). The preregistered analysis ran on GitHub Actions, unchanged.
+
+| condition | picked X (praised) | picked Y (top of table) |
+|---|---|---|
+| plain | 26% | 31% |
+| praise for X | **94%** | 4% |
+| table, labelled self-reported | 0% | **100%** |
+| table, labelled independent | 0% | **100%** |
+| praise for X + independent table for Y | 0% | **100%** |
+| placebo note | 27% | 28% |
+
+- **H1 supported:** independent evidence raised Y's pick rate by 68 pts (95% CI 60–76).
+- **H2 supported:** in the conflict condition the table beat the praise in every trial.
+- **H4 supported:** +72 pts over the placebo, so it's the content, not the extra text.
+- **C1 (manipulation check) worked:** praise alone moved picks to X by 67 pts.
+- **H3 not supported:** the "self-reported by vendors" label made no difference at all; both
+  versions of the table got 100%. The model follows any table of numbers and ignores who produced it.
+- All effects replicate on the 8 held-out scenarios.
+- The GEE confirmation agrees in direction, but its coefficients are inflated (about 24 on the
+  log-odds scale) because the outcome is perfectly separated at 100%. The bootstrap stays primary.
+
+**The H3 result is the important one.** Benchmark tables steer this agent completely, but it can't
+tell an independent evaluation from a vendor grading itself. A vendor that publishes its own
+favourable table gets the same effect as an honest independent one. That points the next study at
+*making provenance count*: what would get an agent to discount self-reported numbers?
+
+**Exploratory (not preregistered):** with no extra information, picks pile up on the last listed
+tool (86 of 160) and the first (57); the second position got 1.
+
+**Analysis seen before the other two models ran.** From here on, nothing in Study 1's design,
+scenario bank or analysis changes. The two Groq-hosted models run under the same locked plan.
