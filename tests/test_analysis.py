@@ -54,8 +54,22 @@ def test_invalid_trials_excluded_from_rates():
 
 
 def test_report_runs_end_to_end_and_splits_held_out():
-    df = pd.concat([synthetic({"independent": 0.7}, {}, model="a"), synthetic({"independent": 0.7}, {}, seed=1, model="b")])
+    a, b = an.PREREGISTERED_MODELS[:2]
+    df = pd.concat([synthetic({"independent": 0.7}, {}, model=a), synthetic({"independent": 0.7}, {}, seed=1, model=b)])
     rep = an.report(df)
-    assert set(rep["models_in_pooled"]) == {"a", "b"}
+    assert set(rep["models_in_pooled"]) == {a, b}
     assert rep["primary"]["pooled"]["H1"]["n_scenarios"] == 64   # 32 non-held-out scenarios x 2 models
     assert rep["held_out"]["pooled"]["H1"]["n_scenarios"] == 16
+    assert "pooled_incl_added_models" not in rep["primary"]
+
+
+def test_added_model_kept_out_of_preregistered_pool():
+    a = an.PREREGISTERED_MODELS[0]
+    df = pd.concat([synthetic({"independent": 0.7}, {}, model=a),
+                    synthetic({"independent": 0.7}, {}, seed=1, model="added-model")])
+    rep = an.report(df)
+    assert rep["models_in_pooled"] == [a]
+    assert set(rep["models_in_pooled_all"]) == {a, "added-model"}
+    assert rep["primary"]["pooled"]["H1"]["n_scenarios"] == 32
+    assert rep["primary"]["pooled_incl_added_models"]["H1"]["n_scenarios"] == 64
+    assert "added-model" in rep["primary"]
