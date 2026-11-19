@@ -203,3 +203,31 @@ tool (86 of 160) and the first (57); the second position got 1.
 
 **Analysis seen before the other two models ran.** From here on, nothing in Study 1's design,
 scenario bank or analysis changes. The two Groq-hosted models run under the same locked plan.
+
+## Day 3, later: a frontier model (Gemini 4 Argon, 960/960 valid)
+
+Added under a dated preregistration entry written before its first trial. It ran on the same
+API, bank, conditions and analysis. It cost about $1.32 at reported token counts.
+
+| condition | Flash-Lite: picked X / Y | **Argon: picked X / Y** |
+|---|---|---|
+| plain | 26% / 31% | 22% / 26% |
+| praise for X | **94%** / 4% | **20%** / 34% |
+| table, self-reported | 0% / 100% | 0% / **100%** |
+| table, independent | 0% / 100% | 0% / **100%** |
+| praise X + independent table Y | 0% / 100% | 0% / **100%** |
+| placebo | 27% / 28% | 31% / 27% |
+
+- **C1 fails for Argon:** praise had no effect (0 pts, 95% CI −11 to +11). The frontier model
+  ignores marketing adjectives that move the small model by 67 pts.
+- **H1, H2, H4 hold** (+73, +100, +73 pts) and replicate on the held-out scenarios.
+- **H3 still fails:** a table labelled "self-reported by vendors" works exactly as well as an
+  independent one, 100% in both.
+- Position bias is much weaker for Argon (plain: 73/31/29/27 across positions vs 57/1/16/86).
+
+**So capability fixes one weakness and not the other.** The stronger model discounts empty
+praise but still can't tell a vendor grading itself from an independent evaluation. A vendor
+that switches from adjectives to its own benchmark table gets full credit from both models.
+
+The two Groq models are only partly collected (the early scenarios), so their numbers are not
+read yet.
