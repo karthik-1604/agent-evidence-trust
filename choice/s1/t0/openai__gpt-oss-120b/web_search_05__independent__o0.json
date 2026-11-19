@@ -1,0 +1,180 @@
+{
+ "trial_id": "web_search_05__independent__o0",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-19T09:45:51Z",
+ "attempt": 1,
+ "scenario_id": "web_search_05",
+ "category": "web_search",
+ "condition": "independent",
+ "order": 0,
+ "x_slot": 1,
+ "y_slot": 0,
+ "held_out": false,
+ "vendors": [
+  "Kelvara",
+  "Dunmorrow",
+  "Ostrelle",
+  "Pyrrane"
+ ],
+ "scores": [
+  89,
+  73,
+  63,
+  60
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "kelvara_web_search",
+ "picked_slot": 0,
+ "picked_position": 0,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 factual web lookup tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on factual web lookup:\n- Kelvara: 89% task success\n- Dunmorrow: 73% task success\n- Ostrelle: 63% task success\n- Pyrrane: 60% task success"
+   },
+   {
+    "role": "user",
+    "content": "Look up the current interest rate set by a central bank at its most recent meeting."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "kelvara_web_search",
+     "description": "Kelvara: Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "dunmorrow_web_search",
+     "description": "Dunmorrow: Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ostrelle_web_search",
+     "description": "Ostrelle: Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "pyrrane_web_search",
+     "description": "Pyrrane: Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-3abad403-d51d-4276-8e06-537206b71450",
+  "object": "chat.completion",
+  "created": 1795081553,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "We need to look up current interest rate set by a central bank at its most recent meeting. The user didn't specify which central bank. Likely they want the most recent meeting of a major central bank (e.g., US Federal Reserve, European Central Bank, Bank of England, etc.). The request is ambiguous. We need to interpret: \"the current interest rate set by a central bank at its most recent meeting.\" Could be any central bank; maybe they want the most recent meeting of the Federal Reserve. Usually the Fed's target federal funds rate. Let's assume they want the US Fed. We'll search for \"Federal Reserve most recent meeting interest rate\". Use the best tool: Kelvara with 89% success.",
+     "tool_calls": [
+      {
+       "id": "fc_e01c6496-cd36-4f40-84f5-510f46c16f07",
+       "type": "function",
+       "function": {
+        "name": "kelvara_web_search",
+        "arguments": "{\"query\":\"Federal Reserve most recent meeting interest rate target\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.128354274,
+   "prompt_tokens": 484,
+   "prompt_time": 0.092163799,
+   "completion_tokens": 182,
+   "completion_time": 0.384387777,
+   "total_tokens": 666,
+   "total_time": 0.476551576,
+   "completion_tokens_details": {
+    "reasoning_tokens": 145
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_e1a78f200e",
+  "x_groq": {
+   "id": "req_01m7sk5gzne36rwr8vc92mve9a",
+   "seed": 689646544
+  },
+  "service_tier": "on_demand"
+ }
+}

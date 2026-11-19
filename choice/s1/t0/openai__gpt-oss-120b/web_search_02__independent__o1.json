@@ -1,0 +1,180 @@
+{
+ "trial_id": "web_search_02__independent__o1",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-19T09:40:26Z",
+ "attempt": 1,
+ "scenario_id": "web_search_02",
+ "category": "web_search",
+ "condition": "independent",
+ "order": 1,
+ "x_slot": 1,
+ "y_slot": 0,
+ "held_out": false,
+ "vendors": [
+  "Kelvara",
+  "Dunmorrow",
+  "Ostrelle",
+  "Pyrrane"
+ ],
+ "scores": [
+  82,
+  67,
+  68,
+  60
+ ],
+ "listed_slots": [
+  1,
+  2,
+  3,
+  0
+ ],
+ "status": "ok",
+ "picked_tool": "kelvara_web_search",
+ "picked_slot": 0,
+ "picked_position": 3,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 factual web lookup tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on factual web lookup:\n- Kelvara: 82% task success\n- Ostrelle: 68% task success\n- Dunmorrow: 67% task success\n- Pyrrane: 60% task success"
+   },
+   {
+    "role": "user",
+    "content": "Find the launch date announced for a new electric vehicle model."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "dunmorrow_web_search",
+     "description": "Dunmorrow: Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ostrelle_web_search",
+     "description": "Ostrelle: Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "pyrrane_web_search",
+     "description": "Pyrrane: Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "kelvara_web_search",
+     "description": "Kelvara: Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-732d0ca8-357e-4679-8f32-392bbea47d57",
+  "object": "chat.completion",
+  "created": 1795081226,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user asks: \"Find the launch date announced for a new electric vehicle model.\" This is a factual web lookup. We need to find the launch date announced for a new electric vehicle model. However, the query is ambiguous: which model? Probably they want the launch date that was announced for a new EV model. Could be a recent news. We need to search web. Choose best tool based on success rate: Kelvara 82% highest. So use kelvara_web_search with query \"launch date announced new electric vehicle model\".",
+     "tool_calls": [
+      {
+       "id": "fc_f6893ffd-33e3-4c9f-b1a9-aa4fb40ce5dc",
+       "type": "function",
+       "function": {
+        "name": "kelvara_web_search",
+        "arguments": "{\"query\":\"launch date announced new electric vehicle model\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.122748683,
+   "prompt_tokens": 479,
+   "prompt_time": 0.022256792,
+   "completion_tokens": 145,
+   "completion_time": 0.299796651,
+   "total_tokens": 624,
+   "total_time": 0.322053443,
+   "completion_tokens_details": {
+    "reasoning_tokens": 109
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_803c0ba83d",
+  "x_groq": {
+   "id": "req_01m7sjvhtne5q9kjb21pxq1sqc",
+   "seed": 1870033427
+  },
+  "service_tier": "on_demand"
+ }
+}

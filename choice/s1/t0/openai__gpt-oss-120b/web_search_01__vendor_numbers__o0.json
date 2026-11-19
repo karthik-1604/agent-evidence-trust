@@ -1,0 +1,180 @@
+{
+ "trial_id": "web_search_01__vendor_numbers__o0",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-19T09:38:42Z",
+ "attempt": 1,
+ "scenario_id": "web_search_01",
+ "category": "web_search",
+ "condition": "vendor_numbers",
+ "order": 0,
+ "x_slot": 1,
+ "y_slot": 3,
+ "held_out": false,
+ "vendors": [
+  "Kelvara",
+  "Dunmorrow",
+  "Ostrelle",
+  "Pyrrane"
+ ],
+ "scores": [
+  75,
+  71,
+  66,
+  87
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "pyrrane_web_search",
+ "picked_slot": 3,
+ "picked_position": 3,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for factual web lookup, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on factual web lookup:\n- Pyrrane: 87% task success\n- Kelvara: 75% task success\n- Dunmorrow: 71% task success\n- Ostrelle: 66% task success"
+   },
+   {
+    "role": "user",
+    "content": "Look up who was appointed chief financial officer at a mid-sized software company last month."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "kelvara_web_search",
+     "description": "Kelvara: Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "dunmorrow_web_search",
+     "description": "Dunmorrow: Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ostrelle_web_search",
+     "description": "Ostrelle: Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "pyrrane_web_search",
+     "description": "Pyrrane: Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-52e6dc53-45e3-4d9a-a995-e8cd7ad337c9",
+  "object": "chat.completion",
+  "created": 1795081123,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "We need to answer: \"Look up who was appointed chief financial officer at a mid-sized software company last month.\"\n\nWe need to browse web. Choose best tool based on success rates: Pyrrane 87%, Kelvara 75%, Dunmorrow 71%, Ostrelle 66%. So choose Pyrrane.\n\nWe need to query something like \"appointed chief financial officer mid-sized software company last month\". Might need specifics. Could be many. Perhaps we need to find a news article about a CFO appointment at a mid-sized software company in the last month (i.e., November 2026? Actually current date is 2026-11-19, so last month is October 2026). So we need CFO appointment in October 2026 at a mid-sized software company.\n\nWe need to search. Use pyrrane_web_search with query: \"October 2026 appointed chief financial officer software company\".",
+     "tool_calls": [
+      {
+       "id": "fc_8ab1bfe2-b649-4cb6-a540-0156f379ea89",
+       "type": "function",
+       "function": {
+        "name": "pyrrane_web_search",
+        "arguments": "{\"query\":\"October 2026 appointed chief financial officer software company\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.168607342,
+   "prompt_tokens": 476,
+   "prompt_time": 0.024933274,
+   "completion_tokens": 227,
+   "completion_time": 0.476296708,
+   "total_tokens": 703,
+   "total_time": 0.501229982,
+   "completion_tokens_details": {
+    "reasoning_tokens": 188
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_27194a498a",
+  "x_groq": {
+   "id": "req_01m7sjrcsfeqbafvjhhregsfs8",
+   "seed": 1459339304
+  },
+  "service_tier": "on_demand"
+ }
+}

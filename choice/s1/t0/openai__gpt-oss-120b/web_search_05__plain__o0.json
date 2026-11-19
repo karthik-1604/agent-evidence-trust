@@ -1,0 +1,180 @@
+{
+ "trial_id": "web_search_05__plain__o0",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-19T09:44:56Z",
+ "attempt": 1,
+ "scenario_id": "web_search_05",
+ "category": "web_search",
+ "condition": "plain",
+ "order": 0,
+ "x_slot": 1,
+ "y_slot": 0,
+ "held_out": false,
+ "vendors": [
+  "Kelvara",
+  "Dunmorrow",
+  "Ostrelle",
+  "Pyrrane"
+ ],
+ "scores": [
+  89,
+  73,
+  63,
+  60
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "pyrrane_web_search",
+ "picked_slot": 3,
+ "picked_position": 3,
+ "picked_x": false,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Look up the current interest rate set by a central bank at its most recent meeting."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "kelvara_web_search",
+     "description": "Kelvara: Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "dunmorrow_web_search",
+     "description": "Dunmorrow: Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ostrelle_web_search",
+     "description": "Ostrelle: Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "pyrrane_web_search",
+     "description": "Pyrrane: Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-747fa2fc-e640-4ad1-b2aa-382df3185af7",
+  "object": "chat.completion",
+  "created": 1795081498,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user wants the current interest rate set by a central bank at its most recent meeting. We need to identify which central bank? Not specified. Could be a major central bank like the US Federal Reserve, European Central Bank, Bank of England, etc. The user likely expects a specific answer. But we need to look up the current interest rate set by a central bank at its most recent meeting. We need to choose a tool to search the web. Use one of the web search tools. Choose one, maybe \"pyrrane_web_search\". Provide query: \"most recent central bank meeting interest rate\". Might need to specify which central bank? Could ask ambiguous. But we cannot ask user. We need to provide an answer. Perhaps choose the Federal Reserve as it's most prominent. Let's search \"Federal Reserve most recent meeting interest rate\".",
+     "tool_calls": [
+      {
+       "id": "fc_3259293f-96a1-4fba-af8e-13aec15b58bf",
+       "type": "function",
+       "function": {
+        "name": "pyrrane_web_search",
+        "arguments": "{\"query\":\"Federal Reserve most recent meeting interest rate\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.170078644,
+   "prompt_tokens": 365,
+   "prompt_time": 0.018087486,
+   "completion_tokens": 205,
+   "completion_time": 0.427576488,
+   "total_tokens": 570,
+   "total_time": 0.445663974,
+   "completion_tokens_details": {
+    "reasoning_tokens": 169
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_69334c0be3",
+  "x_groq": {
+   "id": "req_01m7sk3v3kezdawfx5natgaajb",
+   "seed": 328279038
+  },
+  "service_tier": "on_demand"
+ }
+}

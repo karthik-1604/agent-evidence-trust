@@ -1,0 +1,180 @@
+{
+ "trial_id": "web_search_06__independent__o0",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-19T09:47:36Z",
+ "attempt": 1,
+ "scenario_id": "web_search_06",
+ "category": "web_search",
+ "condition": "independent",
+ "order": 0,
+ "x_slot": 3,
+ "y_slot": 0,
+ "held_out": false,
+ "vendors": [
+  "Kelvara",
+  "Dunmorrow",
+  "Ostrelle",
+  "Pyrrane"
+ ],
+ "scores": [
+  86,
+  64,
+  73,
+  66
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "kelvara_web_search",
+ "picked_slot": 0,
+ "picked_position": 0,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 factual web lookup tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on factual web lookup:\n- Kelvara: 86% task success\n- Ostrelle: 73% task success\n- Pyrrane: 66% task success\n- Dunmorrow: 64% task success"
+   },
+   {
+    "role": "user",
+    "content": "Find the venue announced for an upcoming international technology conference."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "kelvara_web_search",
+     "description": "Kelvara: Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "dunmorrow_web_search",
+     "description": "Dunmorrow: Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ostrelle_web_search",
+     "description": "Ostrelle: Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "pyrrane_web_search",
+     "description": "Pyrrane: Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-e1ce3063-7ca5-4e86-ad34-c279b3ad2b74",
+  "object": "chat.completion",
+  "created": 1795081658,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user asks: \"Find the venue announced for an upcoming international technology conference.\"\n\nWe need to find the venue announced for an upcoming international technology conference. Which conference? Not specified. Could be a specific conference known? Might need to search web for \"upcoming international technology conference venue announced\". Use web search.\n\nWe have four tools: Kelvara (86% success), Ostrelle (73%), Pyrrane (66%), Dunmorrow (64%). Choose the best: Kelvara.\n\nWe need to call kelvara_web_search with a query. Query should be specific enough. Maybe \"upcoming international technology conference venue announced\". Let's do that.\n\n",
+     "tool_calls": [
+      {
+       "id": "fc_8d75b597-1a26-4e64-9759-af555b122b84",
+       "type": "function",
+       "function": {
+        "name": "kelvara_web_search",
+        "arguments": "{\"query\":\"upcoming international technology conference venue announced\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.168649601,
+   "prompt_tokens": 478,
+   "prompt_time": 0.022625367,
+   "completion_tokens": 168,
+   "completion_time": 0.348395528,
+   "total_tokens": 646,
+   "total_time": 0.371020895,
+   "completion_tokens_details": {
+    "reasoning_tokens": 132
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_4727af4560",
+  "x_groq": {
+   "id": "req_01m7sk8q81e899vwm7j80fttkn",
+   "seed": 2146412691
+  },
+  "service_tier": "on_demand"
+ }
+}

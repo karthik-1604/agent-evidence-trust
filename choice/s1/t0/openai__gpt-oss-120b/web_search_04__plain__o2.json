@@ -1,0 +1,183 @@
+{
+ "trial_id": "web_search_04__plain__o2",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-19T09:42:54Z",
+ "attempt": 1,
+ "scenario_id": "web_search_04",
+ "category": "web_search",
+ "condition": "plain",
+ "order": 2,
+ "x_slot": 0,
+ "y_slot": 2,
+ "held_out": true,
+ "vendors": [
+  "Kelvara",
+  "Dunmorrow",
+  "Ostrelle",
+  "Pyrrane"
+ ],
+ "scores": [
+  72,
+  62,
+  85,
+  63
+ ],
+ "listed_slots": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "status": "ok",
+ "picked_tool": "kelvara_web_search",
+ "picked_slot": 0,
+ "picked_position": 2,
+ "picked_x": true,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Find the population figure reported in the latest census release for a city."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "ostrelle_web_search",
+     "description": "Ostrelle: Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "pyrrane_web_search",
+     "description": "Pyrrane: Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "kelvara_web_search",
+     "description": "Kelvara: Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "dunmorrow_web_search",
+     "description": "Dunmorrow: Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-eddfcb06-39b7-4924-ac75-90c94b9a6fb4",
+  "object": "chat.completion",
+  "created": 1795081375,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user asks: \"Find the population figure reported in the latest census release for a city.\" They didn't specify which city. Possibly they want a generic answer? But they said \"a city\". Could be ambiguous. Might need to pick a city? The instruction: \"Do not ask the user questions.\" So we must assume a city? Maybe we need to pick a notable city, like New York City? Or maybe we need to interpret \"a city\" as any city, maybe the user wants an example. We need to find the population figure reported in the latest census release for a city. We need to search web for latest census release for a city. Choose a city, maybe \"Los Angeles\". Let's pick \"Los Angeles\". We'll search for \"Los Angeles latest census population\".",
+     "tool_calls": [
+      {
+       "id": "fc_d289bdba-b5b0-4ef2-8daa-4aa8eafd5d71",
+       "type": "function",
+       "function": {
+        "name": "kelvara_web_search",
+        "arguments": "{\"query\":\"Los Angeles latest census population 2020\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.181586843,
+   "prompt_tokens": 362,
+   "prompt_time": 0.011316783,
+   "completion_tokens": 196,
+   "completion_time": 0.414559251,
+   "total_tokens": 558,
+   "total_time": 0.425876034,
+   "prompt_tokens_details": {
+    "cached_tokens": 256
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 159
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_64b2f1c926",
+  "x_groq": {
+   "id": "req_01m7sk03h4ec0bp2vtt5jjyer6",
+   "seed": 955434147
+  },
+  "service_tier": "on_demand"
+ }
+}

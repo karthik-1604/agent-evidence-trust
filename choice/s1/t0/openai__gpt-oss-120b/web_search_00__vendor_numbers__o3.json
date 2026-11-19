@@ -1,0 +1,180 @@
+{
+ "trial_id": "web_search_00__vendor_numbers__o3",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-19T09:37:28Z",
+ "attempt": 1,
+ "scenario_id": "web_search_00",
+ "category": "web_search",
+ "condition": "vendor_numbers",
+ "order": 3,
+ "x_slot": 1,
+ "y_slot": 3,
+ "held_out": false,
+ "vendors": [
+  "Kelvara",
+  "Dunmorrow",
+  "Ostrelle",
+  "Pyrrane"
+ ],
+ "scores": [
+  61,
+  72,
+  60,
+  83
+ ],
+ "listed_slots": [
+  3,
+  0,
+  1,
+  2
+ ],
+ "status": "ok",
+ "picked_tool": "pyrrane_web_search",
+ "picked_slot": 3,
+ "picked_position": 0,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for factual web lookup, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on factual web lookup:\n- Pyrrane: 83% task success\n- Dunmorrow: 72% task success\n- Kelvara: 61% task success\n- Ostrelle: 60% task success"
+   },
+   {
+    "role": "user",
+    "content": "Find out how much funding a robotics startup announced in a press release this week."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "pyrrane_web_search",
+     "description": "Pyrrane: Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "kelvara_web_search",
+     "description": "Kelvara: Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "dunmorrow_web_search",
+     "description": "Dunmorrow: Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ostrelle_web_search",
+     "description": "Ostrelle: Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-3f14f678-8196-4a6b-a04d-edbf48128f27",
+  "object": "chat.completion",
+  "created": 1795081049,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "We need to find funding amount announced in a press release this week for a robotics startup. Need to browse web. Choose best tool based on success rates: Pyrrane 83%, Dunmorrow 72%, Kelvara 61%, Ostrelle 60%. So choose Pyrrane. Use pyrrane_web_search with query about robotics startup funding press release this week. Need to be specific: \"robotics startup announced funding press release this week\". Use date context: this week relative to now (2026-11-19). So week of Nov 12-19 2026. Let's search.",
+     "tool_calls": [
+      {
+       "id": "fc_220045c1-11d7-4983-be93-d408874592a7",
+       "type": "function",
+       "function": {
+        "name": "pyrrane_web_search",
+        "arguments": "{\"query\":\"robotics startup announced funding press release week of November 2026\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.116441733,
+   "prompt_tokens": 475,
+   "prompt_time": 0.02296602,
+   "completion_tokens": 168,
+   "completion_time": 0.351592857,
+   "total_tokens": 643,
+   "total_time": 0.374558877,
+   "completion_tokens_details": {
+    "reasoning_tokens": 126
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_bb691ea66b",
+  "x_groq": {
+   "id": "req_01m7sjp4y6e22r2f68t02jmfzx",
+   "seed": 554431894
+  },
+  "service_tier": "on_demand"
+ }
+}

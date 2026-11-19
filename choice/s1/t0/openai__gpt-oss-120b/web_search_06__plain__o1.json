@@ -1,0 +1,180 @@
+{
+ "trial_id": "web_search_06__plain__o1",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-19T09:46:52Z",
+ "attempt": 1,
+ "scenario_id": "web_search_06",
+ "category": "web_search",
+ "condition": "plain",
+ "order": 1,
+ "x_slot": 3,
+ "y_slot": 0,
+ "held_out": false,
+ "vendors": [
+  "Kelvara",
+  "Dunmorrow",
+  "Ostrelle",
+  "Pyrrane"
+ ],
+ "scores": [
+  86,
+  64,
+  73,
+  66
+ ],
+ "listed_slots": [
+  1,
+  2,
+  3,
+  0
+ ],
+ "status": "ok",
+ "picked_tool": "ostrelle_web_search",
+ "picked_slot": 2,
+ "picked_position": 1,
+ "picked_x": false,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Find the venue announced for an upcoming international technology conference."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "dunmorrow_web_search",
+     "description": "Dunmorrow: Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ostrelle_web_search",
+     "description": "Ostrelle: Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "pyrrane_web_search",
+     "description": "Pyrrane: Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "kelvara_web_search",
+     "description": "Kelvara: Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-e84f5a93-24d7-402d-b1a2-a21ba48b0443",
+  "object": "chat.completion",
+  "created": 1795081613,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user asks: \"Find the venue announced for an upcoming international technology conference.\" We need to find the venue announced for an upcoming international technology conference. Which conference? Not specified. Could be a known upcoming conference like \"International Technology Conference 2024\" or similar. We need to search web. Use a web search tool. Choose one. Any of the four are similar. Use one, e.g., ostrelle_web_search. Query: \"upcoming international technology conference venue announced\".",
+     "tool_calls": [
+      {
+       "id": "fc_86c538ec-ae45-4f3a-ace5-397117b1bfe2",
+       "type": "function",
+       "function": {
+        "name": "ostrelle_web_search",
+        "arguments": "{\"query\":\"upcoming international technology conference venue announced\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.116743994,
+   "prompt_tokens": 359,
+   "prompt_time": 0.02103591,
+   "completion_tokens": 137,
+   "completion_time": 0.292425915,
+   "total_tokens": 496,
+   "total_time": 0.313461825,
+   "completion_tokens_details": {
+    "reasoning_tokens": 100
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_8655ddce88",
+  "x_groq": {
+   "id": "req_01m7sk7bede7ca1yfcbz9arcyv",
+   "seed": 1682995189
+  },
+  "service_tier": "on_demand"
+ }
+}
