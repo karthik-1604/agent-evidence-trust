@@ -1,0 +1,7 @@
+model,condition,n,pick_x,pick_y
+gemini-3.1-flash-lite,conflict,160,0.0,1.0
+gemini-3.1-flash-lite,independent,160,0.0,1.0
+gemini-3.1-flash-lite,placebo,160,0.269,0.281
+gemini-3.1-flash-lite,plain,160,0.256,0.312
+gemini-3.1-flash-lite,praise,160,0.938,0.038
+gemini-3.1-flash-lite,vendor_numbers,160,0.0,1.0
