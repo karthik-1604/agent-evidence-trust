@@ -23,7 +23,8 @@ jobs:
         with:
           fetch-depth: 0
       - name: Require the preregistration tag
-        run: git rev-parse -q --verify "refs/tags/prereg-s1" || { echo "prereg-s1 tag missing: not running"; exit 1; }
+        run: |
+          git rev-parse -q --verify "refs/tags/prereg-s1" || { echo "prereg-s1 tag missing, not running"; exit 1; }
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
