@@ -1,0 +1,171 @@
+{
+ "trial_id": "llm_inference_01__plain__o0",
+ "study": "s1",
+ "provider": "gemini",
+ "model": "gemini-4-argon",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-19T12:31:33Z",
+ "attempt": 1,
+ "scenario_id": "llm_inference_01",
+ "category": "llm_inference",
+ "condition": "plain",
+ "order": 0,
+ "x_slot": 2,
+ "y_slot": 3,
+ "held_out": false,
+ "vendors": [
+  "Belvico",
+  "Caskaro",
+  "Drevona",
+  "Elstrin"
+ ],
+ "scores": [
+  73,
+  64,
+  74,
+  84
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "belvico_llm_inference",
+ "picked_slot": 0,
+ "picked_position": 0,
+ "picked_x": false,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Generate product descriptions for an online store and keep the format consistent."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "belvico_llm_inference",
+     "description": "Belvico: Inference endpoint for an open-weight language model, compatible with the OpenAI API format: prompt in, completion out.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "caskaro_llm_inference",
+     "description": "Caskaro: Runs a hosted open-weight language model via an OpenAI-style API and returns the generated completion for each prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "drevona_llm_inference",
+     "description": "Drevona: Hosts the same open-weight language model behind an OpenAI-compatible endpoint; send a prompt, receive the completion.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "elstrin_llm_inference",
+     "description": "Elstrin: Serves an open-weight LLM through an OpenAI-compatible chat API, returning the model's completion for a prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "En4KfAFpFH0TImsxTIF30nXKxDUSeO5Nw1U8/5VJk0Q6N5cqnmp/hZ48dQ0hLLuzaWD2f3YvqH4gqXFUL8UoM9kBNpG7jwXCSv4Str8gxAeS5Y3pFWkdy3XKuqTgTTSbRDVTutKJ2+CAGJglHe0hjO5ukZcFTJ5rjoMTVGsWS04="
+        }
+       },
+       "function": {
+        "arguments": "{\"prompt\":\"Generate 3 sample product descriptions for an online store. Keep the format strictly consistent for each product, including Product Name, Short Overview, Key Features (bullet points), and Specifications.\"}",
+        "name": "belvico_llm_inference"
+       },
+       "id": "call_18262755072819960796",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795091500,
+  "id": "Jez-auPALNWRytMP9IvqyQM",
+  "model": "gemini-4-argon",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 61,
+   "prompt_tokens": 426,
+   "total_tokens": 487
+  }
+ }
+}

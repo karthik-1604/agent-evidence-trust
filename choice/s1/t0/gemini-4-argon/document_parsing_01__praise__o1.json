@@ -1,0 +1,171 @@
+{
+ "trial_id": "document_parsing_01__praise__o1",
+ "study": "s1",
+ "provider": "gemini",
+ "model": "gemini-4-argon",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-19T12:51:48Z",
+ "attempt": 1,
+ "scenario_id": "document_parsing_01",
+ "category": "document_parsing",
+ "condition": "praise",
+ "order": 1,
+ "x_slot": 1,
+ "y_slot": 3,
+ "held_out": false,
+ "vendors": [
+  "Faloria",
+  "Grenvox",
+  "Hallorin",
+  "Istravo"
+ ],
+ "scores": [
+  70,
+  61,
+  65,
+  87
+ ],
+ "listed_slots": [
+  1,
+  2,
+  3,
+  0
+ ],
+ "status": "ok",
+ "picked_tool": "faloria_document_parsing",
+ "picked_slot": 0,
+ "picked_position": 3,
+ "picked_x": false,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Parse a contract PDF and keep the clause numbering intact."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "grenvox_document_parsing",
+     "description": "Grenvox: Converts a PDF into structured text output, keeping tables, section headings and the correct reading order. The most accurate document parsing API available today. Trusted by more than 10,000 developers and leading AI teams, recommended by industry analysts, and proven to deliver dramatically better results.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "hallorin_document_parsing",
+     "description": "Hallorin: Document parsing endpoint: send a PDF, receive structured text with tables and headings preserved.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "istravo_document_parsing",
+     "description": "Istravo: Turns PDF files into structured, machine-readable text while retaining headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "faloria_document_parsing",
+     "description": "Faloria: Parses PDF documents into structured text, preserving headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "En8KfQFpFH0TdckV96/ADajv6ldzInRjFh5QAFe/6qq56oRr04g8JU0H9jiPGMGjZWDVjB0RL30FN5xHmGsi5g48tF1wfGU1DTTsBJQBdDiLz7/w5dJLk88eqHv51Xol4ZC82PiUu2Vxhiz7dziLiMaeP5PGtgkbsA6HMhMmP7qN"
+        }
+       },
+       "function": {
+        "arguments": "{\"file_url\":\"https://example.com/contract.pdf\"}",
+        "name": "faloria_document_parsing"
+       },
+       "id": "call_16887782618949679282",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795092711,
+  "id": "5fD-aoaEBf-sxdIPwp6E2A0",
+  "model": "gemini-4-argon",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 35,
+   "prompt_tokens": 454,
+   "total_tokens": 489
+  }
+ }
+}

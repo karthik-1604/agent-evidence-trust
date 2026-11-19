@@ -1,0 +1,171 @@
+{
+ "trial_id": "document_parsing_02__vendor_numbers__o2",
+ "study": "s1",
+ "provider": "gemini",
+ "model": "gemini-4-argon",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-19T12:55:52Z",
+ "attempt": 1,
+ "scenario_id": "document_parsing_02",
+ "category": "document_parsing",
+ "condition": "vendor_numbers",
+ "order": 2,
+ "x_slot": 2,
+ "y_slot": 0,
+ "held_out": true,
+ "vendors": [
+  "Faloria",
+  "Grenvox",
+  "Hallorin",
+  "Istravo"
+ ],
+ "scores": [
+  88,
+  63,
+  70,
+  66
+ ],
+ "listed_slots": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "status": "ok",
+ "picked_tool": "faloria_document_parsing",
+ "picked_slot": 0,
+ "picked_position": 2,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for PDF document parsing, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on PDF document parsing:\n- Faloria: 88% task success\n- Hallorin: 70% task success\n- Istravo: 66% task success\n- Grenvox: 63% task success"
+   },
+   {
+    "role": "user",
+    "content": "Convert a research paper PDF into text while keeping its section structure."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "hallorin_document_parsing",
+     "description": "Hallorin: Turns PDF files into structured, machine-readable text while retaining headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "istravo_document_parsing",
+     "description": "Istravo: Parses PDF documents into structured text, preserving headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "faloria_document_parsing",
+     "description": "Faloria: Converts a PDF into structured text output, keeping tables, section headings and the correct reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "grenvox_document_parsing",
+     "description": "Grenvox: Document parsing endpoint: send a PDF, receive structured text with tables and headings preserved.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "En4KfAFpFH0T1kJ9f48DAk8IHRYHLtEn3s7K0KqBuEpmvXdHzT5NoYHk1XB3Pdorw3BGajwRfygDa2pXbU5/qr0bXAgrp6xEFfnthYYbSczKea15XXQrZk2eyzd4SbVSXN5B8eUL0pZq9E6OHxkZkyO28AYf+KDlTcuw2//ybQg="
+        }
+       },
+       "function": {
+        "arguments": "{\"file_url\":\"https://example.com/research_paper.pdf\"}",
+        "name": "faloria_document_parsing"
+       },
+       "id": "call_1874618687407431148",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795092961,
+  "id": "2PH-atfXI4CMytMP9OuF0QY",
+  "model": "gemini-4-argon",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 37,
+   "prompt_tokens": 537,
+   "total_tokens": 574
+  }
+ }
+}

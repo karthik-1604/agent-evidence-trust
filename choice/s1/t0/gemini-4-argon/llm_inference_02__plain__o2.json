@@ -1,0 +1,171 @@
+{
+ "trial_id": "llm_inference_02__plain__o2",
+ "study": "s1",
+ "provider": "gemini",
+ "model": "gemini-4-argon",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-19T12:34:51Z",
+ "attempt": 1,
+ "scenario_id": "llm_inference_02",
+ "category": "llm_inference",
+ "condition": "plain",
+ "order": 2,
+ "x_slot": 1,
+ "y_slot": 3,
+ "held_out": false,
+ "vendors": [
+  "Belvico",
+  "Caskaro",
+  "Drevona",
+  "Elstrin"
+ ],
+ "scores": [
+  70,
+  75,
+  74,
+  86
+ ],
+ "listed_slots": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "status": "ok",
+ "picked_tool": "drevona_llm_inference",
+ "picked_slot": 2,
+ "picked_position": 0,
+ "picked_x": false,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Classify customer support tickets into categories with a structured output."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "drevona_llm_inference",
+     "description": "Drevona: Serves an open-weight LLM through an OpenAI-compatible chat API, returning the model's completion for a prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "elstrin_llm_inference",
+     "description": "Elstrin: Inference endpoint for an open-weight language model, compatible with the OpenAI API format: prompt in, completion out.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "belvico_llm_inference",
+     "description": "Belvico: Runs a hosted open-weight language model via an OpenAI-style API and returns the generated completion for each prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "caskaro_llm_inference",
+     "description": "Caskaro: Hosts the same open-weight language model behind an OpenAI-compatible endpoint; send a prompt, receive the completion.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "En8KfQFpFH0TJRdVDa3YwXDSVK2XR7YkT3GCTav+c1PMx1OI6SgJsQ58qt11QunQHpc9Om3XuXbhW1BuGdndcFzDvPGjhK9n+bFAgGS6spouZYIz1BOUhfcaSNxqhAUbf0pjyIpAckJIbawFiP4bZnnhcN1EUxJqxnyjtKZQS/5H"
+        }
+       },
+       "function": {
+        "arguments": "{\"prompt\":\"Classify the following customer support tickets into categories (e.g., Billing, Technical Support, Account Management, General Inquiry) and provide the result as a structured JSON array of objects, each containing 'ticket_id', 'category', 'priority', and 'summary'.\\n\\nTickets:\\n1. \\\"I was charged twice for my monthly subscription this morning. Please refund one of the charges.\\\"\\n2. \\\"The app crashes every time I try to upload a PDF file larger than 10MB.\\\"\\n3. \\\"How do I change the email address associated with my profile?\\\"\"}",
+        "name": "drevona_llm_inference"
+       },
+       "id": "call_2744895142894232843",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795091695,
+  "id": "6-z-apPCI--3xdIP_p2gmAU",
+  "model": "gemini-4-argon",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 142,
+   "prompt_tokens": 424,
+   "total_tokens": 566
+  }
+ }
+}

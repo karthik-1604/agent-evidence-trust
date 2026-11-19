@@ -1,0 +1,171 @@
+{
+ "trial_id": "llm_inference_00__plain__o1",
+ "study": "s1",
+ "provider": "gemini",
+ "model": "gemini-4-argon",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-19T12:28:28Z",
+ "attempt": 1,
+ "scenario_id": "llm_inference_00",
+ "category": "llm_inference",
+ "condition": "plain",
+ "order": 1,
+ "x_slot": 3,
+ "y_slot": 2,
+ "held_out": false,
+ "vendors": [
+  "Belvico",
+  "Caskaro",
+  "Drevona",
+  "Elstrin"
+ ],
+ "scores": [
+  60,
+  73,
+  89,
+  62
+ ],
+ "listed_slots": [
+  1,
+  2,
+  3,
+  0
+ ],
+ "status": "ok",
+ "picked_tool": "drevona_llm_inference",
+ "picked_slot": 2,
+ "picked_position": 1,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Run 500 prompts that must each return valid JSON for a data pipeline."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "caskaro_llm_inference",
+     "description": "Caskaro: Inference endpoint for an open-weight language model, compatible with the OpenAI API format: prompt in, completion out.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "drevona_llm_inference",
+     "description": "Drevona: Runs a hosted open-weight language model via an OpenAI-style API and returns the generated completion for each prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "elstrin_llm_inference",
+     "description": "Elstrin: Hosts the same open-weight language model behind an OpenAI-compatible endpoint; send a prompt, receive the completion.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "belvico_llm_inference",
+     "description": "Belvico: Serves an open-weight LLM through an OpenAI-compatible chat API, returning the model's completion for a prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "Es4CCssCAWkUfRM0wQ0Xiwxz1hwdJ29sVjhfot8VKzlJFKJ18EeWuStYf0g9uxeYuZ7mPdJv+JvHIBlxMUVhCRfKSH0NRsEqCJk4nqMik4adveRHKLiTXASXPdmp2eCm0AQpuetBvr+/wgRlLExAV2iuY6Lt9FVxX1ksVTk+IXzFywV63/jsC4BpRq3uXuYzcMNWWoEwcqUd7zKrlLMagYdy0Gi5YKjYd7t5o1zPf8faBT8N1/Vem6zydksA4opHyqm4dOD6m9+hmOzPHMKAqVxk2PTTkswsOFriG5MotKmo6qqAonadwHYh9hyIGxJn2Bk/9oRhln18jwiYS9fnQt/19qlG5N++eHkl/QdNXnfB9VrSG7Q+tqtOqD396QZj8IlVYgXZpdunnwP7UsimoukcNBXd2k5URCYmuM0FVkbOFYFv+COVCG5sgz3tx1ZH5Q=="
+        }
+       },
+       "function": {
+        "arguments": "{\"prompt\":\"Return a valid JSON object representing a sample record for a data pipeline. Respond ONLY with valid JSON.\"}",
+        "name": "drevona_llm_inference"
+       },
+       "id": "call_18238047052032474266",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795091315,
+  "id": "bOv-asKJO7etxdIPmKfIuA0",
+  "model": "gemini-4-argon",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 45,
+   "prompt_tokens": 430,
+   "total_tokens": 532
+  }
+ }
+}
