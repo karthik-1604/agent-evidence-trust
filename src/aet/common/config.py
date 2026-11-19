@@ -29,7 +29,8 @@ GATE_MODEL = ("groq", "openai/gpt-oss-120b")         # different family from the
 PRICES_PER_M = {
     "gemini-3.1-flash-lite": (0.25, 1.50),
     "openai/gpt-oss-120b": (0.15, 0.60),   # Groq free tier costs 0 within its daily limits
-    "qwen/qwen3.8-27b": (0.29, 0.59),      # placeholder estimate: verify on Groq's pricing page before paid use
+    "qwen/qwen3.8-27b": (0.80, 4.00),      # Groq list price (Nov 2026); free tier costs 0 within daily limits
+    "gemini-4-argon": (2.00, 10.00),       # introductory price through 2026-11-30; doubles on 2026-12-01
 }
 
 # Stop a run after this many consecutive LLM errors instead of burning through every candidate.

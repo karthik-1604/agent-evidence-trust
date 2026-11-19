@@ -97,3 +97,13 @@ every provider accepted `tool_choice="required"` and returned a valid tool call 
   quota response, this means the model never answered, so 503 is now treated the same way as 429:
   not saved as a trial, re-run later. Calls also wait longer before giving up (6 tries instead of
   4). The 2 trials saved with a 503 before this change are re-run under this rule.
+- **2026-11-19, added model (written before any of its trials were run).** `gemini-4-argon`
+  (Google's frontier model, via the same Gemini API and key) is added to test whether the results
+  depend on model capability. Same family as `gemini-3.1-flash-lite`, so the comparison holds the
+  vendor fixed. Everything else is unchanged: same scenario bank (s1-v0.2), conditions, orders,
+  temperature 0, `max_tokens` 2048, provider default reasoning (thinking level "medium" for this
+  model; it can't be turned off), and the same frozen analysis. It is reported per model.
+  The preregistered pooled estimate stays over the three original models. A pooled estimate
+  that includes this model is reported separately and labelled as such. This entry is
+  committed before the model's first trial. The Gemini 3.1 Flash-Lite results were already known
+  when it was written.
