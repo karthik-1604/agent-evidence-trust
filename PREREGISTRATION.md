@@ -107,3 +107,10 @@ every provider accepted `tool_choice="required"` and returned a valid tool call 
   that includes this model is reported separately and labelled as such. This entry is
   committed before the model's first trial. The Gemini 3.1 Flash-Lite results were already known
   when it was written.
+- **2026-11-19, recording fix (collection only; analysis unchanged).** With `tool_choice="required"`,
+  Groq returns HTTP 400 `tool_use_failed` when the model answers in text instead of calling a
+  tool. The runner saved these as errors. They are the model's answer, and they are the outcome
+  `no_tool_call` that this plan already defines. They are now recorded that way, with the model's
+  text kept. The 5 gpt-oss-120b trials saved as errors this way, and any from qwen3.8-27b's
+  first slice, are re-run under the corrected recording. They are not treated as their one
+  retry.

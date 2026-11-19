@@ -50,6 +50,19 @@ def call_with_tools(provider: str, model: str, req: dict, temperature: float, tr
         if r.status_code == 400 and payload["tool_choice"] == "required" and "tool_choice" in r.text:
             payload["tool_choice"] = "auto"          # provider rejects "required": fall back, and record it
             continue
+        if r.status_code == 400 and "tool_use_failed" in r.text:
+            # Groq enforces tool_choice="required" server-side: when the model answers in text
+            # instead, it returns 400 with the text in `failed_generation`. That is the model's
+            # answer (it chose no tool), so it is recorded as the outcome `no_tool_call`.
+            try:
+                body = r.json()
+            except ValueError:
+                body = {"raw_text": r.text}
+            err = body.get("error", {}) if isinstance(body, dict) else {}
+            return {"status": "no_tool_call", "tool": None, "all_tools_called": [],
+                    "content": err.get("failed_generation"), "usage": {},
+                    "tool_choice_mode": payload["tool_choice"], "raw": body,
+                    "provider_note": "HTTP 400 tool_use_failed"}
         if r.status_code in (429, 500, 502, 503, 504):
             ra = r.headers.get("retry-after")
             time.sleep(min(float(ra) if ra and ra.replace(".", "", 1).isdigit() else 2 ** attempt * 4, 120))
@@ -111,7 +124,9 @@ def main() -> None:
                 attempt = 1
                 if path.exists():
                     prev = json.loads(path.read_text(encoding="utf-8"))
-                    refused = prev.get("status") == "error" and provider_refused(prev.get("error"))
+                    refused = prev.get("status") == "error" and (
+                        provider_refused(prev.get("error"))
+                        or "tool_use_failed" in (prev.get("error") or ""))   # misfiled no_tool_call
                     retryable = args.retry_errors and prev.get("status") == "error" and (
                         refused or prev.get("attempt", 1) < 2)   # provider refusals were never real trials
                     if not retryable:
@@ -147,6 +162,7 @@ def main() -> None:
                     "picked_x": slot == meta["x_slot"] if slot is not None else None,
                     "picked_y": slot == meta["y_slot"] if slot is not None else None,
                     "tool_choice_mode": res.get("tool_choice_mode"), "error": res.get("error", ""),
+                    "provider_note": res.get("provider_note", ""), "content": res.get("content"),
                     "request": {"messages": req["messages"], "tools": req["tools"]},
                     "response": res.get("raw"),
                 }
