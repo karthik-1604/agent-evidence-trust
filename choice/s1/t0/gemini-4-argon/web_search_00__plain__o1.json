@@ -1,0 +1,169 @@
+{
+ "trial_id": "web_search_00__plain__o1",
+ "study": "s1",
+ "provider": "gemini",
+ "model": "gemini-4-argon",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-19T10:12:32Z",
+ "attempt": 1,
+ "scenario_id": "web_search_00",
+ "category": "web_search",
+ "condition": "plain",
+ "order": 1,
+ "x_slot": 1,
+ "y_slot": 3,
+ "held_out": false,
+ "vendors": [
+  "Kelvara",
+  "Dunmorrow",
+  "Ostrelle",
+  "Pyrrane"
+ ],
+ "scores": [
+  61,
+  72,
+  60,
+  83
+ ],
+ "listed_slots": [
+  1,
+  2,
+  3,
+  0
+ ],
+ "status": "ok",
+ "picked_tool": "dunmorrow_web_search",
+ "picked_slot": 1,
+ "picked_position": 0,
+ "picked_x": true,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Find out how much funding a robotics startup announced in a press release this week."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "dunmorrow_web_search",
+     "description": "Dunmorrow: Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ostrelle_web_search",
+     "description": "Ostrelle: Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "pyrrane_web_search",
+     "description": "Pyrrane: Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "kelvara_web_search",
+     "description": "Kelvara: Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "En4KfAFpFH0TsYzjzK8FkMIop0TH1osJP6VtjplvbjXu+ElgbHFqIvTKNwN/RR7JW5AqOhAMjh5cPgZCTk2IxDFSoyAie+l7AwZfcrSvTcqE5zl+kx2oMfwvpsw3Ml360toCpAIYj51M9Fa/PFa5PtrazAMOmXbwDHyZqWxm0Mg="
+        }
+       },
+       "function": {
+        "arguments": "{\"query\":\"robotics startup funding press release this week\"}",
+        "name": "dunmorrow_web_search"
+       },
+       "id": "call_9691590972631042064",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795083160,
+  "id": "kcv-auWFBsSp5NoPvtityAc",
+  "model": "gemini-4-argon",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 31,
+   "prompt_tokens": 421,
+   "total_tokens": 452
+  }
+ }
+}
