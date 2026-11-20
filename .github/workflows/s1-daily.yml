@@ -37,12 +37,12 @@ jobs:
         continue-on-error: true
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: python -m aet.choice.run_choice --study s1 --model groq:openai/gpt-oss-120b --max-calls 300 --data data
+        run: python -m aet.choice.run_choice --study s1 --model groq:openai/gpt-oss-120b --max-calls 300 --delay 3 --retry-errors --data data
       - name: qwen3.8-27b slice
         continue-on-error: true
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: python -m aet.choice.run_choice --study s1 --model groq:qwen/qwen3.8-27b --max-calls 230 --data data
+        run: python -m aet.choice.run_choice --study s1 --model groq:qwen/qwen3.8-27b --max-calls 230 --delay 3 --retry-errors --data data
       - name: Commit to data branch
         if: always()
         run: |
