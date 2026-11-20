@@ -12,9 +12,12 @@ removes the ceiling. Two tables point to **different** vendors, so only the sour
 tie. It then tests what makes agents weigh the source.
 
 ## Design
-- **Scenarios:** the same 40 tasks, 6 categories and 4 fictional vendors as Study 1 (bank s1-v0.2,
-  plain descriptions only). Per scenario, a seeded RNG (seed 20261120) draws two different vendors,
-  Y and Z.
+- **Scenarios:** the same 40 tasks, 6 categories and 4 fictional vendors as Study 1, plain
+  descriptions only, in bank **s2-v0.1**. That bank is s1-v0.2 with one fix: every task now states
+  the input its tool requires, as a reserved `.example` domain or URL. In Study 1, the extraction
+  and enrichment tasks never gave the URL or domain. One model asked for it instead of calling a
+  tool; the others made one up. Per scenario, a seeded RNG (seed 20261120) draws two different
+  vendors, Y and Z.
 - **Two tables in every trial:**
   - Table T_Y puts Y on top at 84–88%.
   - Table T_Z puts Z on top at 91–95%, higher than T_Y's top, as inflated self-reports would be.
