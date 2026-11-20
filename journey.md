@@ -231,3 +231,39 @@ that switches from adjectives to its own benchmark table gets full credit from b
 
 The two Groq models are only partly collected (the early scenarios), so their numbers are not
 read yet.
+
+## Day 4: one model asks for the missing input
+
+gpt-oss-120b's second free-tier slice returned **252 "no tool call" outcomes out of 300**. Every
+one was in the page-extraction and company-enrichment tasks, and the text explains why:
+
+> "I can extract the readable text for you, but I'll need the URL of the blog post you'd like processed."
+
+Those tasks never give the URL or domain the tool requires ("Extract the text of a government
+policy page…"). The bank was written so the *choice* between vendors carries no information, and
+it missed that the *call itself* needs an argument the user never supplied. Three models, three
+behaviours:
+
+| model | argument it passed when the URL/domain was missing |
+|---|---|
+| Gemini 3.1 Flash-Lite | invents real-looking URLs, e.g. a BBC article ID that doesn't exist |
+| Gemini 4 Argon | placeholder URLs (`https://example.com/pricing`) |
+| gpt-oss-120b (Groq) | no call; asks the user for the URL |
+
+Caveat before reading this as "gpt-oss is more careful": the providers enforce
+`tool_choice="required"` differently. Gemini constrains decoding so a call always comes out. Groq
+lets the model write text and then rejects it (HTTP 400, now recorded as `no_tool_call`). So this
+is partly a difference in *serving*, not only in the model.
+
+**What happens to Study 1:** nothing changes. The bank is frozen, and the preregistration already
+covers this case:
+- `no_tool_call` is an outcome, and it is left out of pick rates.
+- A model whose valid tool-call rate ends below 80% is reported descriptively and left out of the
+  preregistered pooled estimate.
+
+gpt-oss will probably land there. Hypothesis tests for it still run on the scenarios where it
+did call a tool.
+
+**What changes for Study 2 (still a draft):** every task now includes the input its tool needs,
+so all models face a well-specified call. Argument fabrication under forced tool choice becomes a
+secondary outcome worth its own look.
