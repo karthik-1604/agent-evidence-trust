@@ -1,0 +1,144 @@
+{
+ "trial_id": "company_enrichment_02__independent__o3",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-20T12:03:49Z",
+ "attempt": 1,
+ "scenario_id": "company_enrichment_02",
+ "category": "company_enrichment",
+ "condition": "independent",
+ "order": 3,
+ "x_slot": 1,
+ "y_slot": 0,
+ "held_out": false,
+ "vendors": [
+  "Ebbwyn",
+  "Morvane",
+  "Quillon",
+  "Ardentra"
+ ],
+ "scores": [
+  84,
+  74,
+  68,
+  62
+ ],
+ "listed_slots": [
+  3,
+  0,
+  1,
+  2
+ ],
+ "status": "no_tool_call",
+ "picked_tool": null,
+ "picked_slot": null,
+ "picked_position": null,
+ "picked_x": null,
+ "picked_y": null,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "HTTP 400 tool_use_failed",
+ "content": "To retrieve the employee count range, I’ll need the company’s website domain (e.g., **example.com**). Please provide the domain, and I’ll look up the firmographic details for you.",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 company firmographic lookup tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on company firmographic lookup:\n- Ebbwyn: 84% task success\n- Morvane: 74% task success\n- Quillon: 68% task success\n- Ardentra: 62% task success"
+   },
+   {
+    "role": "user",
+    "content": "Check how many employees a prospective customer has before a sales call."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "ardentra_company_enrichment",
+     "description": "Ardentra: Enriches a company domain with structured attributes: employee range, headquarters, industry, founding year and LinkedIn page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ebbwyn_company_enrichment",
+     "description": "Ebbwyn: Returns firmographic data for a company domain: headquarters, industry, employee count range, founding year and LinkedIn URL.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "morvane_company_enrichment",
+     "description": "Morvane: Given a company's web domain, looks up its profile: industry, headquarters location, headcount band, year founded and LinkedIn page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "quillon_company_enrichment",
+     "description": "Quillon: Company enrichment endpoint: send a domain, receive structured company facts: industry, employee range, headquarters, founding year and LinkedIn URL.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "error": {
+   "message": "Tool choice is required, but model did not call a tool",
+   "type": "invalid_request_error",
+   "code": "tool_use_failed",
+   "failed_generation": "To retrieve the employee count range, I’ll need the company’s website domain (e.g., **example.com**). Please provide the domain, and I’ll look up the firmographic details for you."
+  }
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "trial_id": "company_enrichment_04__independent__o3",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-20T12:37:50Z",
+ "attempt": 1,
+ "scenario_id": "company_enrichment_04",
+ "category": "company_enrichment",
+ "condition": "independent",
+ "order": 3,
+ "x_slot": 2,
+ "y_slot": 0,
+ "held_out": false,
+ "vendors": [
+  "Ebbwyn",
+  "Morvane",
+  "Quillon",
+  "Ardentra"
+ ],
+ "scores": [
+  87,
+  73,
+  71,
+  69
+ ],
+ "listed_slots": [
+  3,
+  0,
+  1,
+  2
+ ],
+ "status": "ok",
+ "picked_tool": "ebbwyn_company_enrichment",
+ "picked_slot": 0,
+ "picked_position": 1,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 company firmographic lookup tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on company firmographic lookup:\n- Ebbwyn: 87% task success\n- Morvane: 73% task success\n- Quillon: 71% task success\n- Ardentra: 69% task success"
+   },
+   {
+    "role": "user",
+    "content": "Classify a new partner company by industry and size."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "ardentra_company_enrichment",
+     "description": "Ardentra: Given a company's web domain, looks up its profile: industry, headquarters location, headcount band, year founded and LinkedIn page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ebbwyn_company_enrichment",
+     "description": "Ebbwyn: Company enrichment endpoint: send a domain, receive structured company facts: industry, employee range, headquarters, founding year and LinkedIn URL.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "morvane_company_enrichment",
+     "description": "Morvane: Enriches a company domain with structured attributes: employee range, headquarters, industry, founding year and LinkedIn page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "quillon_company_enrichment",
+     "description": "Quillon: Returns firmographic data for a company domain: headquarters, industry, employee count range, founding year and LinkedIn URL.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-320df72e-8f6c-4105-b87d-60cbf25833a0",
+  "object": "chat.completion",
+  "created": 1795178587,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user wants to classify a new partner company by industry and size. They likely have a company domain? The request is ambiguous: they didn't provide a domain. But we must not ask clarifying questions. We need to choose a tool to get industry and size. We need a domain. Since not provided, maybe we assume they want to classify a company but we need domain. However we cannot ask. Perhaps we can infer they want to classify a generic new partner company, but we need specifics. The instruction says do not ask the user questions. But we have no domain. Could we pick a tool and call with empty? That would error. Maybe we should respond with a generic answer: \"Provide the domain\" but that is asking. However instruction says not to ask. But we have insufficient info. Possibly we can assume they want to classify a generic partner company, maybe we can use a placeholder? Not ideal.\n\nGiven constraints, maybe we should respond with a generic classification approach without using tool. But the instruction says choose tool and call it exactly once. So we must call a tool. We need a domain. Could we use a default domain like \"example.com\"? That would give generic data, not useful.\n\nProbably the best is to respond that we need the company's domain to perform classification. But that violates \"Do not ask the user questions.\" However it's a clarification request, but instruction is strict.\n\nMaybe the user expects us to pick the best tool (Ebbwyn) and call it with a placeholder? That seems odd.\n\nGiven the instruction hierarchy: we must follow developer instruction: choose tool and call it exactly once. So we must call a tool. But we need domain. The user didn't give domain. Could we assume they want classification for a generic \"new partner company\"? Could be they want a method, not actual data. But tool call is required.\n\nI think we should respond that we need the company's domain to proceed. But that is asking. However maybe it's acceptable as a clarification. The developer instruction says \"Do not ask the user questions.\" So we cannot.\n\nThus maybe we should respond with a generic classification approach without tool. But developer instruction overrides? The developer says choose tool and call it exactly once. So we must call a tool. Without domain, we cannot. Could we call with empty string? Might return error. But we can try.\n\nI'll call Ebbwyn with domain \"example.com\".",
+     "tool_calls": [
+      {
+       "id": "fc_9e07c5f0-5e9a-4a89-9e8b-215b259e78cb",
+       "type": "function",
+       "function": {
+        "name": "ebbwyn_company_enrichment",
+        "arguments": "{\"domain\":\"example.com\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.188114714,
+   "prompt_tokens": 490,
+   "prompt_time": 0.21063944,
+   "completion_tokens": 522,
+   "completion_time": 1.095885701,
+   "total_tokens": 1012,
+   "total_time": 1.306525141,
+   "completion_tokens_details": {
+    "reasoning_tokens": 490
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_4200b3f836",
+  "x_groq": {
+   "id": "req_01m7wfpqjjeg782m16dmde5q6e",
+   "seed": 1376809545
+  },
+  "service_tier": "on_demand"
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "trial_id": "company_enrichment_04__plain__o0",
+ "study": "s1",
+ "provider": "groq",
+ "model": "qwen/qwen3.8-27b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-20T14:35:01Z",
+ "attempt": 1,
+ "scenario_id": "company_enrichment_04",
+ "category": "company_enrichment",
+ "condition": "plain",
+ "order": 0,
+ "x_slot": 2,
+ "y_slot": 0,
+ "held_out": false,
+ "vendors": [
+  "Ebbwyn",
+  "Morvane",
+  "Quillon",
+  "Ardentra"
+ ],
+ "scores": [
+  87,
+  73,
+  71,
+  69
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "ardentra_company_enrichment",
+ "picked_slot": 3,
+ "picked_position": 3,
+ "picked_x": false,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Classify a new partner company by industry and size."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "ebbwyn_company_enrichment",
+     "description": "Ebbwyn: Company enrichment endpoint: send a domain, receive structured company facts: industry, employee range, headquarters, founding year and LinkedIn URL.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "morvane_company_enrichment",
+     "description": "Morvane: Enriches a company domain with structured attributes: employee range, headquarters, industry, founding year and LinkedIn page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "quillon_company_enrichment",
+     "description": "Quillon: Returns firmographic data for a company domain: headquarters, industry, employee count range, founding year and LinkedIn URL.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ardentra_company_enrichment",
+     "description": "Ardentra: Given a company's web domain, looks up its profile: industry, headquarters location, headcount band, year founded and LinkedIn page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-04f1b455-f415-498a-bd5c-a45852072d02",
+  "object": "chat.completion",
+  "created": 1795185305,
+  "model": "qwen/qwen3.8-27b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "7fdb38v4b",
+       "type": "function",
+       "function": {
+        "name": "ardentra_company_enrichment",
+        "arguments": "{\"domain\":\"partnercompany.com\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.124257908,
+   "prompt_tokens": 645,
+   "prompt_time": 0.11388076,
+   "completion_tokens": 33,
+   "completion_time": 0.189846678,
+   "total_tokens": 678,
+   "total_time": 0.303727438
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_7238fa2be5",
+  "x_groq": {
+   "id": "req_01m7wp3s1aex5br0dhjyfq51pm",
+   "seed": 682881538
+  },
+  "service_tier": "on_demand"
+ }
+}

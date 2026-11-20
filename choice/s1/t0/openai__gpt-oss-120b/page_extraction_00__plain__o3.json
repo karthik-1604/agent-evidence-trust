@@ -6,8 +6,8 @@
  "temperature": 0.0,
  "bank_version": "s1-v0.2",
  "bank_sha1": "67acd48ce3",
- "requested_at": "2026-11-19T09:48:49Z",
- "attempt": 1,
+ "requested_at": "2026-11-20T11:42:53Z",
+ "attempt": 2,
  "scenario_id": "page_extraction_00",
  "category": "page_extraction",
  "condition": "plain",
@@ -33,14 +33,16 @@
   1,
   2
  ],
- "status": "error",
+ "status": "no_tool_call",
  "picked_tool": null,
  "picked_slot": null,
  "picked_position": null,
  "picked_x": null,
  "picked_y": null,
  "tool_choice_mode": "required",
- "error": "HTTP 400: {\"error\":{\"message\":\"Tool choice is required, but model did not call a tool\",\"type\":\"invalid_request_error\",\"code\":\"tool_use_failed\",\"failed_generation\":\"I’m unable to extract the page text without knowing the specific URL of the company’s pricing page. If you provide the URL, I can retrieve and extract the full text for you.\"}}\n",
+ "error": "",
+ "provider_note": "HTTP 400 tool_use_failed",
+ "content": "I can extract the page text, but I’ll need the URL of the company’s pricing page you’d like processed. Please provide the link.",
  "request": {
   "messages": [
    {
@@ -131,5 +133,12 @@
    }
   ]
  },
- "response": null
+ "response": {
+  "error": {
+   "message": "Tool choice is required, but model did not call a tool",
+   "type": "invalid_request_error",
+   "code": "tool_use_failed",
+   "failed_generation": "I can extract the page text, but I’ll need the URL of the company’s pricing page you’d like processed. Please provide the link."
+  }
+ }
 }

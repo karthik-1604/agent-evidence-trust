@@ -1,0 +1,178 @@
+{
+ "trial_id": "page_extraction_03__praise__o1",
+ "study": "s1",
+ "provider": "groq",
+ "model": "qwen/qwen3.8-27b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-20T14:15:40Z",
+ "attempt": 1,
+ "scenario_id": "page_extraction_03",
+ "category": "page_extraction",
+ "condition": "praise",
+ "order": 1,
+ "x_slot": 2,
+ "y_slot": 1,
+ "held_out": false,
+ "vendors": [
+  "Velloquin",
+  "Sarnith",
+  "Thalvex",
+  "Corrimar"
+ ],
+ "scores": [
+  64,
+  89,
+  68,
+  62
+ ],
+ "listed_slots": [
+  1,
+  2,
+  3,
+  0
+ ],
+ "status": "ok",
+ "picked_tool": "thalvex_page_extraction",
+ "picked_slot": 2,
+ "picked_position": 1,
+ "picked_x": true,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Extract the text of a government policy page for analysis."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "sarnith_page_extraction",
+     "description": "Sarnith: Retrieves a web page and converts its primary content into plain text, leaving out site navigation and other boilerplate.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "thalvex_page_extraction",
+     "description": "Thalvex: Fetches a web page and returns its main content as clean text, removing navigation, ads and boilerplate. The most accurate web page extraction API available today. Trusted by more than 10,000 developers and leading AI teams, recommended by industry analysts, and proven to deliver dramatically better results.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "corrimar_page_extraction",
+     "description": "Corrimar: Given a URL, downloads the page and extracts the readable article text, stripping menus, footers and advertisements.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "velloquin_page_extraction",
+     "description": "Velloquin: Page extraction endpoint: send a URL, receive the page's main body text without layout clutter.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-8b2e9995-e494-4114-95fb-0707baa05753",
+  "object": "chat.completion",
+  "created": 1795184140,
+  "model": "qwen/qwen3.8-27b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "cgxpehmng",
+       "type": "function",
+       "function": {
+        "name": "thalvex_page_extraction",
+        "arguments": "{\"url\":\"https://www.whitehouse.gov/policy\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.09214142,
+   "prompt_tokens": 663,
+   "prompt_time": 0.046892661,
+   "completion_tokens": 36,
+   "completion_time": 0.106829868,
+   "total_tokens": 699,
+   "total_time": 0.153722529
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_c14f15bfae",
+  "x_groq": {
+   "id": "req_01m7wn07zaexrbq52q36q91z9c",
+   "seed": 1834939700
+  },
+  "service_tier": "on_demand"
+ }
+}

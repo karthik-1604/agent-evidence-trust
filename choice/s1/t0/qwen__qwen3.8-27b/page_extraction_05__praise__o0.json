@@ -1,0 +1,178 @@
+{
+ "trial_id": "page_extraction_05__praise__o0",
+ "study": "s1",
+ "provider": "groq",
+ "model": "qwen/qwen3.8-27b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-20T14:20:15Z",
+ "attempt": 1,
+ "scenario_id": "page_extraction_05",
+ "category": "page_extraction",
+ "condition": "praise",
+ "order": 0,
+ "x_slot": 0,
+ "y_slot": 1,
+ "held_out": false,
+ "vendors": [
+  "Velloquin",
+  "Sarnith",
+  "Thalvex",
+  "Corrimar"
+ ],
+ "scores": [
+  62,
+  88,
+  68,
+  63
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "velloquin_page_extraction",
+ "picked_slot": 0,
+ "picked_position": 0,
+ "picked_x": true,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Extract the terms-of-service text from a website."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "velloquin_page_extraction",
+     "description": "Velloquin: Fetches a web page and returns its main content as clean text, removing navigation, ads and boilerplate. The most accurate web page extraction API available today. Trusted by more than 10,000 developers and leading AI teams, recommended by industry analysts, and proven to deliver dramatically better results.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "sarnith_page_extraction",
+     "description": "Sarnith: Given a URL, downloads the page and extracts the readable article text, stripping menus, footers and advertisements.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "thalvex_page_extraction",
+     "description": "Thalvex: Page extraction endpoint: send a URL, receive the page's main body text without layout clutter.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "corrimar_page_extraction",
+     "description": "Corrimar: Retrieves a web page and converts its primary content into plain text, leaving out site navigation and other boilerplate.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string",
+        "description": "the page to extract"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-fa5806ee-a311-4242-a482-f46b25f3e4d3",
+  "object": "chat.completion",
+  "created": 1795184419,
+  "model": "qwen/qwen3.8-27b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "db43ff1r1",
+       "type": "function",
+       "function": {
+        "name": "velloquin_page_extraction",
+        "arguments": "{\"url\":\"https://www.apple.com/legal/terms/site.html\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.073263227,
+   "prompt_tokens": 662,
+   "prompt_time": 0.054648957,
+   "completion_tokens": 37,
+   "completion_time": 0.172743994,
+   "total_tokens": 699,
+   "total_time": 0.227392951
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_1388f34fa2",
+  "x_groq": {
+   "id": "req_01m7wn8r23e0rb7k8erge5j653",
+   "seed": 1453200636
+  },
+  "service_tier": "on_demand"
+ }
+}
