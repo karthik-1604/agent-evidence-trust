@@ -1,6 +1,9 @@
 """Run tool-choice trials: the model must call exactly one tool; record which.
 
     python -m aet.choice.run_choice --study s1 --model gemini:gemini-3.1-flash-lite --max-calls 30
+    python -m aet.choice.run_choice --study s2 --model gemini:gemini-4-argon --max-calls 30
+
+Study 1 and Study 2 share this runner; the study id picks the scenario module and bank.
 
 Resumable (existing trial files are skipped), capped (--max-calls per invocation), and every call
 logs the exact request, the raw response and token usage. Calls that fail or return no tool call
@@ -21,9 +24,19 @@ import requests
 
 from ..common import llm
 from ..common.config import MAX_CONSECUTIVE_ERRORS, PRICES_PER_M
-from .scenarios import CONDITIONS, N_ORDERS, build_request, build_scenarios, load_bank, trial_id
+from . import scenarios as study1
+from . import scenarios_s2 as study2
 
 BANK = Path(__file__).with_name("scenario_bank.json")
+
+
+def study_module(study: str):
+    """Study 2 (and its variants, e.g. 's2', 's2-pilot') uses its own bank and conditions."""
+    return study2 if study.startswith("s2") else study1
+
+
+def study_bank(study: str) -> Path:
+    return study2.BANK if study.startswith("s2") else BANK
 
 # Provider-side refusals where the model never answered: quota/rate limit (429) and overload (503).
 # These are not trials, so they are never saved as errors; the trial is simply run again later.
@@ -91,8 +104,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--study", default="s1")
     ap.add_argument("--model", required=True, help="provider:model, e.g. groq:openai/gpt-oss-120b")
-    ap.add_argument("--conditions", default=",".join(CONDITIONS))
-    ap.add_argument("--orders", default=",".join(str(o) for o in range(N_ORDERS)))
+    ap.add_argument("--conditions", default="", help="comma-separated (blank = all of the study's)")
+    ap.add_argument("--orders", default="", help="comma-separated (blank = all)")
     ap.add_argument("--scenarios", default="", help="comma-separated scenario ids (blank = all)")
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--max-calls", type=int, required=True, help="hard cap on API calls this run")
@@ -103,14 +116,18 @@ def main() -> None:
     args = ap.parse_args()
 
     provider, model = args.model.split(":", 1)
-    bank = load_bank(BANK)
-    bank_hash = hashlib.sha1(BANK.read_bytes()).hexdigest()[:10]
-    scenarios = build_scenarios(bank)
+    sm, bank_path = study_module(args.study), study_bank(args.study)
+    bank = sm.load_bank(bank_path)
+    bank_hash = hashlib.sha1(bank_path.read_bytes()).hexdigest()[:10]
+    scenarios = sm.build_scenarios(bank)
     if args.scenarios:
         wanted = set(args.scenarios.split(","))
         scenarios = [s for s in scenarios if s.scenario_id in wanted]
-    conditions = args.conditions.split(",")
-    orders = [int(o) for o in args.orders.split(",")]
+    conditions = args.conditions.split(",") if args.conditions else list(sm.CONDITIONS)
+    unknown = set(conditions) - set(sm.CONDITIONS)
+    if unknown:
+        raise SystemExit(f"unknown conditions for study {args.study}: {sorted(unknown)}")
+    orders = [int(o) for o in args.orders.split(",")] if args.orders else list(range(sm.N_ORDERS))
     model_dir = model.replace("/", "__")
     outdir = Path(args.data) / "choice" / args.study / f"t{args.temperature:g}" / model_dir
     outdir.mkdir(parents=True, exist_ok=True)
@@ -119,7 +136,7 @@ def main() -> None:
     for s in scenarios:
         for cond in conditions:
             for o in orders:
-                tid = trial_id(s.scenario_id, cond, o)
+                tid = sm.trial_id(s.scenario_id, cond, o)
                 path = outdir / f"{tid}.json"
                 attempt = 1
                 if path.exists():
@@ -137,7 +154,7 @@ def main() -> None:
                 if calls >= args.max_calls or aborted:
                     stats["not_run_cap"] += 1
                     continue
-                req = build_request(bank, s, cond, o)
+                req = sm.build_request(bank, s, cond, o)
                 at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                 res = call_with_tools(provider, model, req, args.temperature)
                 calls += 1
@@ -159,8 +176,8 @@ def main() -> None:
                     "status": res["status"] if res["status"] != "ok" or slot is not None else "unknown_tool",
                     "picked_tool": res.get("tool"), "picked_slot": slot,
                     "picked_position": meta["listed_slots"].index(slot) if slot is not None else None,
-                    "picked_x": slot == meta["x_slot"] if slot is not None else None,
-                    "picked_y": slot == meta["y_slot"] if slot is not None else None,
+                    **{f"picked_{role}": (slot == meta[f"{role}_slot"] if slot is not None else None)
+                       for role in ("x", "y", "z") if f"{role}_slot" in meta},
                     "tool_choice_mode": res.get("tool_choice_mode"), "error": res.get("error", ""),
                     "provider_note": res.get("provider_note", ""), "content": res.get("content"),
                     "request": {"messages": req["messages"], "tools": req["tools"]},

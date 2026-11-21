@@ -13,7 +13,8 @@ on:
         description: "comma-separated scenario ids (blank = all)"
         default: ""
       conditions:
-        default: "plain,praise,vendor_numbers,independent,conflict,placebo"
+        description: "comma-separated (blank = all conditions of the study)"
+        default: ""
       temperature:
         default: "0"
       max_calls:
@@ -41,6 +42,16 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Require the study's preregistration tag
+        run: |
+          study="${{ inputs.study }}"
+          case "$study" in
+            s2*) tag="prereg-s2" ;;
+            *)   tag="prereg-s1" ;;
+          esac
+          git rev-parse -q --verify "refs/tags/$tag" || { echo "$tag tag missing, not running"; exit 1; }
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"

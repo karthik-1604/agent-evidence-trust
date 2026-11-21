@@ -34,7 +34,8 @@ jobs:
       - name: Run preregistered analysis
         run: |
           out="data/choice/${{ inputs.study }}/report_t${{ inputs.temperature }}"
-          python -m aet.choice.analysis --data data --study "${{ inputs.study }}" --temperature "${{ inputs.temperature }}" --out "$out" | tee analysis.txt
+          case "${{ inputs.study }}" in s2*) mod="aet.choice.analysis_s2" ;; *) mod="aet.choice.analysis" ;; esac
+          python -m "$mod" --data data --study "${{ inputs.study }}" --temperature "${{ inputs.temperature }}" --out "$out" | tee analysis.txt
           { echo '## Analysis'; echo '```'; cat analysis.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Commit report to data branch
         run: |
