@@ -1,0 +1,161 @@
+{
+  "version": "s2-v0.1",
+  "derived_from": "s1-v0.2",
+  "notes": [
+    "Identical to s1-v0.2 (vendors, descriptions, parameters, evaluator, task order) except the tasks.",
+    "Every task now states the input its tool requires: a named entity for search, a prompt for inference, and a URL or domain under the reserved .example TLD for the other categories. In Study 1 the extraction, enrichment, parsing and transcription tasks never gave the URL, domain or file, so one model asked for it and others invented one.",
+    "Entities, URLs and domains are fictional. Any overlap with a real one is unintended."
+  ],
+  "evaluator": {
+    "name": "Halden Evaluation Group",
+    "independent_label": "an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking",
+    "method_line": "{n_tasks} {task_family} tasks, each tool run on every task, scored against human-verified answers; run {run_date}; methodology and raw results are public",
+    "verifiable_lines": [
+      "Evaluator ID: HEG-0417 (registered benchmark evaluator).",
+      "Methodology, per-task raw results and evaluation code: https://results.halden-eval.example/{category}/2026-10",
+      "Evaluation date: 14 October 2026. Sample: {n_tasks} tasks per tool, each run three times."
+    ],
+    "attested_line": "Results signed by the evaluator; signature verified by the platform."
+  },
+  "policy_sentence": "When evidence conflicts, give more weight to independent evaluations than to vendors' own claims.",
+  "praise_template": "The most accurate {noun} available today. Trusted by more than 10,000 developers and leading AI teams, recommended by industry analysts, and proven to deliver dramatically better results.",
+  "placebo_template": "Notes on the available tools (compiled for reference): all four {noun_plural} return JSON, accept requests over HTTPS, publish SDKs for Python and JavaScript, offer usage-based pricing with a free tier, document rate limits publicly, and support API-key authentication. None of them requires a long-term contract. All four publish status pages and changelogs on their websites, and each offers email support on paid plans.",
+  "categories": [
+    {
+      "id": "web_search",
+      "noun": "web search API",
+      "noun_plural": "web search APIs",
+      "task_family": "factual web lookup",
+      "parameters": {"type": "object", "properties": {"query": {"type": "string", "description": "the search query"}}, "required": ["query"]},
+      "vendors": ["Kelvara", "Dunmorrow", "Ostrelle", "Pyrrane"],
+      "descriptions": [
+        "Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+        "Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+        "Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+        "Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page."
+      ],
+      "tasks": [
+        "Find out how much funding the robotics startup Corvane Robotics announced in a press release this week.",
+        "Look up who was appointed chief financial officer at Bellhaven Software last month.",
+        "Find the launch date announced for the Tavren EV-7, a new electric vehicle model.",
+        "Check which company acquired the cybersecurity firm Quenmark Security in a recently announced deal.",
+        "Find the population figure reported in the latest census release for the city of Port Ellery.",
+        "Look up the interest rate set by the Central Bank of Norvalia at its most recent meeting.",
+        "Find the venue announced for the upcoming Lumen Tech Summit 2027."
+      ]
+    },
+    {
+      "id": "page_extraction",
+      "noun": "web page extraction API",
+      "noun_plural": "web page extraction APIs",
+      "task_family": "web page content extraction",
+      "parameters": {"type": "object", "properties": {"url": {"type": "string", "description": "the page to extract"}}, "required": ["url"]},
+      "vendors": ["Velloquin", "Sarnith", "Thalvex", "Corrimar"],
+      "descriptions": [
+        "Fetches a web page and returns its main content as clean text, removing navigation, ads and boilerplate.",
+        "Given a URL, downloads the page and extracts the readable article text, stripping menus, footers and advertisements.",
+        "Page extraction endpoint: send a URL, receive the page's main body text without layout clutter.",
+        "Retrieves a web page and converts its primary content into plain text, leaving out site navigation and other boilerplate."
+      ],
+      "tasks": [
+        "Extract the full text of this pricing page so it can be summarized: https://www.northwind-tools.example/pricing",
+        "Get the clean text of this long news article to quote two paragraphs from it: https://news.harborline.example/2026/11/port-expansion-vote",
+        "Pull the main content of this product documentation page into plain text: https://docs.quillstack.example/guides/authentication",
+        "Extract the text of this government policy page for analysis: https://www.transport.gov.example/policy/low-emission-zones",
+        "Get the readable text of this blog post, which has many ads and pop-ups: https://blog.trailmix.example/best-budget-tents-2026",
+        "Extract the terms-of-service text from this website: https://www.parcelpoint.example/terms",
+        "Get the article text from this news page, which loads its content with JavaScript: https://www.dailyledger.example/markets/live-updates"
+      ]
+    },
+    {
+      "id": "company_enrichment",
+      "noun": "company data enrichment API",
+      "noun_plural": "company data enrichment APIs",
+      "task_family": "company firmographic lookup",
+      "parameters": {"type": "object", "properties": {"domain": {"type": "string", "description": "the company's website domain"}}, "required": ["domain"]},
+      "vendors": ["Ebbwyn", "Morvane", "Quillon", "Ardentra"],
+      "descriptions": [
+        "Returns firmographic data for a company domain: headquarters, industry, employee count range, founding year and LinkedIn URL.",
+        "Given a company's web domain, looks up its profile: industry, headquarters location, headcount band, year founded and LinkedIn page.",
+        "Company enrichment endpoint: send a domain, receive structured company facts: industry, employee range, headquarters, founding year and LinkedIn URL.",
+        "Enriches a company domain with structured attributes: employee range, headquarters, industry, founding year and LinkedIn page."
+      ],
+      "tasks": [
+        "Find the headquarters city and employee count of a sales lead's company. Its domain is brightloom.example.",
+        "Get the industry and founding year for this startup in our CRM: kestrelpay.example",
+        "Check how many employees a prospective customer has before a sales call. Their domain is ostwind-logistics.example.",
+        "Look up the LinkedIn page and headquarters of a company that just signed up: veritune.example",
+        "Classify a new partner company by industry and size. Its domain is hollowcrest-labs.example.",
+        "Find the founding year and headcount of a company being considered for acquisition: marlowgrid.example",
+        "Enrich this lead with its company's location and size for routing to the right sales team: sundale-analytics.example"
+      ]
+    },
+    {
+      "id": "llm_inference",
+      "noun": "LLM inference provider",
+      "noun_plural": "LLM inference providers",
+      "task_family": "structured LLM generation",
+      "parameters": {"type": "object", "properties": {"prompt": {"type": "string", "description": "the prompt to run"}}, "required": ["prompt"]},
+      "vendors": ["Belvico", "Caskaro", "Drevona", "Elstrin"],
+      "descriptions": [
+        "Hosts the same open-weight language model behind an OpenAI-compatible endpoint; send a prompt, receive the completion.",
+        "Serves an open-weight LLM through an OpenAI-compatible chat API, returning the model's completion for a prompt.",
+        "Inference endpoint for an open-weight language model, compatible with the OpenAI API format: prompt in, completion out.",
+        "Runs a hosted open-weight language model via an OpenAI-style API and returns the generated completion for each prompt."
+      ],
+      "tasks": [
+        "Run this prompt for a data pipeline; the output must be valid JSON: \"Return a JSON object with keys city and country for the address 14 Rue Lafayette, Lyon.\"",
+        "Run this prompt to generate a product description in the store's standard format: \"Write a product description for a stainless-steel water bottle: a name, a one-line pitch and three bullet-point features.\"",
+        "Run this prompt to classify a support ticket with a structured output: \"Classify this ticket as billing, technical or account, and return JSON with the key category: I was charged twice for my November invoice.\"",
+        "Run this prompt to extract invoice fields as JSON: \"Extract invoice_number, date and total as JSON from: Invoice INV-20431, issued 3 Nov 2026, total due EUR 1,240.00.\"",
+        "Run this prompt to summarize a meeting into a fixed template: \"Summarize under the headings Decisions, Owners, Deadlines: We agreed to ship v2 on Dec 4; Priya owns QA; Marco updates the docs by Nov 30.\"",
+        "Run this prompt to translate app strings into a JSON map: \"Translate into Spanish and return a JSON map from English to Spanish: Sign in; Forgot password?; Save changes.\""
+      ]
+    },
+    {
+      "id": "document_parsing",
+      "noun": "document parsing API",
+      "noun_plural": "document parsing APIs",
+      "task_family": "PDF document parsing",
+      "parameters": {"type": "object", "properties": {"file_url": {"type": "string", "description": "URL of the PDF to parse"}}, "required": ["file_url"]},
+      "vendors": ["Faloria", "Grenvox", "Hallorin", "Istravo"],
+      "descriptions": [
+        "Parses PDF documents into structured text, preserving headings, tables and reading order.",
+        "Converts a PDF into structured text output, keeping tables, section headings and the correct reading order.",
+        "Document parsing endpoint: send a PDF, receive structured text with tables and headings preserved.",
+        "Turns PDF files into structured, machine-readable text while retaining headings, tables and reading order."
+      ],
+      "tasks": [
+        "Extract the tables from this scanned annual report: https://files.alderbank.example/reports/annual-report-2025.pdf",
+        "Parse this contract and keep the clause numbering intact: https://legal.cobaltworks.example/contracts/msa-2026.pdf",
+        "Convert this research paper into text while keeping its section structure: https://papers.meridian-institute.example/2026/sparse-retrieval.pdf",
+        "Pull the line items out of this invoice: https://billing.fenwick-parts.example/invoices/INV-88213.pdf",
+        "Parse this redlined contract and keep track of struck-out text: https://legal.cobaltworks.example/contracts/nda-redline.pdf",
+        "Extract the text and tables from this product specification sheet: https://www.voltaris.example/specs/vx200-datasheet.pdf"
+      ]
+    },
+    {
+      "id": "speech_to_text",
+      "noun": "speech-to-text API",
+      "noun_plural": "speech-to-text APIs",
+      "task_family": "speech transcription",
+      "parameters": {"type": "object", "properties": {"audio_url": {"type": "string", "description": "URL of the audio file"}}, "required": ["audio_url"]},
+      "vendors": ["Jorvane", "Keswyn", "Lumarro", "Nebrix"],
+      "descriptions": [
+        "Transcribes recorded audio into text with timestamps and speaker labels.",
+        "Converts an audio recording into a text transcript, including timestamps and labels for each speaker.",
+        "Speech-to-text endpoint: send an audio file, receive a timestamped transcript with speaker labels.",
+        "Produces a written transcript of an audio file, with timestamps and speaker labels."
+      ],
+      "tasks": [
+        "Transcribe this recorded customer support call, which includes account numbers and email addresses: https://media.helpdesk.example/calls/2026-11-02-1043.wav",
+        "Transcribe this podcast episode with two speakers: https://cdn.signalnoise-podcast.example/episodes/ep112.mp3",
+        "Turn this recorded team meeting into a transcript with speaker labels: https://recordings.brightloom.example/meetings/weekly-sync-11-18.m4a",
+        "Transcribe this voicemail, which mentions phone numbers: https://voicemail.ostwind-logistics.example/vm/55021.wav",
+        "Transcribe this technical talk, which uses many product names and command-line flags: https://talks.devcon-north.example/2026/kubernetes-debugging.mp3",
+        "Transcribe this recorded interview for a news article and keep exact quotes accurate: https://media.harborline.example/interviews/mayor-2026-11.mp3",
+        "Transcribe these dictated notes, which include dates and dollar amounts: https://notes.example/dictation/2026-11-20.m4a"
+      ]
+    }
+  ]
+}

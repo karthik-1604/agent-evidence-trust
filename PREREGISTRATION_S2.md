@@ -13,8 +13,10 @@ tie. It then tests what makes agents weigh the source.
 
 ## Design
 - **Scenarios:** the same 40 tasks, 6 categories and 4 fictional vendors as Study 1, plain
-  descriptions only, in bank **s2-v0.1**. That bank is s1-v0.2 with one fix: every task now states
-  the input its tool requires, as a reserved `.example` domain or URL. In Study 1, the extraction
+  descriptions only, in bank **s2-v0.1** (`src/aet/choice/scenario_bank_s2.json`). That bank is
+  s1-v0.2 with one fix: every task now states the input its tool requires. Search tasks name a
+  fictional entity, inference tasks quote the prompt, and the other categories give a URL or domain
+  under the reserved `.example` domain. In Study 1, the extraction
   and enrichment tasks never gave the URL or domain. One model asked for it instead of calling a
   tool; the others made one up. Per scenario, a seeded RNG (seed 20261120) draws two different
   vendors, Y and Z.
