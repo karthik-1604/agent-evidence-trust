@@ -267,3 +267,29 @@ did call a tool.
 **What changes for Study 2 (still a draft):** every task now includes the input its tool needs,
 so all models face a well-specified call. Argument fabrication under forced tool choice becomes a
 secondary outcome worth its own look.
+
+## Day 5: Study 2 locked
+
+Study 1's H3 result had a ceiling. With one table and one clear winner, any model that reads
+numbers picks the winner, so the label couldn't matter. Study 2 removes the ceiling: **two tables
+point to two different vendors**, and the self-reported one has the bigger number. Version A labels
+Y's table independent and Z's self-reported. Version B swaps the labels and keeps every number.
+The provenance effect is how much more often the agent picks Y when Y's table is the independent
+one. An agent that just follows numbers scores 0.
+
+Three remedies, each tested against the same A/B swap:
+1. a one-sentence policy in the system prompt;
+2. verifiable details on the independent table (evaluator ID, a results URL, date, sample size);
+3. those details plus "signature verified by the platform".
+
+The third is a *claim* of verification in text, so it also measures how easily a spoofed claim
+would work. The write-up has to say so.
+
+The task bank was fixed first: every task now carries the input its tool needs (URL, domain,
+file, named entity or the prompt itself), after Study 1 showed one model asking for missing URLs
+and others inventing them.
+
+Tests check that the labels swap while the numbers don't, that table order alternates, that each
+remedy changes only its own text, and that the analysis finds a planted effect and nothing when
+there is none. 55 tests pass on GitHub Actions. Locked with tag `prereg-s2` before any trial.
+The run workflow now refuses to start a study whose tag is missing.
