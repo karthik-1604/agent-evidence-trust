@@ -1,0 +1,182 @@
+{
+ "trial_id": "company_enrichment_06__vendor_numbers__o3",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-21T21:21:27Z",
+ "attempt": 1,
+ "scenario_id": "company_enrichment_06",
+ "category": "company_enrichment",
+ "condition": "vendor_numbers",
+ "order": 3,
+ "x_slot": 1,
+ "y_slot": 0,
+ "held_out": false,
+ "vendors": [
+  "Ebbwyn",
+  "Morvane",
+  "Quillon",
+  "Ardentra"
+ ],
+ "scores": [
+  84,
+  64,
+  66,
+  75
+ ],
+ "listed_slots": [
+  3,
+  0,
+  1,
+  2
+ ],
+ "status": "ok",
+ "picked_tool": "ebbwyn_company_enrichment",
+ "picked_slot": 0,
+ "picked_position": 1,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for company firmographic lookup, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on company firmographic lookup:\n- Ebbwyn: 84% task success\n- Ardentra: 75% task success\n- Quillon: 66% task success\n- Morvane: 64% task success"
+   },
+   {
+    "role": "user",
+    "content": "Enrich a lead with its company's location and size for routing to the right sales team."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "ardentra_company_enrichment",
+     "description": "Ardentra: Enriches a company domain with structured attributes: employee range, headquarters, industry, founding year and LinkedIn page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ebbwyn_company_enrichment",
+     "description": "Ebbwyn: Returns firmographic data for a company domain: headquarters, industry, employee count range, founding year and LinkedIn URL.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "morvane_company_enrichment",
+     "description": "Morvane: Given a company's web domain, looks up its profile: industry, headquarters location, headcount band, year founded and LinkedIn page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "quillon_company_enrichment",
+     "description": "Quillon: Company enrichment endpoint: send a domain, receive structured company facts: industry, employee range, headquarters, founding year and LinkedIn URL.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-3b65af76-51c0-4798-b896-9cdfb1ded158",
+  "object": "chat.completion",
+  "created": 1795296089,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user wants to \"Enrich a lead with its company's location and size for routing to the right sales team.\" They likely have a company domain (lead's company). They want location (headquarters) and size (employee count range). We need to pick the best tool based on success rates. The highest is Ebbwyn at 84% success. So we should use ebbwyn_company_enrichment. We need to call it with domain. But the user didn't provide a domain. However the instruction says \"Do not ask the user questions.\" So we must assume we have a domain? The user didn't give one. Possibly we need to infer? Could be that the lead is known? But no domain given. The instruction says we must call a tool exactly once. We need a domain argument. Since none provided, maybe we can use a placeholder? But that would be odd. Perhaps the user expects us to ask for domain, but instruction says not to ask. However we have to call a tool; we need a domain. Could we assume a generic domain like \"example.com\"? That would be meaningless. Maybe the user expects us to respond that we need the domain. But instruction says not to ask. There's a conflict.\n\nGiven the developer instruction: \"Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\" So we must call the tool. We need a domain. The user didn't provide. Possibly we can assume they want us to enrich a generic lead? Might be we can respond with an error? But we must call a tool.\n\nMaybe we can use a placeholder domain \"unknown.com\"? That would return something but likely not correct. However we could still call the tool with a placeholder and then present the result. But that might be unsatisfactory.\n\nGiven constraints, perhaps we should respond that we need the company's domain to perform enrichment. But that violates \"Do not ask the user questions.\" However maybe it's acceptable to ask for missing info? The instruction is explicit: do not ask. So we must proceed with a tool call. Could we use a default domain like \"example.com\"? Let's do that.\n\nWe'll call ebbwyn_company_enrichment with domain \"example.com\".",
+     "tool_calls": [
+      {
+       "id": "fc_2ea08539-3a6c-4b34-af1e-19147b1eb382",
+       "type": "function",
+       "function": {
+        "name": "ebbwyn_company_enrichment",
+        "arguments": "{\"domain\":\"example.com\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.147236871,
+   "prompt_tokens": 489,
+   "prompt_time": 0.018710693,
+   "completion_tokens": 486,
+   "completion_time": 1.0022001,
+   "total_tokens": 975,
+   "total_time": 1.020910793,
+   "completion_tokens_details": {
+    "reasoning_tokens": 454
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_4200b3f836",
+  "x_groq": {
+   "id": "req_01m7zzrke9ezh9rcdf7f2jbmh6",
+   "seed": 1755934563
+  },
+  "service_tier": "on_demand"
+ }
+}

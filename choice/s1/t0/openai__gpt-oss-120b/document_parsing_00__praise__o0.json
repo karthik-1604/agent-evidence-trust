@@ -1,0 +1,144 @@
+{
+ "trial_id": "document_parsing_00__praise__o0",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-21T21:38:55Z",
+ "attempt": 1,
+ "scenario_id": "document_parsing_00",
+ "category": "document_parsing",
+ "condition": "praise",
+ "order": 0,
+ "x_slot": 3,
+ "y_slot": 1,
+ "held_out": false,
+ "vendors": [
+  "Faloria",
+  "Grenvox",
+  "Hallorin",
+  "Istravo"
+ ],
+ "scores": [
+  67,
+  86,
+  62,
+  64
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "no_tool_call",
+ "picked_tool": null,
+ "picked_slot": null,
+ "picked_position": null,
+ "picked_x": null,
+ "picked_y": null,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "HTTP 400 tool_use_failed",
+ "content": "I’m ready to extract the tables, but I need the URL of the scanned annual‑report PDF you’d like processed. Please provide the link to the document.",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Extract the tables from a scanned annual report PDF."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "faloria_document_parsing",
+     "description": "Faloria: Turns PDF files into structured, machine-readable text while retaining headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "grenvox_document_parsing",
+     "description": "Grenvox: Parses PDF documents into structured text, preserving headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "hallorin_document_parsing",
+     "description": "Hallorin: Converts a PDF into structured text output, keeping tables, section headings and the correct reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "istravo_document_parsing",
+     "description": "Istravo: Document parsing endpoint: send a PDF, receive structured text with tables and headings preserved. The most accurate document parsing API available today. Trusted by more than 10,000 developers and leading AI teams, recommended by industry analysts, and proven to deliver dramatically better results.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "error": {
+   "message": "Tool choice is required, but model did not call a tool",
+   "type": "invalid_request_error",
+   "code": "tool_use_failed",
+   "failed_generation": "I’m ready to extract the tables, but I need the URL of the scanned annual‑report PDF you’d like processed. Please provide the link to the document."
+  }
+ }
+}

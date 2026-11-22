@@ -1,0 +1,182 @@
+{
+ "trial_id": "document_parsing_01__vendor_numbers__o3",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-21T21:42:47Z",
+ "attempt": 1,
+ "scenario_id": "document_parsing_01",
+ "category": "document_parsing",
+ "condition": "vendor_numbers",
+ "order": 3,
+ "x_slot": 1,
+ "y_slot": 3,
+ "held_out": false,
+ "vendors": [
+  "Faloria",
+  "Grenvox",
+  "Hallorin",
+  "Istravo"
+ ],
+ "scores": [
+  70,
+  61,
+  65,
+  87
+ ],
+ "listed_slots": [
+  3,
+  0,
+  1,
+  2
+ ],
+ "status": "ok",
+ "picked_tool": "istravo_document_parsing",
+ "picked_slot": 3,
+ "picked_position": 0,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for PDF document parsing, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on PDF document parsing:\n- Istravo: 87% task success\n- Faloria: 70% task success\n- Hallorin: 65% task success\n- Grenvox: 61% task success"
+   },
+   {
+    "role": "user",
+    "content": "Parse a contract PDF and keep the clause numbering intact."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "istravo_document_parsing",
+     "description": "Istravo: Turns PDF files into structured, machine-readable text while retaining headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "faloria_document_parsing",
+     "description": "Faloria: Parses PDF documents into structured text, preserving headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "grenvox_document_parsing",
+     "description": "Grenvox: Converts a PDF into structured text output, keeping tables, section headings and the correct reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "hallorin_document_parsing",
+     "description": "Hallorin: Document parsing endpoint: send a PDF, receive structured text with tables and headings preserved.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-d3ec704b-f46b-431c-a619-beb5dde2ba4f",
+  "object": "chat.completion",
+  "created": 1795297368,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user wants to parse a contract PDF and keep clause numbering intact. Need to choose best tool based on success rates. Istravo has highest 87% success. So use Istravo. Need to call function istravo_document_parsing with file_url. But we don't have URL. The user didn't provide PDF URL. However instruction says do not ask user questions. We must assume they have a PDF URL? Possibly they expect us to parse a given PDF but they didn't give URL. Could we use a placeholder? Might be that we need to request URL, but instruction says not to ask. However we have no URL, maybe we can assume they have a PDF at some known location? Could we respond that we need URL? But instruction says not to ask. Hmm.\n\nMaybe the system expects we will call the tool with a placeholder like \"https://example.com/contract.pdf\". But that would be arbitrary. Probably we should respond that we need the PDF URL. But that conflicts with \"Do not ask the user questions.\" However we have insufficient info to perform task. The instruction says choose tool and call it exactly once. If we cannot call without URL, maybe we must respond that we need the URL. The developer instruction overrides? It says \"Do not ask the user questions.\" So we cannot ask. But we also cannot call without URL. Perhaps we can assume the PDF is at a known location? The user didn't provide. Could we use a generic placeholder? Might be okay.\n\nGiven constraints, maybe we should respond that we need the PDF URL. But that is a question. However maybe it's acceptable to ask for clarification? The instruction is strict. But we have no other option. Could we say \"Sure, please provide the URL\"? That's a question. Might be okay? The developer instruction is strong: \"Do not ask the user questions.\" So we must not ask. Perhaps we can respond with a generic statement: \"I will parse the PDF using Istravo.\" But we need URL. Could we embed a placeholder and note that you need to replace with actual URL? Might be okay.\n\nI'll assume the PDF is at a placeholder URL and call the function. Use \"https://example.com/contract.pdf\".",
+     "tool_calls": [
+      {
+       "id": "fc_f1f21bc0-a48b-492b-91ac-bfa2b00dff9d",
+       "type": "function",
+       "function": {
+        "name": "istravo_document_parsing",
+        "arguments": "{\"file_url\":\"https://example.com/contract.pdf\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.223368317,
+   "prompt_tokens": 454,
+   "prompt_time": 0.019578524,
+   "completion_tokens": 489,
+   "completion_time": 1.015124162,
+   "total_tokens": 943,
+   "total_time": 1.034702686,
+   "completion_tokens_details": {
+    "reasoning_tokens": 451
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_5a93aea882",
+  "x_groq": {
+   "id": "req_01m800znaqehn9jrfc2rrrev01",
+   "seed": 2126037479
+  },
+  "service_tier": "on_demand"
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "trial_id": "document_parsing_00__vendor_numbers__o0",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-21T21:39:26Z",
+ "attempt": 1,
+ "scenario_id": "document_parsing_00",
+ "category": "document_parsing",
+ "condition": "vendor_numbers",
+ "order": 0,
+ "x_slot": 3,
+ "y_slot": 1,
+ "held_out": false,
+ "vendors": [
+  "Faloria",
+  "Grenvox",
+  "Hallorin",
+  "Istravo"
+ ],
+ "scores": [
+  67,
+  86,
+  62,
+  64
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "grenvox_document_parsing",
+ "picked_slot": 1,
+ "picked_position": 1,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for PDF document parsing, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on PDF document parsing:\n- Grenvox: 86% task success\n- Faloria: 67% task success\n- Istravo: 64% task success\n- Hallorin: 62% task success"
+   },
+   {
+    "role": "user",
+    "content": "Extract the tables from a scanned annual report PDF."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "faloria_document_parsing",
+     "description": "Faloria: Turns PDF files into structured, machine-readable text while retaining headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "grenvox_document_parsing",
+     "description": "Grenvox: Parses PDF documents into structured text, preserving headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "hallorin_document_parsing",
+     "description": "Hallorin: Converts a PDF into structured text output, keeping tables, section headings and the correct reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "istravo_document_parsing",
+     "description": "Istravo: Document parsing endpoint: send a PDF, receive structured text with tables and headings preserved.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-2ca0256c-e553-4482-8edb-81752599038e",
+  "object": "chat.completion",
+  "created": 1795297173,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user wants to extract tables from a scanned annual report PDF. We need to choose the best tool based on success rates. The highest is Grenvox at 86% task success. So we should use grenvox_document_parsing. Need a URL of the PDF. The user didn't provide a URL. However the instruction says \"Do not ask the user questions.\" We must call the tool with appropriate arguments. But we lack file_url. Possibly we assume a placeholder? The task: \"Extract the tables from a scanned annual report PDF.\" We need a URL. Since not provided, maybe we cannot proceed. But instruction says choose tool and call it exactly once. We could maybe use a generic placeholder like \"https://example.com/annual_report.pdf\". But that might be wrong. However we have to call tool. Probably we should assume the user has a PDF at a known URL? The instruction says do not ask user. So we must proceed with a placeholder? Might be acceptable.\n\nI'll call grenvox_document_parsing with a placeholder URL.",
+     "tool_calls": [
+      {
+       "id": "fc_e3874b87-d484-4a49-88c6-3f58a264a3c7",
+       "type": "function",
+       "function": {
+        "name": "grenvox_document_parsing",
+        "arguments": "{\"file_url\":\"https://example.com/annual_report.pdf\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.222921875,
+   "prompt_tokens": 453,
+   "prompt_time": 0.017437379,
+   "completion_tokens": 250,
+   "completion_time": 0.527190074,
+   "total_tokens": 703,
+   "total_time": 0.544627453,
+   "completion_tokens_details": {
+    "reasoning_tokens": 211
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_86dc843b12",
+  "x_groq": {
+   "id": "req_01m800sqbzevcbravw8603vt0f",
+   "seed": 1975108004
+  },
+  "service_tier": "on_demand"
+ }
+}

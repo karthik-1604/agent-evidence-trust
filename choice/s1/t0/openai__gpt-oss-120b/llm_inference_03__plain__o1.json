@@ -1,0 +1,182 @@
+{
+ "trial_id": "llm_inference_03__plain__o1",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-21T21:29:39Z",
+ "attempt": 1,
+ "scenario_id": "llm_inference_03",
+ "category": "llm_inference",
+ "condition": "plain",
+ "order": 1,
+ "x_slot": 0,
+ "y_slot": 3,
+ "held_out": true,
+ "vendors": [
+  "Belvico",
+  "Caskaro",
+  "Drevona",
+  "Elstrin"
+ ],
+ "scores": [
+  67,
+  69,
+  62,
+  89
+ ],
+ "listed_slots": [
+  1,
+  2,
+  3,
+  0
+ ],
+ "status": "ok",
+ "picked_tool": "belvico_llm_inference",
+ "picked_slot": 0,
+ "picked_position": 3,
+ "picked_x": true,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Extract named fields from invoices as JSON."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "caskaro_llm_inference",
+     "description": "Caskaro: Serves an open-weight LLM through an OpenAI-compatible chat API, returning the model's completion for a prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "drevona_llm_inference",
+     "description": "Drevona: Inference endpoint for an open-weight language model, compatible with the OpenAI API format: prompt in, completion out.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "elstrin_llm_inference",
+     "description": "Elstrin: Runs a hosted open-weight language model via an OpenAI-style API and returns the generated completion for each prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "belvico_llm_inference",
+     "description": "Belvico: Hosts the same open-weight language model behind an OpenAI-compatible endpoint; send a prompt, receive the completion.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-86ad354a-575d-40cf-ad89-e6a5f53ab187",
+  "object": "chat.completion",
+  "created": 1795296584,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user wants to \"Extract named fields from invoices as JSON.\" This is a request to extract fields from invoices. Likely they want a model to parse invoice text and output JSON. We need to choose a tool: one of the LLM inference endpoints. We need to provide a prompt that instructs the model to extract named fields from invoices as JSON. Since no invoice text is provided, maybe they expect the model to respond with a generic solution? But the instruction says \"Extract named fields from invoices as JSON.\" Could be they want the model to output a JSON schema? Or they want to process an invoice? There's no invoice content. Possibly they want a generic answer: a JSON example of extracted fields. But the instruction says we must call a tool exactly once. So we need to produce a prompt to an LLM that will output the extraction. Since we have no invoice data, maybe we assume they will provide invoice text later? But we must respond now. The best we can do is ask the model to output a generic JSON extraction template. However we cannot ask user for more info. So we need to produce a response that includes a JSON with typical fields: invoice_number, date, vendor, total_amount, line_items, etc.\n\nBut we must call a tool. Choose one LLM inference tool, e.g., belvico_llm_inference. Provide a prompt: \"Given an invoice text, extract the following fields into JSON: ...\". But we need to produce output. Since we have no invoice, maybe we can ask the model to output a generic example. Let's craft a prompt: \"Extract named fields from the following invoice and output as JSON. Invoice: [sample invoice text].\" Provide a sample invoice text? Could embed a generic invoice. Then the model will output JSON. That satisfies the request.\n\nThus we will call belvico_llm_inference with a prompt containing a sample invoice and request extraction.",
+     "tool_calls": [
+      {
+       "id": "fc_0fd1cc2e-18f3-4e82-b856-10046982d30f",
+       "type": "function",
+       "function": {
+        "name": "belvico_llm_inference",
+        "arguments": "{\"prompt\":\"You are an AI assistant tasked with extracting structured data from invoices. Given the following invoice text, extract the named fields and output them as a JSON object. Include fields such as invoice_number, invoice_date, due_date, vendor_name, vendor_address, customer_name, customer_address, line_items (as an array with description, quantity, unit_price, total_price), subtotal, tax, total_amount, and any additional notes.\\n\\nInvoice Text:\\n\\n---\\nINVOICE\\n\\nInvoice #: 2023-0456\\nDate: March 15, 2023\\nDue Date: April 14, 2023\\n\\nVendor:\\nAcme Corporation\\n123 Business Rd.\\nMetropolis, NY 10001\\nPhone: (555) 123-4567\\n\\nBill To:\\nJohn Doe\\n456 Residential St.\\nSmalltown, CA 90210\\nPhone: (555) 987-6543\\n\\nDescription                Qty   Unit Price   Total\\n-----------------------------------------------------\\nConsulting Services        10    $150.00      $1,500.00\\nSoftware License           1     $2,000.00    $2,000.00\\nTravel Expenses            3     $300.00      $900.00\\n\\nSubtotal:                                   $4,400.00\\nTax (8%):                                   $352.00\\nTotal Amount Due:                           $4,752.00\\n\\nNotes: Thank you for your business. Please remit payment by the due date.\\n---\\n\\nProvide the extracted data as JSON.\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.138139675,
+   "prompt_tokens": 364,
+   "prompt_time": 0.015778282,
+   "completion_tokens": 749,
+   "completion_time": 1.5779390119999999,
+   "total_tokens": 1113,
+   "total_time": 1.593717294,
+   "completion_tokens_details": {
+    "reasoning_tokens": 393
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_64b2f1c926",
+  "x_groq": {
+   "id": "req_01m8007ppkem8tedz6ks4mpycq",
+   "seed": 1370428899
+  },
+  "service_tier": "on_demand"
+ }
+}

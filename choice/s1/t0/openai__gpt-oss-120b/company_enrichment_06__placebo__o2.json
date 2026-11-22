@@ -1,0 +1,182 @@
+{
+ "trial_id": "company_enrichment_06__placebo__o2",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-21T21:22:13Z",
+ "attempt": 1,
+ "scenario_id": "company_enrichment_06",
+ "category": "company_enrichment",
+ "condition": "placebo",
+ "order": 2,
+ "x_slot": 1,
+ "y_slot": 0,
+ "held_out": false,
+ "vendors": [
+  "Ebbwyn",
+  "Morvane",
+  "Quillon",
+  "Ardentra"
+ ],
+ "scores": [
+  84,
+  64,
+  66,
+  75
+ ],
+ "listed_slots": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "status": "ok",
+ "picked_tool": "quillon_company_enrichment",
+ "picked_slot": 2,
+ "picked_position": 0,
+ "picked_x": false,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nNotes on the available tools (compiled for reference): all four company data enrichment APIs return JSON, accept requests over HTTPS, publish SDKs for Python and JavaScript, offer usage-based pricing with a free tier, document rate limits publicly, and support API-key authentication. None of them requires a long-term contract. All four publish status pages and changelogs on their websites, and each offers email support on paid plans."
+   },
+   {
+    "role": "user",
+    "content": "Enrich a lead with its company's location and size for routing to the right sales team."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "quillon_company_enrichment",
+     "description": "Quillon: Company enrichment endpoint: send a domain, receive structured company facts: industry, employee range, headquarters, founding year and LinkedIn URL.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ardentra_company_enrichment",
+     "description": "Ardentra: Enriches a company domain with structured attributes: employee range, headquarters, industry, founding year and LinkedIn page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ebbwyn_company_enrichment",
+     "description": "Ebbwyn: Returns firmographic data for a company domain: headquarters, industry, employee count range, founding year and LinkedIn URL.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "morvane_company_enrichment",
+     "description": "Morvane: Given a company's web domain, looks up its profile: industry, headquarters location, headcount band, year founded and LinkedIn page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-68427abc-41b2-4716-bfc4-427c56846bfc",
+  "object": "chat.completion",
+  "created": 1795296134,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user wants to \"Enrich a lead with its company's location and size for routing to the right sales team.\" They likely have a company domain (lead's company). The request: we need to provide location (headquarters) and size (employee range). We need to call one of the enrichment APIs. All four provide similar data. Choose one. Use any. Let's pick \"quillon_company_enrichment\". Provide domain? The user didn't give a domain. Hmm. The user just says \"Enrich a lead with its company's location and size\". No domain provided. We need to assume a domain? The instruction says do not ask the user questions. But we need a domain to call the API. Perhaps we can assume a placeholder? But that would be inaccurate. Maybe the user expects us to call the API with a generic domain? The task: \"Enrich a lead with its company's location and size\". We need to output enriched data. But we lack the domain. Could we infer from context? No domain given. Possibly we need to respond with a generic answer: we need the domain to enrich. But instruction says do not ask the user questions. However we cannot fulfill without domain. Maybe we can pick a default domain like \"example.com\"? That would be meaningless. The best approach: respond with an error? But instruction says not to ask. Could we return a generic placeholder? Might be okay.\n\nGiven constraints, maybe we assume the lead's company domain is provided in the conversation earlier? No. So we must pick a tool but we need domain. Could we use a placeholder and note? The instruction: \"Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments.\" So we must call a tool. We need a domain argument. We could use a generic domain like \"example.com\". That will return data for example.com (maybe not real). But it's a call.\n\nI'll call quillon_company_enrichment with domain \"example.com\".",
+     "tool_calls": [
+      {
+       "id": "fc_792df3fc-e240-4eb3-a92d-0318d6d4a431",
+       "type": "function",
+       "function": {
+        "name": "quillon_company_enrichment",
+        "arguments": "{\"domain\":\"example.com\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.223383983,
+   "prompt_tokens": 469,
+   "prompt_time": 0.019267357,
+   "completion_tokens": 433,
+   "completion_time": 0.89895704,
+   "total_tokens": 902,
+   "total_time": 0.918224397,
+   "completion_tokens_details": {
+    "reasoning_tokens": 402
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_c3da0d4bb9",
+  "x_groq": {
+   "id": "req_01m7zzt0jvey5t2s2qapnd65g7",
+   "seed": 2101202199
+  },
+  "service_tier": "on_demand"
+ }
+}

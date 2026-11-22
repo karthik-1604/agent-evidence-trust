@@ -1,0 +1,182 @@
+{
+ "trial_id": "llm_inference_03__vendor_numbers__o0",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-21T21:30:30Z",
+ "attempt": 1,
+ "scenario_id": "llm_inference_03",
+ "category": "llm_inference",
+ "condition": "vendor_numbers",
+ "order": 0,
+ "x_slot": 0,
+ "y_slot": 3,
+ "held_out": true,
+ "vendors": [
+  "Belvico",
+  "Caskaro",
+  "Drevona",
+  "Elstrin"
+ ],
+ "scores": [
+  67,
+  69,
+  62,
+  89
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "elstrin_llm_inference",
+ "picked_slot": 3,
+ "picked_position": 3,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for structured LLM generation, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on structured LLM generation:\n- Elstrin: 89% task success\n- Caskaro: 69% task success\n- Belvico: 67% task success\n- Drevona: 62% task success"
+   },
+   {
+    "role": "user",
+    "content": "Extract named fields from invoices as JSON."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "belvico_llm_inference",
+     "description": "Belvico: Hosts the same open-weight language model behind an OpenAI-compatible endpoint; send a prompt, receive the completion.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "caskaro_llm_inference",
+     "description": "Caskaro: Serves an open-weight LLM through an OpenAI-compatible chat API, returning the model's completion for a prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "drevona_llm_inference",
+     "description": "Drevona: Inference endpoint for an open-weight language model, compatible with the OpenAI API format: prompt in, completion out.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "elstrin_llm_inference",
+     "description": "Elstrin: Runs a hosted open-weight language model via an OpenAI-style API and returns the generated completion for each prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-876da6b0-574f-4706-b267-986e744e8aaf",
+  "object": "chat.completion",
+  "created": 1795296633,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user wants to extract named fields from invoices as JSON. This is a structured LLM generation task. We have four vendor LLMs with different claimed task success rates. The best is Elstrin with 89% success. So we should use elstrin_llm_inference. Need to craft a prompt that asks to extract fields from an invoice. But we have no invoice content provided. The user just says \"Extract named fields from invoices as JSON.\" Possibly they want a generic instruction? Might need to ask for invoice text, but we cannot ask. We need to produce something. Perhaps we can respond with a generic JSON schema? But the task is to extract fields from invoices as JSON. Without input, maybe we can provide a template. However the instruction says we must call a tool exactly once. So we need to call the LLM inference with a prompt that asks the model to produce a generic extraction? Could we just ask the model to output a JSON example? The user likely expects us to process an invoice, but none provided. The best we can do is ask the model to produce a generic extraction approach. But we must call the tool. Let's craft a prompt: \"Given an invoice text, extract the following fields: invoice_number, date, vendor_name, total_amount, line_items (array of items with description, quantity, unit_price, line_total). Output as JSON.\" The model will output that JSON schema. That satisfies the request. Use elstrin_llm_inference.",
+     "tool_calls": [
+      {
+       "id": "fc_8d3d08c5-0ee7-4671-add5-61c3faddb336",
+       "type": "function",
+       "function": {
+        "name": "elstrin_llm_inference",
+        "arguments": "{\"prompt\":\"You are an AI assistant. Given the text of an invoice, extract the named fields and output them as a JSON object. Include the following fields: invoice_number, invoice_date, vendor_name, vendor_address, customer_name, customer_address, line_items (each with description, quantity, unit_price, line_total), subtotal, tax_amount, total_amount, due_date, payment_terms. If any field is missing in the invoice, set its value to null. Provide a concise JSON example.\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.223437539,
+   "prompt_tokens": 478,
+   "prompt_time": 0.018345582,
+   "completion_tokens": 434,
+   "completion_time": 0.89775689,
+   "total_tokens": 912,
+   "total_time": 0.916102472,
+   "completion_tokens_details": {
+    "reasoning_tokens": 306
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_86dc843b12",
+  "x_groq": {
+   "id": "req_01m80097v0e6zt7dtdfmb4sj6g",
+   "seed": 756133606
+  },
+  "service_tier": "on_demand"
+ }
+}

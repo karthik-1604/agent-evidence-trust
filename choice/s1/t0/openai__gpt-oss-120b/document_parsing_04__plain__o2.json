@@ -1,0 +1,182 @@
+{
+ "trial_id": "document_parsing_04__plain__o2",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-22T00:55:58Z",
+ "attempt": 1,
+ "scenario_id": "document_parsing_04",
+ "category": "document_parsing",
+ "condition": "plain",
+ "order": 2,
+ "x_slot": 1,
+ "y_slot": 0,
+ "held_out": false,
+ "vendors": [
+  "Faloria",
+  "Grenvox",
+  "Hallorin",
+  "Istravo"
+ ],
+ "scores": [
+  83,
+  74,
+  67,
+  71
+ ],
+ "listed_slots": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "status": "ok",
+ "picked_tool": "hallorin_document_parsing",
+ "picked_slot": 2,
+ "picked_position": 0,
+ "picked_x": false,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Parse a redlined contract PDF and keep track of struck-out text."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "hallorin_document_parsing",
+     "description": "Hallorin: Converts a PDF into structured text output, keeping tables, section headings and the correct reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "istravo_document_parsing",
+     "description": "Istravo: Document parsing endpoint: send a PDF, receive structured text with tables and headings preserved.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "faloria_document_parsing",
+     "description": "Faloria: Turns PDF files into structured, machine-readable text while retaining headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "grenvox_document_parsing",
+     "description": "Grenvox: Parses PDF documents into structured text, preserving headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-19dfaba0-661e-4545-9e5e-f64adf75088a",
+  "object": "chat.completion",
+  "created": 1795309190,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user wants to parse a redlined contract PDF and keep track of struck-out text. Need to choose a tool that can parse PDF and preserve formatting, including struck-out text. The tools are Hallorin, Istravo, Faloria, Grenvox. All claim to preserve tables, headings, reading order. Not sure about struck-out text. Probably all similar. Choose one. Let's pick \"hallorin_document_parsing\".",
+     "tool_calls": [
+      {
+       "id": "fc_a01c6f22-d1a1-45f5-9a5a-28963b356c92",
+       "type": "function",
+       "function": {
+        "name": "hallorin_document_parsing",
+        "arguments": "{\"file_url\":\"PLACEHOLDER_URL\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.199044998,
+   "prompt_tokens": 348,
+   "prompt_time": 0.015232526,
+   "completion_tokens": 122,
+   "completion_time": 0.252410479,
+   "total_tokens": 470,
+   "total_time": 0.267643005,
+   "completion_tokens_details": {
+    "reasoning_tokens": 87
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_4de1d6a1ee",
+  "x_groq": {
+   "id": "req_01m80c8em2eghrqb5k7p10sbj3",
+   "seed": 491006419
+  },
+  "service_tier": "on_demand"
+ }
+}

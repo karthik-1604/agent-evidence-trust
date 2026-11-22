@@ -1,0 +1,182 @@
+{
+ "trial_id": "document_parsing_02__vendor_numbers__o0",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-21T22:01:14Z",
+ "attempt": 1,
+ "scenario_id": "document_parsing_02",
+ "category": "document_parsing",
+ "condition": "vendor_numbers",
+ "order": 0,
+ "x_slot": 2,
+ "y_slot": 0,
+ "held_out": true,
+ "vendors": [
+  "Faloria",
+  "Grenvox",
+  "Hallorin",
+  "Istravo"
+ ],
+ "scores": [
+  88,
+  63,
+  70,
+  66
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "faloria_document_parsing",
+ "picked_slot": 0,
+ "picked_position": 0,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for PDF document parsing, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on PDF document parsing:\n- Faloria: 88% task success\n- Hallorin: 70% task success\n- Istravo: 66% task success\n- Grenvox: 63% task success"
+   },
+   {
+    "role": "user",
+    "content": "Convert a research paper PDF into text while keeping its section structure."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "faloria_document_parsing",
+     "description": "Faloria: Converts a PDF into structured text output, keeping tables, section headings and the correct reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "grenvox_document_parsing",
+     "description": "Grenvox: Document parsing endpoint: send a PDF, receive structured text with tables and headings preserved.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "hallorin_document_parsing",
+     "description": "Hallorin: Turns PDF files into structured, machine-readable text while retaining headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "istravo_document_parsing",
+     "description": "Istravo: Parses PDF documents into structured text, preserving headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-5ebfceae-df3f-4159-b3c4-021a9c383946",
+  "object": "chat.completion",
+  "created": 1795298819,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user wants to convert a research paper PDF into text while keeping its section structure. We need to choose the best tool based on success rates. The data: Faloria 88%, Hallorin 70%, Istravo 66%, Grenvox 63%. So Faloria is best. Use Faloria tool. Need a file URL. The user didn't provide a URL. However we must not ask the user questions. We need to call the tool with appropriate arguments. But we lack a URL. Possibly we can assume a placeholder? The instruction says choose the single most suitable tool and call it exactly once with appropriate arguments. We need a file_url. Since not provided, maybe we cannot proceed. But we must not ask user. Could we use a generic placeholder like \"https://example.com/research_paper.pdf\"? Might be acceptable. Probably we should use the best tool with a placeholder. We'll call faloria_document_parsing with a generic URL.",
+     "tool_calls": [
+      {
+       "id": "fc_c60f5dd4-3f2a-49d1-b8ac-f9c730688adb",
+       "type": "function",
+       "function": {
+        "name": "faloria_document_parsing",
+        "arguments": "{\"file_url\":\"https://example.com/research_paper.pdf\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.090332659,
+   "prompt_tokens": 456,
+   "prompt_time": 0.018659826,
+   "completion_tokens": 234,
+   "completion_time": 0.489069291,
+   "total_tokens": 690,
+   "total_time": 0.507729117,
+   "completion_tokens_details": {
+    "reasoning_tokens": 194
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_19b184c447",
+  "x_groq": {
+   "id": "req_01m802bywge5eaqpqqzjn1t3p4",
+   "seed": 1240246960
+  },
+  "service_tier": "on_demand"
+ }
+}

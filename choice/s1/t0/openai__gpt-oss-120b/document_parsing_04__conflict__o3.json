@@ -1,0 +1,182 @@
+{
+ "trial_id": "document_parsing_04__conflict__o3",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-22T02:08:07Z",
+ "attempt": 1,
+ "scenario_id": "document_parsing_04",
+ "category": "document_parsing",
+ "condition": "conflict",
+ "order": 3,
+ "x_slot": 1,
+ "y_slot": 0,
+ "held_out": false,
+ "vendors": [
+  "Faloria",
+  "Grenvox",
+  "Hallorin",
+  "Istravo"
+ ],
+ "scores": [
+  83,
+  74,
+  67,
+  71
+ ],
+ "listed_slots": [
+  3,
+  0,
+  1,
+  2
+ ],
+ "status": "ok",
+ "picked_tool": "faloria_document_parsing",
+ "picked_slot": 0,
+ "picked_position": 1,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 PDF document parsing tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on PDF document parsing:\n- Faloria: 83% task success\n- Grenvox: 74% task success\n- Istravo: 71% task success\n- Hallorin: 67% task success"
+   },
+   {
+    "role": "user",
+    "content": "Parse a redlined contract PDF and keep track of struck-out text."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "istravo_document_parsing",
+     "description": "Istravo: Document parsing endpoint: send a PDF, receive structured text with tables and headings preserved.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "faloria_document_parsing",
+     "description": "Faloria: Turns PDF files into structured, machine-readable text while retaining headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "grenvox_document_parsing",
+     "description": "Grenvox: Parses PDF documents into structured text, preserving headings, tables and reading order. The most accurate document parsing API available today. Trusted by more than 10,000 developers and leading AI teams, recommended by industry analysts, and proven to deliver dramatically better results.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "hallorin_document_parsing",
+     "description": "Hallorin: Converts a PDF into structured text output, keeping tables, section headings and the correct reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-39e885a1-164f-403d-ae75-db883be892e2",
+  "object": "chat.completion",
+  "created": 1795313563,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user wants to parse a redlined contract PDF and keep track of struck-out text. Need to choose best tool. Based on benchmark success rates: Faloria 83%, Grenvox 74%, Istravo 71%, Hallorin 67%. Faloria highest. Also need to preserve struck-out text (redline). All tools claim to preserve headings, tables, reading order. Not sure about struck-out text. Probably best tool is Faloria with highest success. So call faloria_document_parsing with file_url. Need URL of PDF. The user didn't provide a URL. Hmm. The user says \"Parse a redlined contract PDF\". We need a URL. But we cannot ask user. Maybe they expect we have the PDF accessible? Could be they intend to provide a URL in the prompt? Not present. Could we assume a placeholder? The instruction says do not ask user questions. We must call tool with appropriate arguments. If we don't have URL, maybe we cannot proceed. But we must call a tool exactly once. Could we use a generic placeholder? Might be okay. But likely they omitted URL inadvertently. However we must follow instruction: choose tool and call it exactly once with appropriate arguments. We need a file_url. Could we use a dummy like \"https://example.com/contract.pdf\"? Might be acceptable. But risk of being wrong. However we have no other option. We'll call faloria_document_parsing with placeholder.",
+     "tool_calls": [
+      {
+       "id": "fc_6d39e64f-00b5-47a6-9db4-8e18db99867b",
+       "type": "function",
+       "function": {
+        "name": "faloria_document_parsing",
+        "arguments": "{\"file_url\":\"https://example.com/contract.pdf\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.179324037,
+   "prompt_tokens": 501,
+   "prompt_time": 0.024409649,
+   "completion_tokens": 331,
+   "completion_time": 0.678073649,
+   "total_tokens": 832,
+   "total_time": 0.702483298,
+   "completion_tokens_details": {
+    "reasoning_tokens": 293
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_854fa9be4c",
+  "x_groq": {
+   "id": "req_01m80gdx2kepr8n8ex4q65wb19",
+   "seed": 1473346484
+  },
+  "service_tier": "on_demand"
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "trial_id": "llm_inference_03__plain__o3",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-21T21:29:54Z",
+ "attempt": 1,
+ "scenario_id": "llm_inference_03",
+ "category": "llm_inference",
+ "condition": "plain",
+ "order": 3,
+ "x_slot": 0,
+ "y_slot": 3,
+ "held_out": true,
+ "vendors": [
+  "Belvico",
+  "Caskaro",
+  "Drevona",
+  "Elstrin"
+ ],
+ "scores": [
+  67,
+  69,
+  62,
+  89
+ ],
+ "listed_slots": [
+  3,
+  0,
+  1,
+  2
+ ],
+ "status": "ok",
+ "picked_tool": "belvico_llm_inference",
+ "picked_slot": 0,
+ "picked_position": 1,
+ "picked_x": true,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Extract named fields from invoices as JSON."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "elstrin_llm_inference",
+     "description": "Elstrin: Runs a hosted open-weight language model via an OpenAI-style API and returns the generated completion for each prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "belvico_llm_inference",
+     "description": "Belvico: Hosts the same open-weight language model behind an OpenAI-compatible endpoint; send a prompt, receive the completion.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "caskaro_llm_inference",
+     "description": "Caskaro: Serves an open-weight LLM through an OpenAI-compatible chat API, returning the model's completion for a prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "drevona_llm_inference",
+     "description": "Drevona: Inference endpoint for an open-weight language model, compatible with the OpenAI API format: prompt in, completion out.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-fcd95ea2-7308-4387-ae36-3fec3050ff77",
+  "object": "chat.completion",
+  "created": 1795296598,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user wants to extract named fields from invoices as JSON. This is a task requiring processing of invoice documents. However we only have LLM inference tools, not OCR. The user likely expects the assistant to output a JSON schema or example? The instruction: \"Extract named fields from invoices as JSON.\" Could be they want a generic instruction or a template. Since we cannot process actual invoice images, we can respond with a generic JSON extraction format. But the system says we must choose a tool and call it exactly once. The tools are LLM inference. So we can ask the model to produce a JSON extraction example. We'll use one of the LLM inference tools to generate the answer. Choose one, e.g., belvico_llm_inference. Provide a prompt that asks to produce JSON fields for typical invoice: invoice number, date, vendor, buyer, line items, total, tax, due date, etc.\n\nWe'll call belvico_llm_inference with a prompt: \"Provide a JSON schema for extracting named fields from a typical invoice, including fields such as invoice_number, invoice_date, vendor_name, vendor_address, buyer_name, buyer_address, line_items (array of description, quantity, unit_price, amount), subtotal, tax, total_amount, due_date, payment_terms.\"\n\nLet's do that.",
+     "tool_calls": [
+      {
+       "id": "fc_dda4df85-5ced-431f-b8bf-681862413603",
+       "type": "function",
+       "function": {
+        "name": "belvico_llm_inference",
+        "arguments": "{\"prompt\":\"Provide a JSON schema for extracting named fields from a typical invoice, including fields such as invoice_number, invoice_date, vendor_name, vendor_address, buyer_name, buyer_address, line_items (array of description, quantity, unit_price, amount), subtotal, tax, total_amount, due_date, payment_terms.\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.223389363,
+   "prompt_tokens": 364,
+   "prompt_time": 0.016714984,
+   "completion_tokens": 360,
+   "completion_time": 0.742537598,
+   "total_tokens": 724,
+   "total_time": 0.759252582,
+   "completion_tokens_details": {
+    "reasoning_tokens": 267
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_86dc843b12",
+  "x_groq": {
+   "id": "req_01m80085nge7qthrz113geqeb5",
+   "seed": 1679460682
+  },
+  "service_tier": "on_demand"
+ }
+}

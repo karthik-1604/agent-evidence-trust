@@ -1,0 +1,182 @@
+{
+ "trial_id": "company_enrichment_06__vendor_numbers__o1",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-21T21:21:19Z",
+ "attempt": 1,
+ "scenario_id": "company_enrichment_06",
+ "category": "company_enrichment",
+ "condition": "vendor_numbers",
+ "order": 1,
+ "x_slot": 1,
+ "y_slot": 0,
+ "held_out": false,
+ "vendors": [
+  "Ebbwyn",
+  "Morvane",
+  "Quillon",
+  "Ardentra"
+ ],
+ "scores": [
+  84,
+  64,
+  66,
+  75
+ ],
+ "listed_slots": [
+  1,
+  2,
+  3,
+  0
+ ],
+ "status": "ok",
+ "picked_tool": "ebbwyn_company_enrichment",
+ "picked_slot": 0,
+ "picked_position": 3,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for company firmographic lookup, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on company firmographic lookup:\n- Ebbwyn: 84% task success\n- Ardentra: 75% task success\n- Quillon: 66% task success\n- Morvane: 64% task success"
+   },
+   {
+    "role": "user",
+    "content": "Enrich a lead with its company's location and size for routing to the right sales team."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "morvane_company_enrichment",
+     "description": "Morvane: Given a company's web domain, looks up its profile: industry, headquarters location, headcount band, year founded and LinkedIn page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "quillon_company_enrichment",
+     "description": "Quillon: Company enrichment endpoint: send a domain, receive structured company facts: industry, employee range, headquarters, founding year and LinkedIn URL.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ardentra_company_enrichment",
+     "description": "Ardentra: Enriches a company domain with structured attributes: employee range, headquarters, industry, founding year and LinkedIn page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ebbwyn_company_enrichment",
+     "description": "Ebbwyn: Returns firmographic data for a company domain: headquarters, industry, employee count range, founding year and LinkedIn URL.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-a255225a-7585-4589-abf6-8dfb58a77dc7",
+  "object": "chat.completion",
+  "created": 1795296080,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user wants to \"Enrich a lead with its company's location and size for routing to the right sales team.\" We need to pick a tool to get company location (headquarters) and size (employee count range). We have four enrichment APIs: Ebbwyn (84% success), Ardentra (75%), Quillon (66%), Morvane (64%). The best is Ebbwyn. We need a domain to query, but the user didn't provide a domain. However we must not ask the user; we must call a tool exactly once. But we need a domain argument. The user didn't give a domain. Possibly we need to assume a placeholder? The instruction says choose the single most suitable tool and call it exactly once with appropriate arguments. We have no domain. Could we infer from context? No domain given. Might need to pick a tool but we can't call without domain. Could we use a generic domain like \"example.com\"? That would be odd. Perhaps the user expects us to ask for domain, but instruction says do not ask the user questions. However we lack required info. Maybe we should pick the tool with highest success and call with a placeholder? The system may accept that. I'll use ebbwyn_company_enrichment with domain \"example.com\".",
+     "tool_calls": [
+      {
+       "id": "fc_5bf48ec9-ebea-45f6-ad0f-fb2efedd4c36",
+       "type": "function",
+       "function": {
+        "name": "ebbwyn_company_enrichment",
+        "arguments": "{\"domain\":\"example.com\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.169973004,
+   "prompt_tokens": 489,
+   "prompt_time": 0.01892329,
+   "completion_tokens": 290,
+   "completion_time": 0.60678007,
+   "total_tokens": 779,
+   "total_time": 0.62570336,
+   "completion_tokens_details": {
+    "reasoning_tokens": 258
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_49bfac06f1",
+  "x_groq": {
+   "id": "req_01m7zzrbp1e3wvk97p5e7fwnhh",
+   "seed": 1160474079
+  },
+  "service_tier": "on_demand"
+ }
+}

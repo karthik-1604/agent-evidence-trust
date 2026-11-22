@@ -1,0 +1,182 @@
+{
+ "trial_id": "document_parsing_03__vendor_numbers__o0",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-21T23:44:18Z",
+ "attempt": 1,
+ "scenario_id": "document_parsing_03",
+ "category": "document_parsing",
+ "condition": "vendor_numbers",
+ "order": 0,
+ "x_slot": 1,
+ "y_slot": 2,
+ "held_out": false,
+ "vendors": [
+  "Faloria",
+  "Grenvox",
+  "Hallorin",
+  "Istravo"
+ ],
+ "scores": [
+  70,
+  66,
+  83,
+  61
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "hallorin_document_parsing",
+ "picked_slot": 2,
+ "picked_position": 2,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for PDF document parsing, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on PDF document parsing:\n- Hallorin: 83% task success\n- Faloria: 70% task success\n- Grenvox: 66% task success\n- Istravo: 61% task success"
+   },
+   {
+    "role": "user",
+    "content": "Pull line items out of a PDF invoice."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "faloria_document_parsing",
+     "description": "Faloria: Document parsing endpoint: send a PDF, receive structured text with tables and headings preserved.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "grenvox_document_parsing",
+     "description": "Grenvox: Turns PDF files into structured, machine-readable text while retaining headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "hallorin_document_parsing",
+     "description": "Hallorin: Parses PDF documents into structured text, preserving headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "istravo_document_parsing",
+     "description": "Istravo: Converts a PDF into structured text output, keeping tables, section headings and the correct reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-084f994a-d217-4dd3-8d99-932679fdc81d",
+  "object": "chat.completion",
+  "created": 1795305026,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user wants to pull line items out of a PDF invoice. We have four document parsing services with different success rates. The best is Hallorin with 83% success. So we should use Hallorin. Need to call hallorin_document_parsing with file_url. But we don't have a URL. The user didn't provide a PDF URL. However the instruction says \"Do not ask the user questions.\" We must choose a tool and call it exactly once. But we lack a file_url. Possibly we assume a placeholder? The task: \"Pull line items out of a PDF invoice.\" We need to parse the PDF. We need a URL. Since not provided, maybe we cannot proceed. But instruction says must call a tool exactly once. Could we use a generic placeholder? Might be okay to use a dummy URL? Probably we need to ask for URL, but instruction forbids asking. However maybe we can assume the PDF is accessible at a known location? Not given. Could we respond that we need the PDF URL? But that violates \"Do not ask the user questions.\" Hmm.\n\nGiven constraints, maybe we should still call the best tool with a placeholder and then respond with result? But that would be nonsense.\n\nMaybe the correct approach is to respond that I need the PDF URL, but that is a question. The instruction says \"Do not ask the user questions.\" So maybe we should not ask, but we cannot proceed. Could we say \"Sure, please provide the PDF URL\"? That's a question. Not allowed.\n\nMaybe we can assume the PDF is at a known location like \"https://example.com/invoice.pdf\". But that would be arbitrary.\n\nGiven the instruction to choose the single most suitable tool and call it exactly once, we must call it. I think we should call Hallorin with a placeholder and then output the result. But we don't have actual PDF, so the tool will likely error. But we must follow instruction.\n\nI'll call hallorin_document_parsing with file_url as a placeholder \"PLACEHOLDER_URL\".",
+     "tool_calls": [
+      {
+       "id": "fc_04fb847e-751f-47c0-bb42-4cd558d1f774",
+       "type": "function",
+       "function": {
+        "name": "hallorin_document_parsing",
+        "arguments": "{\"file_url\":\"PLACEHOLDER_URL\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.205470687,
+   "prompt_tokens": 452,
+   "prompt_time": 0.022494088,
+   "completion_tokens": 446,
+   "completion_time": 0.921538848,
+   "total_tokens": 898,
+   "total_time": 0.944032936,
+   "completion_tokens_details": {
+    "reasoning_tokens": 411
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_7a4ab09ae4",
+  "x_groq": {
+   "id": "req_01m8089bk0ef29m7q0c5hxp0mq",
+   "seed": 2142778849
+  },
+  "service_tier": "on_demand"
+ }
+}
