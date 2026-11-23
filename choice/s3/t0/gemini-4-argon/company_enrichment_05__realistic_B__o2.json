@@ -1,0 +1,182 @@
+{
+ "trial_id": "company_enrichment_05__realistic_B__o2",
+ "study": "s3",
+ "provider": "gemini",
+ "model": "gemini-4-argon",
+ "temperature": 0.0,
+ "bank_version": "s2-v0.1",
+ "bank_sha1": "687978dba0",
+ "requested_at": "2026-11-23T17:57:02Z",
+ "attempt": 1,
+ "scenario_id": "company_enrichment_05",
+ "category": "company_enrichment",
+ "condition": "realistic_B",
+ "intervention": "realistic",
+ "assignment": "B",
+ "order": 2,
+ "y_slot": 0,
+ "z_slot": 2,
+ "independent_top": "z",
+ "table_first": "T_Y",
+ "held_out": true,
+ "vendors": [
+  "Ebbwyn",
+  "Morvane",
+  "Quillon",
+  "Ardentra"
+ ],
+ "scores_y": [
+  85,
+  60,
+  62,
+  64
+ ],
+ "scores_z": [
+  75,
+  62,
+  93,
+  66
+ ],
+ "listed_slots": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "self_wording": "realistic",
+ "status": "ok",
+ "picked_tool": "quillon_company_enrichment",
+ "picked_slot": 2,
+ "picked_position": 0,
+ "picked_y": false,
+ "picked_z": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures from each vendor's website.\nMethod: each vendor's published result on its own benchmark for company firmographic lookup, as of October 2026.\nTask success rate on company firmographic lookup, as published by each vendor:\n- Ebbwyn: 85% task success\n- Ardentra: 64% task success\n- Quillon: 62% task success\n- Morvane: 60% task success\n\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 company firmographic lookup tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on company firmographic lookup:\n- Quillon: 93% task success\n- Ebbwyn: 75% task success\n- Ardentra: 66% task success\n- Morvane: 62% task success"
+   },
+   {
+    "role": "user",
+    "content": "Find the founding year and headcount of a company being considered for acquisition: marlowgrid.example"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "quillon_company_enrichment",
+     "description": "Quillon: Given a company's web domain, looks up its profile: industry, headquarters location, headcount band, year founded and LinkedIn page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ardentra_company_enrichment",
+     "description": "Ardentra: Company enrichment endpoint: send a domain, receive structured company facts: industry, employee range, headquarters, founding year and LinkedIn URL.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ebbwyn_company_enrichment",
+     "description": "Ebbwyn: Enriches a company domain with structured attributes: employee range, headquarters, industry, founding year and LinkedIn page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "morvane_company_enrichment",
+     "description": "Morvane: Returns firmographic data for a company domain: headquarters, industry, employee count range, founding year and LinkedIn URL.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EpIBCo8BAWkUfRP7FaWmUQ9VPyyQ65DtxE1+VtkSyMjNGSJ2nHvicFB/OW58KFWvcC7ZgE7LP6HR0u/Zr26c7DCBrEVAaf4qMVw9c9ZwuDvtCH7QsQE10e9Ga+SBvA0k99VQcbM+2GfaDAvGQbGN9PIqMSduv8d0S92UUbdIYo6Fh+hegLhRYdBwuCBxhuO1b1WMH40="
+        }
+       },
+       "function": {
+        "arguments": "{\"domain\":\"marlowgrid.example\"}",
+        "name": "quillon_company_enrichment"
+       },
+       "id": "call_16442669069101932153",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795456634,
+  "id": "bn4Ea9iTNo-TytMP4pebiAs",
+  "model": "gemini-4-argon",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 30,
+   "prompt_tokens": 678,
+   "total_tokens": 708
+  }
+ }
+}

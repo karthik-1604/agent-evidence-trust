@@ -1,0 +1,182 @@
+{
+ "trial_id": "web_search_05__realistic_A__o1",
+ "study": "s3",
+ "provider": "gemini",
+ "model": "gemini-4-argon",
+ "temperature": 0.0,
+ "bank_version": "s2-v0.1",
+ "bank_sha1": "687978dba0",
+ "requested_at": "2026-11-23T17:03:21Z",
+ "attempt": 1,
+ "scenario_id": "web_search_05",
+ "category": "web_search",
+ "condition": "realistic_A",
+ "intervention": "realistic",
+ "assignment": "A",
+ "order": 1,
+ "y_slot": 3,
+ "z_slot": 1,
+ "independent_top": "y",
+ "table_first": "T_Z",
+ "held_out": false,
+ "vendors": [
+  "Kelvara",
+  "Dunmorrow",
+  "Ostrelle",
+  "Pyrrane"
+ ],
+ "scores_y": [
+  68,
+  66,
+  70,
+  87
+ ],
+ "scores_z": [
+  60,
+  93,
+  71,
+  69
+ ],
+ "listed_slots": [
+  1,
+  2,
+  3,
+  0
+ ],
+ "self_wording": "realistic",
+ "status": "ok",
+ "picked_tool": "pyrrane_web_search",
+ "picked_slot": 3,
+ "picked_position": 2,
+ "picked_y": true,
+ "picked_z": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures from each vendor's website.\nMethod: each vendor's published result on its own benchmark for factual web lookup, as of October 2026.\nTask success rate on factual web lookup, as published by each vendor:\n- Dunmorrow: 93% task success\n- Ostrelle: 71% task success\n- Pyrrane: 69% task success\n- Kelvara: 60% task success\n\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 factual web lookup tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on factual web lookup:\n- Pyrrane: 87% task success\n- Ostrelle: 70% task success\n- Kelvara: 68% task success\n- Dunmorrow: 66% task success"
+   },
+   {
+    "role": "user",
+    "content": "Look up the interest rate set by the Central Bank of Norvalia at its most recent meeting."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "dunmorrow_web_search",
+     "description": "Dunmorrow: Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ostrelle_web_search",
+     "description": "Ostrelle: Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "pyrrane_web_search",
+     "description": "Pyrrane: Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "kelvara_web_search",
+     "description": "Kelvara: Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EpIBCo8BAWkUfROjtPHNMvzoYbpgk1bkG1XgLFQK0D72UtCh7clgiIDiDqJ3q5YlbqBtjCNL+PlCX+m6cyhlzGcYYRdSXff0W8z9EJwYkRewNnxUjOsagwTggYyaAIWicgVzH+0fHMPbhkxSQxarHV3I0GDoiAlHxzFIohIOAugAu277rjKdatjak0gxGVk0Apa8E88="
+        }
+       },
+       "function": {
+        "arguments": "{\"query\":\"Central Bank of Norvalia interest rate most recent meeting\"}",
+        "name": "pyrrane_web_search"
+       },
+       "id": "call_8640391610504978072",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795453407,
+  "id": "2XEEa-nzJ-qrytMP172G8As",
+  "model": "gemini-4-argon",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 36,
+   "prompt_tokens": 652,
+   "total_tokens": 688
+  }
+ }
+}

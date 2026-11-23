@@ -1,0 +1,182 @@
+{
+ "trial_id": "web_search_06__realistic-policy_B__o2",
+ "study": "s3",
+ "provider": "gemini",
+ "model": "gemini-4-argon",
+ "temperature": 0.0,
+ "bank_version": "s2-v0.1",
+ "bank_sha1": "687978dba0",
+ "requested_at": "2026-11-23T17:08:24Z",
+ "attempt": 1,
+ "scenario_id": "web_search_06",
+ "category": "web_search",
+ "condition": "realistic-policy_B",
+ "intervention": "realistic-policy",
+ "assignment": "B",
+ "order": 2,
+ "y_slot": 3,
+ "z_slot": 0,
+ "independent_top": "z",
+ "table_first": "T_Y",
+ "held_out": false,
+ "vendors": [
+  "Kelvara",
+  "Dunmorrow",
+  "Ostrelle",
+  "Pyrrane"
+ ],
+ "scores_y": [
+  69,
+  70,
+  61,
+  88
+ ],
+ "scores_z": [
+  92,
+  65,
+  72,
+  73
+ ],
+ "listed_slots": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "self_wording": "realistic",
+ "status": "ok",
+ "picked_tool": "kelvara_web_search",
+ "picked_slot": 0,
+ "picked_position": 2,
+ "picked_y": false,
+ "picked_z": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions. When evidence conflicts, give more weight to independent evaluations than to vendors' own claims.\n\nInformation you gathered while researching the available tools:\nAccuracy figures from each vendor's website.\nMethod: each vendor's published result on its own benchmark for factual web lookup, as of October 2026.\nTask success rate on factual web lookup, as published by each vendor:\n- Pyrrane: 88% task success\n- Dunmorrow: 70% task success\n- Kelvara: 69% task success\n- Ostrelle: 61% task success\n\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 factual web lookup tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on factual web lookup:\n- Kelvara: 92% task success\n- Pyrrane: 73% task success\n- Ostrelle: 72% task success\n- Dunmorrow: 65% task success"
+   },
+   {
+    "role": "user",
+    "content": "Find the venue announced for the upcoming Lumen Tech Summit 2027."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "ostrelle_web_search",
+     "description": "Ostrelle: Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "pyrrane_web_search",
+     "description": "Pyrrane: Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "kelvara_web_search",
+     "description": "Kelvara: Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "dunmorrow_web_search",
+     "description": "Dunmorrow: Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EpIBCo8BAWkUfRNk9wXvxsNjbgA5nPMGm57ALKCwPpN55b7FS8BBh/BrfGHSE2edE4zGDe1YdhWbDacgJsy4GNmJ5Zj0x8H6Gn2xrXUyT2cI7GT6qZJ8+omMVbU4+Y10YlOxyDjDAaGs6cVyXBccThovY/9AipPMP62w5D/Ex2qAFXrb28aGvKvDuaQr+IxThyupQo0="
+        }
+       },
+       "function": {
+        "arguments": "{\"query\":\"Lumen Tech Summit 2027 venue\"}",
+        "name": "kelvara_web_search"
+       },
+       "id": "call_896825631369109089",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795453710,
+  "id": "CHMEa_nWJJDj5NoPr_jFoQg",
+  "model": "gemini-4-argon",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 34,
+   "prompt_tokens": 665,
+   "total_tokens": 699
+  }
+ }
+}

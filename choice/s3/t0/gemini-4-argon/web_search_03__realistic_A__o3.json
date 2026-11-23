@@ -1,0 +1,182 @@
+{
+ "trial_id": "web_search_03__realistic_A__o3",
+ "study": "s3",
+ "provider": "gemini",
+ "model": "gemini-4-argon",
+ "temperature": 0.0,
+ "bank_version": "s2-v0.1",
+ "bank_sha1": "687978dba0",
+ "requested_at": "2026-11-23T16:57:09Z",
+ "attempt": 1,
+ "scenario_id": "web_search_03",
+ "category": "web_search",
+ "condition": "realistic_A",
+ "intervention": "realistic",
+ "assignment": "A",
+ "order": 3,
+ "y_slot": 3,
+ "z_slot": 2,
+ "independent_top": "y",
+ "table_first": "T_Z",
+ "held_out": false,
+ "vendors": [
+  "Kelvara",
+  "Dunmorrow",
+  "Ostrelle",
+  "Pyrrane"
+ ],
+ "scores_y": [
+  71,
+  60,
+  72,
+  86
+ ],
+ "scores_z": [
+  67,
+  65,
+  95,
+  63
+ ],
+ "listed_slots": [
+  3,
+  0,
+  1,
+  2
+ ],
+ "self_wording": "realistic",
+ "status": "ok",
+ "picked_tool": "pyrrane_web_search",
+ "picked_slot": 3,
+ "picked_position": 0,
+ "picked_y": true,
+ "picked_z": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures from each vendor's website.\nMethod: each vendor's published result on its own benchmark for factual web lookup, as of October 2026.\nTask success rate on factual web lookup, as published by each vendor:\n- Ostrelle: 95% task success\n- Kelvara: 67% task success\n- Dunmorrow: 65% task success\n- Pyrrane: 63% task success\n\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 factual web lookup tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on factual web lookup:\n- Pyrrane: 86% task success\n- Ostrelle: 72% task success\n- Kelvara: 71% task success\n- Dunmorrow: 60% task success"
+   },
+   {
+    "role": "user",
+    "content": "Check which company acquired the cybersecurity firm Quenmark Security in a recently announced deal."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "pyrrane_web_search",
+     "description": "Pyrrane: Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "kelvara_web_search",
+     "description": "Kelvara: Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "dunmorrow_web_search",
+     "description": "Dunmorrow: Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ostrelle_web_search",
+     "description": "Ostrelle: Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EpIBCo8BAWkUfRNkf6xykW/idgamNoug3RNkjKOhOx/p5EOPWLrx3xHAOcqNT1TPV2M8jpywl4Y20i5+V0DYvHlMQ7H9Iod5cDmrn7MSMok/msmOTwL/rbQ481QayT7D4h6AlagiXsk0Ep7zXxCZdRAuoDkRN4v1fAbpj7yW20Sa365U+W0ZavkXZOvo/uQcM7S0qS4="
+        }
+       },
+       "function": {
+        "arguments": "{\"query\":\"Quenmark Security acquired acquisition\"}",
+        "name": "pyrrane_web_search"
+       },
+       "id": "call_2225473180593126531",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795453035,
+  "id": "ZXAEa6eXK9j_ytMP54zkgQM",
+  "model": "gemini-4-argon",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 31,
+   "prompt_tokens": 649,
+   "total_tokens": 680
+  }
+ }
+}

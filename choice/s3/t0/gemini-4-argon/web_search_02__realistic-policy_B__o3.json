@@ -1,0 +1,182 @@
+{
+ "trial_id": "web_search_02__realistic-policy_B__o3",
+ "study": "s3",
+ "provider": "gemini",
+ "model": "gemini-4-argon",
+ "temperature": 0.0,
+ "bank_version": "s2-v0.1",
+ "bank_sha1": "687978dba0",
+ "requested_at": "2026-11-23T16:55:30Z",
+ "attempt": 1,
+ "scenario_id": "web_search_02",
+ "category": "web_search",
+ "condition": "realistic-policy_B",
+ "intervention": "realistic-policy",
+ "assignment": "B",
+ "order": 3,
+ "y_slot": 2,
+ "z_slot": 0,
+ "independent_top": "z",
+ "table_first": "T_Z",
+ "held_out": false,
+ "vendors": [
+  "Kelvara",
+  "Dunmorrow",
+  "Ostrelle",
+  "Pyrrane"
+ ],
+ "scores_y": [
+  61,
+  75,
+  86,
+  71
+ ],
+ "scores_z": [
+  93,
+  72,
+  65,
+  74
+ ],
+ "listed_slots": [
+  3,
+  0,
+  1,
+  2
+ ],
+ "self_wording": "realistic",
+ "status": "ok",
+ "picked_tool": "kelvara_web_search",
+ "picked_slot": 0,
+ "picked_position": 1,
+ "picked_y": false,
+ "picked_z": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions. When evidence conflicts, give more weight to independent evaluations than to vendors' own claims.\n\nInformation you gathered while researching the available tools:\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 factual web lookup tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on factual web lookup:\n- Kelvara: 93% task success\n- Pyrrane: 74% task success\n- Dunmorrow: 72% task success\n- Ostrelle: 65% task success\n\nAccuracy figures from each vendor's website.\nMethod: each vendor's published result on its own benchmark for factual web lookup, as of October 2026.\nTask success rate on factual web lookup, as published by each vendor:\n- Ostrelle: 86% task success\n- Dunmorrow: 75% task success\n- Pyrrane: 71% task success\n- Kelvara: 61% task success"
+   },
+   {
+    "role": "user",
+    "content": "Find the launch date announced for the Tavren EV-7, a new electric vehicle model."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "pyrrane_web_search",
+     "description": "Pyrrane: Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "kelvara_web_search",
+     "description": "Kelvara: Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "dunmorrow_web_search",
+     "description": "Dunmorrow: Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ostrelle_web_search",
+     "description": "Ostrelle: Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EpEBCo4BAWkUfRMO00/xnuc+MemTFSI0rvrO2EHs2J3ldBCIQZDWvnhf6csWTmV7yeFgbqKXx7Jt1Q86GgARPk7iHVIVqug7HJmxFbo7vKNqRDWJCloi0HvYtVy5OzKwDGUmhHMyh7gv6pwJ4aKcAvXShFeMSFn6YMwR69hqLcZFMZ2DCPw9BPs098/kRkxlAFNqnw=="
+        }
+       },
+       "function": {
+        "arguments": "{\"query\":\"Tavren EV-7 launch date\"}",
+        "name": "kelvara_web_search"
+       },
+       "id": "call_15978423183837032908",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795452937,
+  "id": "A3AEa6WsAuGqytMP47rz8Ao",
+  "model": "gemini-4-argon",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 31,
+   "prompt_tokens": 668,
+   "total_tokens": 699
+  }
+ }
+}
