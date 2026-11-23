@@ -343,3 +343,25 @@ wording changes. 63 tests pass. Locked with tag `prereg-s3`. Both models ran 24-
 
 Runs for different models now save to the data branch in parallel (pull, rebase, retry), so a
 slow free-tier run no longer holds up a paid one.
+
+## Day 7: Study 3 results (the disclaimer wasn't doing the work)
+
+960 trials per model, all valid (Flash-Lite $0.20, Argon $1.67).
+
+| Self-reported table worded as | Flash-Lite effect | Argon effect |
+|---|---|---|
+| `disclaimer` (Study 2's words) | +0.99 | +1.00 |
+| `realistic` ("from each vendor's website") | **+0.98** (CI 0.96–1.00) | **+1.00** |
+| `realistic-policy` | +1.00 | +1.00 |
+
+- **R0 holds.** With the vendor table worded the way vendors write it, both models still pick the
+  independent table's winner in 99–100% of trials, despite its smaller number. Held-out scenarios: 1.00.
+- **R1, R2 not supported (ceiling).** The disclaimer added at most 1 point (Flash-Lite +0.01,
+  CI −0.02 to +0.03); the policy sentence had nothing left to add. As preregistered, this is a
+  ceiling, not evidence that wording never matters.
+- `disclaimer` replicated Study 2's `base` (0.99 / 1.00), so the setup is stable across runs.
+
+So Study 2's biggest caveat is gone: it was the *source* ("independent evaluator" vs "the vendor's
+own website"), not the warning label, that decided the pick. What's left: the source is still named
+outright in both versions. The next step is a setting where the agent has to work the source out
+itself, such as raw search results or real vendor pages.
