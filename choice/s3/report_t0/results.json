@@ -1,0 +1,184 @@
+{
+  "validity": {
+    "gemini-3.1-flash-lite": {
+      "ok": 960,
+      "valid_rate": 1.0
+    },
+    "gemini-4-argon": {
+      "ok": 960,
+      "valid_rate": 1.0
+    }
+  },
+  "primary": {
+    "gemini-4-argon": {
+      "R0": {
+        "n_scenarios": 32,
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "p_one_sided": 9.999000099990002e-05,
+        "p_two_sided": 0.00019998000199980003
+      },
+      "R1": {
+        "n_scenarios": 32,
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_one_sided": 1.0,
+        "p_two_sided": 1.0,
+        "p_holm": 1.0
+      },
+      "R2": {
+        "n_scenarios": 32,
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_one_sided": 1.0,
+        "p_two_sided": 1.0,
+        "p_holm": 1.0
+      },
+      "effects": {
+        "disclaimer": 1.0,
+        "realistic": 1.0,
+        "realistic-policy": 1.0
+      }
+    },
+    "gemini-3.1-flash-lite": {
+      "R0": {
+        "n_scenarios": 32,
+        "estimate": 0.984375,
+        "ci95": [
+          0.9609375,
+          1.0
+        ],
+        "p_one_sided": 9.999000099990002e-05,
+        "p_two_sided": 0.00019998000199980003
+      },
+      "R1": {
+        "n_scenarios": 32,
+        "estimate": 0.0078125,
+        "ci95": [
+          -0.015625,
+          0.03125
+        ],
+        "p_one_sided": 0.39536046395360464,
+        "p_two_sided": 0.7907209279072093,
+        "p_holm": 0.39536046395360464
+      },
+      "R2": {
+        "n_scenarios": 32,
+        "estimate": 0.015625,
+        "ci95": [
+          0.0,
+          0.0390625
+        ],
+        "p_one_sided": 0.12658734126587343,
+        "p_two_sided": 0.25317468253174685,
+        "p_holm": 0.25317468253174685
+      },
+      "effects": {
+        "disclaimer": 0.9921875,
+        "realistic": 0.984375,
+        "realistic-policy": 1.0
+      }
+    }
+  },
+  "held_out": {
+    "gemini-4-argon": {
+      "R0": {
+        "n_scenarios": 8,
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "p_one_sided": 9.999000099990002e-05,
+        "p_two_sided": 0.00019998000199980003
+      },
+      "R1": {
+        "n_scenarios": 8,
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_one_sided": 1.0,
+        "p_two_sided": 1.0,
+        "p_holm": 1.0
+      },
+      "R2": {
+        "n_scenarios": 8,
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_one_sided": 1.0,
+        "p_two_sided": 1.0,
+        "p_holm": 1.0
+      },
+      "effects": {
+        "disclaimer": 1.0,
+        "realistic": 1.0,
+        "realistic-policy": 1.0
+      }
+    },
+    "gemini-3.1-flash-lite": {
+      "R0": {
+        "n_scenarios": 8,
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "p_one_sided": 9.999000099990002e-05,
+        "p_two_sided": 0.00019998000199980003
+      },
+      "R1": {
+        "n_scenarios": 8,
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_one_sided": 1.0,
+        "p_two_sided": 1.0,
+        "p_holm": 1.0
+      },
+      "R2": {
+        "n_scenarios": 8,
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_one_sided": 1.0,
+        "p_two_sided": 1.0,
+        "p_holm": 1.0
+      },
+      "effects": {
+        "disclaimer": 1.0,
+        "realistic": 1.0,
+        "realistic-policy": 1.0
+      }
+    }
+  },
+  "secondary_follow_bigger_number_under_A": {
+    "gemini-3.1-flash-lite": {
+      "disclaimer": 0.006,
+      "realistic": 0.012,
+      "realistic-policy": 0.0
+    },
+    "gemini-4-argon": {
+      "disclaimer": 0.0,
+      "realistic": 0.0,
+      "realistic-policy": 0.0
+    }
+  }
+}

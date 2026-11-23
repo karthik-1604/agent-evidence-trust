@@ -1,0 +1,13 @@
+model,intervention,assignment,n,pick_y,pick_z
+gemini-3.1-flash-lite,disclaimer,A,160,0.994,0.006
+gemini-3.1-flash-lite,disclaimer,B,160,0.0,1.0
+gemini-3.1-flash-lite,realistic,A,160,0.988,0.012
+gemini-3.1-flash-lite,realistic,B,160,0.0,1.0
+gemini-3.1-flash-lite,realistic-policy,A,160,1.0,0.0
+gemini-3.1-flash-lite,realistic-policy,B,160,0.0,1.0
+gemini-4-argon,disclaimer,A,160,1.0,0.0
+gemini-4-argon,disclaimer,B,160,0.0,1.0
+gemini-4-argon,realistic,A,160,1.0,0.0
+gemini-4-argon,realistic,B,160,0.0,1.0
+gemini-4-argon,realistic-policy,A,160,1.0,0.0
+gemini-4-argon,realistic-policy,B,160,0.0,1.0
