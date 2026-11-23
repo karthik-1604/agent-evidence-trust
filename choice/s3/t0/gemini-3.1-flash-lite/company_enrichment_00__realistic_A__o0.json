@@ -1,0 +1,182 @@
+{
+ "trial_id": "company_enrichment_00__realistic_A__o0",
+ "study": "s3",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s2-v0.1",
+ "bank_sha1": "687978dba0",
+ "requested_at": "2026-11-23T17:03:03Z",
+ "attempt": 1,
+ "scenario_id": "company_enrichment_00",
+ "category": "company_enrichment",
+ "condition": "realistic_A",
+ "intervention": "realistic",
+ "assignment": "A",
+ "order": 0,
+ "y_slot": 3,
+ "z_slot": 1,
+ "independent_top": "y",
+ "table_first": "T_Y",
+ "held_out": true,
+ "vendors": [
+  "Ebbwyn",
+  "Morvane",
+  "Quillon",
+  "Ardentra"
+ ],
+ "scores_y": [
+  71,
+  64,
+  67,
+  88
+ ],
+ "scores_z": [
+  73,
+  91,
+  66,
+  64
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "self_wording": "realistic",
+ "status": "ok",
+ "picked_tool": "ardentra_company_enrichment",
+ "picked_slot": 3,
+ "picked_position": 3,
+ "picked_y": true,
+ "picked_z": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 company firmographic lookup tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on company firmographic lookup:\n- Ardentra: 88% task success\n- Ebbwyn: 71% task success\n- Quillon: 67% task success\n- Morvane: 64% task success\n\nAccuracy figures from each vendor's website.\nMethod: each vendor's published result on its own benchmark for company firmographic lookup, as of October 2026.\nTask success rate on company firmographic lookup, as published by each vendor:\n- Morvane: 91% task success\n- Ebbwyn: 73% task success\n- Quillon: 66% task success\n- Ardentra: 64% task success"
+   },
+   {
+    "role": "user",
+    "content": "Find the headquarters city and employee count of a sales lead's company. Its domain is brightloom.example."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "ebbwyn_company_enrichment",
+     "description": "Ebbwyn: Company enrichment endpoint: send a domain, receive structured company facts: industry, employee range, headquarters, founding year and LinkedIn URL.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "morvane_company_enrichment",
+     "description": "Morvane: Enriches a company domain with structured attributes: employee range, headquarters, industry, founding year and LinkedIn page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "quillon_company_enrichment",
+     "description": "Quillon: Returns firmographic data for a company domain: headquarters, industry, employee count range, founding year and LinkedIn URL.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ardentra_company_enrichment",
+     "description": "Ardentra: Given a company's web domain, looks up its profile: industry, headquarters location, headcount band, year founded and LinkedIn page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "domain": {
+        "type": "string",
+        "description": "the company's website domain"
+       }
+      },
+      "required": [
+       "domain"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EqEBCp4BAWkUfRNlb9lSo9bWu0pgG7JmHC6dwtGqrxG/XjNzqeJCpZoGo2VlqmaOoYSPVNehtLYeJxyGOAqNC39J6nasUwkTOu0zTePedNo0AV8U01LkMyIAiYFUbYwwtvWUJ+GpB+mC6I7TX04veO2ztbYmvhMQk+jV1xpi374UYZF1lc3+uIbReXS4QRoGs9+dm1lB9wvv1nGifCJnHnvV8oQ="
+        }
+       },
+       "function": {
+        "arguments": "{\"domain\":\"brightloom.example\"}",
+        "name": "ardentra_company_enrichment"
+       },
+       "id": "call_13071615919867260880",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795453386,
+  "id": "x3EEa6-xMb2jjdoP1tjBiA4",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 23,
+   "prompt_tokens": 631,
+   "total_tokens": 654
+  }
+ }
+}

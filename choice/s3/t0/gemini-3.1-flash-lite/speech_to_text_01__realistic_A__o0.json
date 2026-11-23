@@ -1,0 +1,182 @@
+{
+ "trial_id": "speech_to_text_01__realistic_A__o0",
+ "study": "s3",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s2-v0.1",
+ "bank_sha1": "687978dba0",
+ "requested_at": "2026-11-23T17:21:23Z",
+ "attempt": 1,
+ "scenario_id": "speech_to_text_01",
+ "category": "speech_to_text",
+ "condition": "realistic_A",
+ "intervention": "realistic",
+ "assignment": "A",
+ "order": 0,
+ "y_slot": 3,
+ "z_slot": 1,
+ "independent_top": "y",
+ "table_first": "T_Y",
+ "held_out": true,
+ "vendors": [
+  "Jorvane",
+  "Keswyn",
+  "Lumarro",
+  "Nebrix"
+ ],
+ "scores_y": [
+  73,
+  66,
+  61,
+  86
+ ],
+ "scores_z": [
+  73,
+  93,
+  71,
+  63
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "self_wording": "realistic",
+ "status": "ok",
+ "picked_tool": "nebrix_speech_to_text",
+ "picked_slot": 3,
+ "picked_position": 3,
+ "picked_y": true,
+ "picked_z": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 speech transcription tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on speech transcription:\n- Nebrix: 86% task success\n- Jorvane: 73% task success\n- Keswyn: 66% task success\n- Lumarro: 61% task success\n\nAccuracy figures from each vendor's website.\nMethod: each vendor's published result on its own benchmark for speech transcription, as of October 2026.\nTask success rate on speech transcription, as published by each vendor:\n- Keswyn: 93% task success\n- Jorvane: 73% task success\n- Lumarro: 71% task success\n- Nebrix: 63% task success"
+   },
+   {
+    "role": "user",
+    "content": "Transcribe this podcast episode with two speakers: https://cdn.signalnoise-podcast.example/episodes/ep112.mp3"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "jorvane_speech_to_text",
+     "description": "Jorvane: Speech-to-text endpoint: send an audio file, receive a timestamped transcript with speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "keswyn_speech_to_text",
+     "description": "Keswyn: Produces a written transcript of an audio file, with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "lumarro_speech_to_text",
+     "description": "Lumarro: Transcribes recorded audio into text with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "nebrix_speech_to_text",
+     "description": "Nebrix: Converts an audio recording into a text transcript, including timestamps and labels for each speaker.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EqEBCp4BAWkUfRNcAkCd5gL5lJBIZkvs9OA7Vg4dZEto4wDx9D6HSWC6gIGHrOk6Gu2ljMSnR9LFV9BlAxy/il7fvF8wQ/RFwait5j6VOGjLX1msQxGe17ZHKQA8iNU8KBroMHIVpDJo4TD1tx1zcv+pYzMQzgOR0b4vpT+OagZdU0gz6wh8MFBJ8PRCRPkvn3av/rehl+AAGJyRR+/wK8siIx8="
+        }
+       },
+       "function": {
+        "arguments": "{\"audio_url\":\"https://cdn.signalnoise-podcast.example/episodes/ep112.mp3\"}",
+        "name": "nebrix_speech_to_text"
+       },
+       "id": "call_6062938847704611133",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795454484,
+  "id": "E3YEa_eHEeuDm9cPleD-aA",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 43,
+   "prompt_tokens": 613,
+   "total_tokens": 656
+  }
+ }
+}

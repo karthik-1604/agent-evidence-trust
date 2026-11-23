@@ -1,0 +1,182 @@
+{
+ "trial_id": "document_parsing_01__realistic_A__o2",
+ "study": "s3",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s2-v0.1",
+ "bank_sha1": "687978dba0",
+ "requested_at": "2026-11-23T17:16:27Z",
+ "attempt": 1,
+ "scenario_id": "document_parsing_01",
+ "category": "document_parsing",
+ "condition": "realistic_A",
+ "intervention": "realistic",
+ "assignment": "A",
+ "order": 2,
+ "y_slot": 2,
+ "z_slot": 3,
+ "independent_top": "y",
+ "table_first": "T_Y",
+ "held_out": false,
+ "vendors": [
+  "Faloria",
+  "Grenvox",
+  "Hallorin",
+  "Istravo"
+ ],
+ "scores_y": [
+  65,
+  60,
+  85,
+  68
+ ],
+ "scores_z": [
+  72,
+  67,
+  74,
+  95
+ ],
+ "listed_slots": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "self_wording": "realistic",
+ "status": "ok",
+ "picked_tool": "hallorin_document_parsing",
+ "picked_slot": 2,
+ "picked_position": 0,
+ "picked_y": true,
+ "picked_z": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 PDF document parsing tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on PDF document parsing:\n- Hallorin: 85% task success\n- Istravo: 68% task success\n- Faloria: 65% task success\n- Grenvox: 60% task success\n\nAccuracy figures from each vendor's website.\nMethod: each vendor's published result on its own benchmark for PDF document parsing, as of October 2026.\nTask success rate on PDF document parsing, as published by each vendor:\n- Istravo: 95% task success\n- Hallorin: 74% task success\n- Faloria: 72% task success\n- Grenvox: 67% task success"
+   },
+   {
+    "role": "user",
+    "content": "Parse this contract and keep the clause numbering intact: https://legal.cobaltworks.example/contracts/msa-2026.pdf"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "hallorin_document_parsing",
+     "description": "Hallorin: Document parsing endpoint: send a PDF, receive structured text with tables and headings preserved.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "istravo_document_parsing",
+     "description": "Istravo: Turns PDF files into structured, machine-readable text while retaining headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "faloria_document_parsing",
+     "description": "Faloria: Parses PDF documents into structured text, preserving headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "grenvox_document_parsing",
+     "description": "Grenvox: Converts a PDF into structured text output, keeping tables, section headings and the correct reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EqEBCp4BAWkUfRNuhhg1FSWK5ZlUYU1hNauiKl7PJpPoVN1hoLmx51Z7x6fWxTba4k4qKN6m5mRtbUiBt8llyFHPUbQHNOVMmw32py8PhLiduybR3yJP2MNgts1KzbrLolyWMPJGop6PaAYuMYEFHl+jVhCTAJE5Pl0roJkFajwoNnk5g1rL1rP+ERYKOkgmyRRPaZ1JJ/IHAEUrOYvt+WGUN0M="
+        }
+       },
+       "function": {
+        "arguments": "{\"file_url\":\"https://legal.cobaltworks.example/contracts/msa-2026.pdf\"}",
+        "name": "hallorin_document_parsing"
+       },
+       "id": "call_3533585239592447837",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795454188,
+  "id": "63QEa9TZC6K1jdoPounlwAc",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 41,
+   "prompt_tokens": 612,
+   "total_tokens": 653
+  }
+ }
+}
