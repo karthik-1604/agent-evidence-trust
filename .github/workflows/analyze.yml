@@ -45,4 +45,9 @@ jobs:
           git add -A
           git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
           git commit --quiet -m "analysis: ${{ inputs.study }} T=${{ inputs.temperature }}"
-          git push --quiet origin data
+          # Trial runs may push meanwhile; the report folder is separate, so a rebase never conflicts.
+          for i in 1 2 3 4 5; do
+            git pull --quiet --rebase origin data && git push --quiet origin data && exit 0
+            sleep $((i * 15))
+          done
+          echo "push failed after 5 attempts"; exit 1

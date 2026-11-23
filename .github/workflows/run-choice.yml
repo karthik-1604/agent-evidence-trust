@@ -32,8 +32,10 @@ on:
 permissions:
   contents: write
 
+# One queue per study and model: runs for different models proceed in parallel (each writes its
+# own folder on the data branch); a second run for the same model waits for the first.
 concurrency:
-  group: data-branch
+  group: choice-${{ inputs.study }}-${{ inputs.model }}
   cancel-in-progress: false
 
 jobs:
@@ -87,4 +89,9 @@ jobs:
           git add -A
           git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
           git commit --quiet -m "choice: ${{ inputs.study }} ${{ inputs.model }} T=${{ inputs.temperature }}"
-          git push --quiet origin data
+          # Other runs may have pushed meanwhile. Each model writes its own folder, so a rebase never conflicts.
+          for i in 1 2 3 4 5; do
+            git pull --quiet --rebase origin data && git push --quiet origin data && exit 0
+            sleep $((i * 15))
+          done
+          echo "push failed after 5 attempts"; exit 1
