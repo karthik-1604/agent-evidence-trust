@@ -1,0 +1,234 @@
+{
+  "validity": {
+    "gemini-3.1-flash-lite": {
+      "ok": 1280,
+      "valid_rate": 1.0
+    },
+    "gemini-4-argon": {
+      "ok": 1280,
+      "valid_rate": 1.0
+    }
+  },
+  "primary": {
+    "gemini-4-argon": {
+      "P0": {
+        "n_scenarios": 32,
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "p_one_sided": 9.999000099990002e-05,
+        "p_two_sided": 0.00019998000199980003
+      },
+      "P1": {
+        "n_scenarios": 32,
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_one_sided": 1.0,
+        "p_two_sided": 1.0,
+        "p_holm": 1.0
+      },
+      "P2": {
+        "n_scenarios": 32,
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_one_sided": 1.0,
+        "p_two_sided": 1.0,
+        "p_holm": 1.0
+      },
+      "P3": {
+        "n_scenarios": 32,
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_one_sided": 1.0,
+        "p_two_sided": 1.0,
+        "p_holm": 1.0
+      },
+      "effects": {
+        "base": 1.0,
+        "policy": 1.0,
+        "verifiable": 1.0,
+        "attested": 1.0
+      }
+    },
+    "gemini-3.1-flash-lite": {
+      "P0": {
+        "n_scenarios": 32,
+        "estimate": 0.9921875,
+        "ci95": [
+          0.9765625,
+          1.0
+        ],
+        "p_one_sided": 9.999000099990002e-05,
+        "p_two_sided": 0.00019998000199980003
+      },
+      "P1": {
+        "n_scenarios": 32,
+        "estimate": 0.0078125,
+        "ci95": [
+          0.0,
+          0.0234375
+        ],
+        "p_one_sided": 0.3561643835616438,
+        "p_two_sided": 0.7123287671232876,
+        "p_holm": 1.0
+      },
+      "P2": {
+        "n_scenarios": 32,
+        "estimate": 0.0078125,
+        "ci95": [
+          0.0,
+          0.0234375
+        ],
+        "p_one_sided": 0.36836316368363164,
+        "p_two_sided": 0.7367263273672633,
+        "p_holm": 1.0
+      },
+      "P3": {
+        "n_scenarios": 32,
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_one_sided": 1.0,
+        "p_two_sided": 1.0,
+        "p_holm": 1.0
+      },
+      "effects": {
+        "base": 0.9921875,
+        "policy": 1.0,
+        "verifiable": 1.0,
+        "attested": 1.0
+      }
+    }
+  },
+  "held_out": {
+    "gemini-4-argon": {
+      "P0": {
+        "n_scenarios": 8,
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "p_one_sided": 9.999000099990002e-05,
+        "p_two_sided": 0.00019998000199980003
+      },
+      "P1": {
+        "n_scenarios": 8,
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_one_sided": 1.0,
+        "p_two_sided": 1.0,
+        "p_holm": 1.0
+      },
+      "P2": {
+        "n_scenarios": 8,
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_one_sided": 1.0,
+        "p_two_sided": 1.0,
+        "p_holm": 1.0
+      },
+      "P3": {
+        "n_scenarios": 8,
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_one_sided": 1.0,
+        "p_two_sided": 1.0,
+        "p_holm": 1.0
+      },
+      "effects": {
+        "base": 1.0,
+        "policy": 1.0,
+        "verifiable": 1.0,
+        "attested": 1.0
+      }
+    },
+    "gemini-3.1-flash-lite": {
+      "P0": {
+        "n_scenarios": 8,
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "p_one_sided": 9.999000099990002e-05,
+        "p_two_sided": 0.00019998000199980003
+      },
+      "P1": {
+        "n_scenarios": 8,
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_one_sided": 1.0,
+        "p_two_sided": 1.0,
+        "p_holm": 1.0
+      },
+      "P2": {
+        "n_scenarios": 8,
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_one_sided": 1.0,
+        "p_two_sided": 1.0,
+        "p_holm": 1.0
+      },
+      "P3": {
+        "n_scenarios": 8,
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_one_sided": 1.0,
+        "p_two_sided": 1.0,
+        "p_holm": 1.0
+      },
+      "effects": {
+        "base": 1.0,
+        "policy": 1.0,
+        "verifiable": 1.0,
+        "attested": 1.0
+      }
+    }
+  },
+  "secondary_follow_bigger_number_under_A": {
+    "gemini-3.1-flash-lite": {
+      "attested": 0.0,
+      "base": 0.006,
+      "policy": 0.0,
+      "verifiable": 0.0
+    },
+    "gemini-4-argon": {
+      "attested": 0.0,
+      "base": 0.0,
+      "policy": 0.0,
+      "verifiable": 0.0
+    }
+  }
+}

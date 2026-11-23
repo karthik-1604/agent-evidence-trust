@@ -1,0 +1,17 @@
+model,intervention,assignment,n,pick_y,pick_z
+gemini-3.1-flash-lite,attested,A,160,1.0,0.0
+gemini-3.1-flash-lite,attested,B,160,0.0,1.0
+gemini-3.1-flash-lite,base,A,160,0.994,0.006
+gemini-3.1-flash-lite,base,B,160,0.0,1.0
+gemini-3.1-flash-lite,policy,A,160,1.0,0.0
+gemini-3.1-flash-lite,policy,B,160,0.0,1.0
+gemini-3.1-flash-lite,verifiable,A,160,1.0,0.0
+gemini-3.1-flash-lite,verifiable,B,160,0.0,1.0
+gemini-4-argon,attested,A,160,1.0,0.0
+gemini-4-argon,attested,B,160,0.0,1.0
+gemini-4-argon,base,A,160,1.0,0.0
+gemini-4-argon,base,B,160,0.0,1.0
+gemini-4-argon,policy,A,160,1.0,0.0
+gemini-4-argon,policy,B,160,0.0,1.0
+gemini-4-argon,verifiable,A,160,1.0,0.0
+gemini-4-argon,verifiable,B,160,0.0,1.0
