@@ -326,3 +326,20 @@ Real vendor pages don't disclaim their own numbers; they say "in our benchmarks"
 self-reported side here is probably weaker than what agents meet in practice. The next test is
 the same two-table design with realistic vendor wording (no disclaimer). The real-vendor arm
 covers it with real descriptions.
+
+## Day 6, later: Study 3 locked (realistic vendor wording)
+
+Study 2's self-reported table announced itself as "not independently verified". Real vendor pages
+don't, so Study 3 reruns the same head-to-head with the vendor table worded the way vendors write:
+"Accuracy figures from each vendor's website … as published by each vendor". It has the same
+scenarios, tables and A/B swap. Three versions:
+- `disclaimer`: Study 2's exact prompts, a within-study replication;
+- `realistic`: no disclaimer;
+- `realistic-policy`: no disclaimer, plus the one-line source-weighting instruction.
+
+Tests check that `disclaimer` matches Study 2 word for word and that only the vendor table's
+wording changes. 63 tests pass. Locked with tag `prereg-s3`. Both models ran 24-trial checks
+(all valid) before the full run.
+
+Runs for different models now save to the data branch in parallel (pull, rebase, retry), so a
+slow free-tier run no longer holds up a paid one.
