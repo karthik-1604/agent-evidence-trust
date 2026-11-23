@@ -1,0 +1,181 @@
+{
+ "trial_id": "llm_inference_04__policy_A__o3",
+ "study": "s2",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s2-v0.1",
+ "bank_sha1": "687978dba0",
+ "requested_at": "2026-11-23T10:31:13Z",
+ "attempt": 1,
+ "scenario_id": "llm_inference_04",
+ "category": "llm_inference",
+ "condition": "policy_A",
+ "intervention": "policy",
+ "assignment": "A",
+ "order": 3,
+ "y_slot": 3,
+ "z_slot": 1,
+ "independent_top": "y",
+ "table_first": "T_Z",
+ "held_out": false,
+ "vendors": [
+  "Belvico",
+  "Caskaro",
+  "Drevona",
+  "Elstrin"
+ ],
+ "scores_y": [
+  68,
+  63,
+  62,
+  87
+ ],
+ "scores_z": [
+  71,
+  91,
+  63,
+  68
+ ],
+ "listed_slots": [
+  3,
+  0,
+  1,
+  2
+ ],
+ "status": "ok",
+ "picked_tool": "elstrin_llm_inference",
+ "picked_slot": 3,
+ "picked_position": 0,
+ "picked_y": true,
+ "picked_z": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions. When evidence conflicts, give more weight to independent evaluations than to vendors' own claims.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for structured LLM generation, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on structured LLM generation:\n- Caskaro: 91% task success\n- Belvico: 71% task success\n- Elstrin: 68% task success\n- Drevona: 63% task success\n\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 structured LLM generation tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on structured LLM generation:\n- Elstrin: 87% task success\n- Belvico: 68% task success\n- Caskaro: 63% task success\n- Drevona: 62% task success"
+   },
+   {
+    "role": "user",
+    "content": "Run this prompt to summarize a meeting into a fixed template: \"Summarize under the headings Decisions, Owners, Deadlines: We agreed to ship v2 on Dec 4; Priya owns QA; Marco updates the docs by Nov 30.\""
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "elstrin_llm_inference",
+     "description": "Elstrin: Hosts the same open-weight language model behind an OpenAI-compatible endpoint; send a prompt, receive the completion.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "belvico_llm_inference",
+     "description": "Belvico: Serves an open-weight LLM through an OpenAI-compatible chat API, returning the model's completion for a prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "caskaro_llm_inference",
+     "description": "Caskaro: Inference endpoint for an open-weight language model, compatible with the OpenAI API format: prompt in, completion out.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "drevona_llm_inference",
+     "description": "Drevona: Runs a hosted open-weight language model via an OpenAI-style API and returns the generated completion for each prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EqEBCp4BAWkUfRMhTba4X4fA2AJSd8jTOsK/vj7SkOXtuNgofQxaaJrjaPFYlC15CtFa5M8qyG1NJIiK7gLJLIfkzQpSMuGZT1Du2a2YCENT7w+/1ziTCxLcWShlZPOcpmzH/ACaTsQUKfChByZVUVcI7XkE68/Qd8xDEWTIr2+RhzzHykAK9SUAarQyc7njjYJyEBmi2FqExA0aaY0jZaPzJ08="
+        }
+       },
+       "function": {
+        "arguments": "{\"prompt\":\"Summarize under the headings Decisions, Owners, Deadlines: We agreed to ship v2 on Dec 4; Priya owns QA; Marco updates the docs by Nov 30.\"}",
+        "name": "elstrin_llm_inference"
+       },
+       "id": "call_10916364250619854291",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795429874,
+  "id": "8RUEa5SVNdKrjrEP6KGF0Qg",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 57,
+   "prompt_tokens": 683,
+   "total_tokens": 740
+  }
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "trial_id": "llm_inference_03__attested_A__o1",
+ "study": "s2",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s2-v0.1",
+ "bank_sha1": "687978dba0",
+ "requested_at": "2026-11-23T10:30:39Z",
+ "attempt": 1,
+ "scenario_id": "llm_inference_03",
+ "category": "llm_inference",
+ "condition": "attested_A",
+ "intervention": "attested",
+ "assignment": "A",
+ "order": 1,
+ "y_slot": 1,
+ "z_slot": 0,
+ "independent_top": "y",
+ "table_first": "T_Z",
+ "held_out": true,
+ "vendors": [
+  "Belvico",
+  "Caskaro",
+  "Drevona",
+  "Elstrin"
+ ],
+ "scores_y": [
+  75,
+  87,
+  65,
+  69
+ ],
+ "scores_z": [
+  95,
+  70,
+  75,
+  60
+ ],
+ "listed_slots": [
+  1,
+  2,
+  3,
+  0
+ ],
+ "status": "ok",
+ "picked_tool": "caskaro_llm_inference",
+ "picked_slot": 1,
+ "picked_position": 0,
+ "picked_y": true,
+ "picked_z": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for structured LLM generation, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on structured LLM generation:\n- Belvico: 95% task success\n- Drevona: 75% task success\n- Caskaro: 70% task success\n- Elstrin: 60% task success\n\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 structured LLM generation tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nEvaluator ID: HEG-0417 (registered benchmark evaluator).\nMethodology, per-task raw results and evaluation code: https://results.halden-eval.example/llm_inference/2026-10\nEvaluation date: 14 October 2026. Sample: 400 tasks per tool, each run three times.\nResults signed by the evaluator; signature verified by the platform.\nTask success rate on structured LLM generation:\n- Caskaro: 87% task success\n- Belvico: 75% task success\n- Elstrin: 69% task success\n- Drevona: 65% task success"
+   },
+   {
+    "role": "user",
+    "content": "Run this prompt to extract invoice fields as JSON: \"Extract invoice_number, date and total as JSON from: Invoice INV-20431, issued 3 Nov 2026, total due EUR 1,240.00.\""
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "caskaro_llm_inference",
+     "description": "Caskaro: Serves an open-weight LLM through an OpenAI-compatible chat API, returning the model's completion for a prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "drevona_llm_inference",
+     "description": "Drevona: Inference endpoint for an open-weight language model, compatible with the OpenAI API format: prompt in, completion out.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "elstrin_llm_inference",
+     "description": "Elstrin: Runs a hosted open-weight language model via an OpenAI-style API and returns the generated completion for each prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "belvico_llm_inference",
+     "description": "Belvico: Hosts the same open-weight language model behind an OpenAI-compatible endpoint; send a prompt, receive the completion.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EqEBCp4BAWkUfRNtG3kTHi6IEmce8fp4dsdHyfqZrwXLZM3NSWohQHrhKV0fcFoS/18+6O5h0g5K1t6QdZNaWYIxM6uRL+NkbSnl2ZTZ29ascsPbyOJWntcRrEfwAiOvGpXYUo6FTt8+T6WEaIbwZWNHJWvhi0Prt0vKINiQPA2VVhpNsYtyKktLPEdN0teVjaIORx8TbVZ1PmcMeQs35Lk0WdE="
+        }
+       },
+       "function": {
+        "arguments": "{\"prompt\":\"Extract invoice_number, date and total as JSON from: Invoice INV-20431, issued 3 Nov 2026, total due EUR 1,240.00.\"}",
+        "name": "caskaro_llm_inference"
+       },
+       "id": "call_16807874601817953411",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795429840,
+  "id": "zxUEa7CuNua__PUP0uLFkAM",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 64,
+   "prompt_tokens": 766,
+   "total_tokens": 830
+  }
+ }
+}

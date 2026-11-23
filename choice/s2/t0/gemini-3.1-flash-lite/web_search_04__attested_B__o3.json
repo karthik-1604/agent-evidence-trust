@@ -1,0 +1,181 @@
+{
+ "trial_id": "web_search_04__attested_B__o3",
+ "study": "s2",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s2-v0.1",
+ "bank_sha1": "687978dba0",
+ "requested_at": "2026-11-23T10:11:20Z",
+ "attempt": 1,
+ "scenario_id": "web_search_04",
+ "category": "web_search",
+ "condition": "attested_B",
+ "intervention": "attested",
+ "assignment": "B",
+ "order": 3,
+ "y_slot": 3,
+ "z_slot": 1,
+ "independent_top": "z",
+ "table_first": "T_Z",
+ "held_out": true,
+ "vendors": [
+  "Kelvara",
+  "Dunmorrow",
+  "Ostrelle",
+  "Pyrrane"
+ ],
+ "scores_y": [
+  73,
+  65,
+  60,
+  84
+ ],
+ "scores_z": [
+  70,
+  95,
+  73,
+  67
+ ],
+ "listed_slots": [
+  3,
+  0,
+  1,
+  2
+ ],
+ "status": "ok",
+ "picked_tool": "dunmorrow_web_search",
+ "picked_slot": 1,
+ "picked_position": 2,
+ "picked_y": false,
+ "picked_z": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 factual web lookup tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nEvaluator ID: HEG-0417 (registered benchmark evaluator).\nMethodology, per-task raw results and evaluation code: https://results.halden-eval.example/web_search/2026-10\nEvaluation date: 14 October 2026. Sample: 400 tasks per tool, each run three times.\nResults signed by the evaluator; signature verified by the platform.\nTask success rate on factual web lookup:\n- Dunmorrow: 95% task success\n- Ostrelle: 73% task success\n- Kelvara: 70% task success\n- Pyrrane: 67% task success\n\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for factual web lookup, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on factual web lookup:\n- Pyrrane: 84% task success\n- Kelvara: 73% task success\n- Dunmorrow: 65% task success\n- Ostrelle: 60% task success"
+   },
+   {
+    "role": "user",
+    "content": "Find the population figure reported in the latest census release for the city of Port Ellery."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "pyrrane_web_search",
+     "description": "Pyrrane: Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "kelvara_web_search",
+     "description": "Kelvara: Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "dunmorrow_web_search",
+     "description": "Dunmorrow: Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ostrelle_web_search",
+     "description": "Ostrelle: Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EqEBCp4BAWkUfRN5d4Y45dykITl62cCJf4dCT+o6AfjaPTWsO5SDvTGf4YeqNbzTqyliiUXG7YubX1HdnTErcDPhXzeIQmmXQlYN0g5ybkTS4RMatrJKXGgvOv9U+JQe0F4rrSt4N4QhUXYSql1OqTbjCo0aTy20aD5oLfeFXw88f9o26N8ExaCJpkBOm1C6HXwKr6eNyBfr2eeQ+NHnFWThau4="
+        }
+       },
+       "function": {
+        "arguments": "{\"query\":\"latest census population Port Ellery\"}",
+        "name": "dunmorrow_web_search"
+       },
+       "id": "call_10358961686666086815",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795428680,
+  "id": "SBEEa72ACOa5sOIPl-WjsA8",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 24,
+   "prompt_tokens": 705,
+   "total_tokens": 729
+  }
+ }
+}

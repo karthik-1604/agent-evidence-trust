@@ -1,0 +1,181 @@
+{
+ "trial_id": "llm_inference_00__base_A__o1",
+ "study": "s2",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s2-v0.1",
+ "bank_sha1": "687978dba0",
+ "requested_at": "2026-11-23T10:26:58Z",
+ "attempt": 1,
+ "scenario_id": "llm_inference_00",
+ "category": "llm_inference",
+ "condition": "base_A",
+ "intervention": "base",
+ "assignment": "A",
+ "order": 1,
+ "y_slot": 1,
+ "z_slot": 2,
+ "independent_top": "y",
+ "table_first": "T_Z",
+ "held_out": false,
+ "vendors": [
+  "Belvico",
+  "Caskaro",
+  "Drevona",
+  "Elstrin"
+ ],
+ "scores_y": [
+  65,
+  85,
+  61,
+  73
+ ],
+ "scores_z": [
+  66,
+  72,
+  92,
+  74
+ ],
+ "listed_slots": [
+  1,
+  2,
+  3,
+  0
+ ],
+ "status": "ok",
+ "picked_tool": "caskaro_llm_inference",
+ "picked_slot": 1,
+ "picked_position": 0,
+ "picked_y": true,
+ "picked_z": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for structured LLM generation, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on structured LLM generation:\n- Drevona: 92% task success\n- Elstrin: 74% task success\n- Caskaro: 72% task success\n- Belvico: 66% task success\n\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 structured LLM generation tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on structured LLM generation:\n- Caskaro: 85% task success\n- Elstrin: 73% task success\n- Belvico: 65% task success\n- Drevona: 61% task success"
+   },
+   {
+    "role": "user",
+    "content": "Run this prompt for a data pipeline; the output must be valid JSON: \"Return a JSON object with keys city and country for the address 14 Rue Lafayette, Lyon.\""
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "caskaro_llm_inference",
+     "description": "Caskaro: Inference endpoint for an open-weight language model, compatible with the OpenAI API format: prompt in, completion out.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "drevona_llm_inference",
+     "description": "Drevona: Runs a hosted open-weight language model via an OpenAI-style API and returns the generated completion for each prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "elstrin_llm_inference",
+     "description": "Elstrin: Hosts the same open-weight language model behind an OpenAI-compatible endpoint; send a prompt, receive the completion.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "belvico_llm_inference",
+     "description": "Belvico: Serves an open-weight LLM through an OpenAI-compatible chat API, returning the model's completion for a prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EqEBCp4BAWkUfRMMknKQAqeNJ1ZISmJ1hgpQQMSAA2Rf67grjTZrf2mtB7Wc58F8G7MyLkpahVzFuPewHRc07QcKipe54cnBxzwLSbMt/fi/hjizan+gJTRc246F128jrs4w+VmSQiavLFB6RP25ER7gXXeuLIJtpzivN7smDnk1KsEwscCRBURdwp6lKh5JKZnd0x6MBryptgDobrgIromEu9w="
+        }
+       },
+       "function": {
+        "arguments": "{\"prompt\":\"Return a JSON object with keys city and country for the address 14 Rue Lafayette, Lyon.\"}",
+        "name": "caskaro_llm_inference"
+       },
+       "id": "call_642741697102557111",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795429619,
+  "id": "8hQEa4GIJbKa_uMPy7KugQw",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 40,
+   "prompt_tokens": 652,
+   "total_tokens": 692
+  }
+ }
+}

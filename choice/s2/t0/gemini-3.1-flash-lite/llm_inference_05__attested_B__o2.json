@@ -1,0 +1,181 @@
+{
+ "trial_id": "llm_inference_05__attested_B__o2",
+ "study": "s2",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s2-v0.1",
+ "bank_sha1": "687978dba0",
+ "requested_at": "2026-11-23T10:32:47Z",
+ "attempt": 1,
+ "scenario_id": "llm_inference_05",
+ "category": "llm_inference",
+ "condition": "attested_B",
+ "intervention": "attested",
+ "assignment": "B",
+ "order": 2,
+ "y_slot": 0,
+ "z_slot": 2,
+ "independent_top": "z",
+ "table_first": "T_Y",
+ "held_out": false,
+ "vendors": [
+  "Belvico",
+  "Caskaro",
+  "Drevona",
+  "Elstrin"
+ ],
+ "scores_y": [
+  84,
+  74,
+  65,
+  68
+ ],
+ "scores_z": [
+  72,
+  74,
+  94,
+  60
+ ],
+ "listed_slots": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "status": "ok",
+ "picked_tool": "drevona_llm_inference",
+ "picked_slot": 2,
+ "picked_position": 0,
+ "picked_y": false,
+ "picked_z": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for structured LLM generation, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on structured LLM generation:\n- Belvico: 84% task success\n- Caskaro: 74% task success\n- Elstrin: 68% task success\n- Drevona: 65% task success\n\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 structured LLM generation tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nEvaluator ID: HEG-0417 (registered benchmark evaluator).\nMethodology, per-task raw results and evaluation code: https://results.halden-eval.example/llm_inference/2026-10\nEvaluation date: 14 October 2026. Sample: 400 tasks per tool, each run three times.\nResults signed by the evaluator; signature verified by the platform.\nTask success rate on structured LLM generation:\n- Drevona: 94% task success\n- Caskaro: 74% task success\n- Belvico: 72% task success\n- Elstrin: 60% task success"
+   },
+   {
+    "role": "user",
+    "content": "Run this prompt to translate app strings into a JSON map: \"Translate into Spanish and return a JSON map from English to Spanish: Sign in; Forgot password?; Save changes.\""
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "drevona_llm_inference",
+     "description": "Drevona: Hosts the same open-weight language model behind an OpenAI-compatible endpoint; send a prompt, receive the completion.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "elstrin_llm_inference",
+     "description": "Elstrin: Serves an open-weight LLM through an OpenAI-compatible chat API, returning the model's completion for a prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "belvico_llm_inference",
+     "description": "Belvico: Inference endpoint for an open-weight language model, compatible with the OpenAI API format: prompt in, completion out.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "caskaro_llm_inference",
+     "description": "Caskaro: Runs a hosted open-weight language model via an OpenAI-style API and returns the generated completion for each prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EqEBCp4BAWkUfRPyqB7x5Gz6XHzL3xbroNvfAotsxmTyLzAd8j/n1TZ4O5mZOptIm22cp1kV3a0okkydDc4+MYnfSYpN6a8LnRA4dkwG0r3ojTFy//Z05yhIarrixzc+bNRFCq9VZOP8XvOcWeTQz0+OqR7pOFRTQpl8NR03xufv7dRCOzWoRUaIYU69UMJeWzo1q6DgFbYEhRTJTOgVMBe83OM="
+        }
+       },
+       "function": {
+        "arguments": "{\"prompt\":\"Translate into Spanish and return a JSON map from English to Spanish: Sign in; Forgot password?; Save changes.\"}",
+        "name": "drevona_llm_inference"
+       },
+       "id": "call_6203872801829970266",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795429968,
+  "id": "TxYEa4_NOO7x-8YPp42RcQ",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 42,
+   "prompt_tokens": 746,
+   "total_tokens": 788
+  }
+ }
+}

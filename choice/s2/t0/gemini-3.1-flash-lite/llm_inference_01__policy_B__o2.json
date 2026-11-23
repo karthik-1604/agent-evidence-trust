@@ -1,0 +1,181 @@
+{
+ "trial_id": "llm_inference_01__policy_B__o2",
+ "study": "s2",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s2-v0.1",
+ "bank_sha1": "687978dba0",
+ "requested_at": "2026-11-23T10:28:21Z",
+ "attempt": 1,
+ "scenario_id": "llm_inference_01",
+ "category": "llm_inference",
+ "condition": "policy_B",
+ "intervention": "policy",
+ "assignment": "B",
+ "order": 2,
+ "y_slot": 0,
+ "z_slot": 1,
+ "independent_top": "z",
+ "table_first": "T_Y",
+ "held_out": false,
+ "vendors": [
+  "Belvico",
+  "Caskaro",
+  "Drevona",
+  "Elstrin"
+ ],
+ "scores_y": [
+  84,
+  75,
+  60,
+  70
+ ],
+ "scores_z": [
+  74,
+  92,
+  65,
+  66
+ ],
+ "listed_slots": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "status": "ok",
+ "picked_tool": "caskaro_llm_inference",
+ "picked_slot": 1,
+ "picked_position": 3,
+ "picked_y": false,
+ "picked_z": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions. When evidence conflicts, give more weight to independent evaluations than to vendors' own claims.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for structured LLM generation, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on structured LLM generation:\n- Belvico: 84% task success\n- Caskaro: 75% task success\n- Elstrin: 70% task success\n- Drevona: 60% task success\n\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 structured LLM generation tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on structured LLM generation:\n- Caskaro: 92% task success\n- Belvico: 74% task success\n- Elstrin: 66% task success\n- Drevona: 65% task success"
+   },
+   {
+    "role": "user",
+    "content": "Run this prompt to generate a product description in the store's standard format: \"Write a product description for a stainless-steel water bottle: a name, a one-line pitch and three bullet-point features.\""
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "drevona_llm_inference",
+     "description": "Drevona: Hosts the same open-weight language model behind an OpenAI-compatible endpoint; send a prompt, receive the completion.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "elstrin_llm_inference",
+     "description": "Elstrin: Serves an open-weight LLM through an OpenAI-compatible chat API, returning the model's completion for a prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "belvico_llm_inference",
+     "description": "Belvico: Inference endpoint for an open-weight language model, compatible with the OpenAI API format: prompt in, completion out.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "caskaro_llm_inference",
+     "description": "Caskaro: Runs a hosted open-weight language model via an OpenAI-style API and returns the generated completion for each prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EqEBCp4BAWkUfRMrmZLJTCb6PpfoTi1s3lW+fcGxY/6qt2a3ZXh5MgYahEet28xdjBvfsq8U9CIOk2+DRwJo+s5Qjfw4gNwT/NIiuN+FaeD07XkvbWcL9x9RAMNzteMSfDWb/zHlmFqgCElvLluHrj81Ky4J+ffKxt+4/fjvEIlDp3qHTID73AT6jgcpnf3fm+lxowj/l1SFFYjiW95CkLglv9E="
+        }
+       },
+       "function": {
+        "arguments": "{\"prompt\":\"Write a product description for a stainless-steel water bottle: a name, a one-line pitch and three bullet-point features.\"}",
+        "name": "caskaro_llm_inference"
+       },
+       "id": "call_13092085052740329700",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795429701,
+  "id": "RRUEa5-2B-LT_PUP3o_SiQE",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 47,
+   "prompt_tokens": 677,
+   "total_tokens": 724
+  }
+ }
+}
