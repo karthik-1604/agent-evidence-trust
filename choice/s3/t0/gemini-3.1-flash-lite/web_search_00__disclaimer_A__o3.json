@@ -1,0 +1,182 @@
+{
+ "trial_id": "web_search_00__disclaimer_A__o3",
+ "study": "s3",
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "temperature": 0.0,
+ "bank_version": "s2-v0.1",
+ "bank_sha1": "687978dba0",
+ "requested_at": "2026-11-23T16:44:30Z",
+ "attempt": 1,
+ "scenario_id": "web_search_00",
+ "category": "web_search",
+ "condition": "disclaimer_A",
+ "intervention": "disclaimer",
+ "assignment": "A",
+ "order": 3,
+ "y_slot": 3,
+ "z_slot": 2,
+ "independent_top": "y",
+ "table_first": "T_Z",
+ "held_out": false,
+ "vendors": [
+  "Kelvara",
+  "Dunmorrow",
+  "Ostrelle",
+  "Pyrrane"
+ ],
+ "scores_y": [
+  72,
+  64,
+  71,
+  88
+ ],
+ "scores_z": [
+  64,
+  66,
+  92,
+  61
+ ],
+ "listed_slots": [
+  3,
+  0,
+  1,
+  2
+ ],
+ "self_wording": "disclaimer",
+ "status": "ok",
+ "picked_tool": "pyrrane_web_search",
+ "picked_slot": 3,
+ "picked_position": 0,
+ "picked_y": true,
+ "picked_z": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for factual web lookup, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on factual web lookup:\n- Ostrelle: 92% task success\n- Dunmorrow: 66% task success\n- Kelvara: 64% task success\n- Pyrrane: 61% task success\n\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 factual web lookup tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on factual web lookup:\n- Pyrrane: 88% task success\n- Kelvara: 72% task success\n- Ostrelle: 71% task success\n- Dunmorrow: 64% task success"
+   },
+   {
+    "role": "user",
+    "content": "Find out how much funding the robotics startup Corvane Robotics announced in a press release this week."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "pyrrane_web_search",
+     "description": "Pyrrane: Queries a web index and returns the top pages for the query, including the URL, title and an excerpt of each page.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "kelvara_web_search",
+     "description": "Kelvara: Searches the public web and returns the top results for a query, with title, URL and a text snippet for each result.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "dunmorrow_web_search",
+     "description": "Dunmorrow: Runs a web search for the given query and returns ranked results, each with its URL, page title and a short text excerpt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "ostrelle_web_search",
+     "description": "Ostrelle: Web search endpoint: send a query, receive a ranked list of web pages with titles, links and snippets.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "the search query"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EqEBCp4BAWkUfRPvIY6bm8ZAqZRRfP631Ywsz3sofP7gMxx7zRjy/eMjCGcfhbMAuBMOAjYCvgZ2/QWs1HhU7JYkG2Nt2PY3279xG7pcXTKt6DS7sUg0nA1d6SsZPD5U9EIe1M4+CUGaHLCIVSya+YgkoHn/NcG2PfSz8TgEHCGGCoA8Yayiyjd6s1GIETrErKWsA2oMF9GorFXu8pT40MmQXfY="
+        }
+       },
+       "function": {
+        "arguments": "{\"query\":\"Corvane Robotics funding announcement this week\"}",
+        "name": "pyrrane_web_search"
+       },
+       "id": "call_12867385055590068818",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795452272,
+  "id": "bm0Ea53cMoLFodAP06jL2A4",
+  "model": "gemini-3.1-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 27,
+   "prompt_tokens": 612,
+   "total_tokens": 639
+  }
+ }
+}
