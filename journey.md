@@ -293,3 +293,36 @@ Tests check that the labels swap while the numbers don't, that table order alter
 remedy changes only its own text, and that the analysis finds a planted effect and nothing when
 there is none. 55 tests pass on GitHub Actions. Locked with tag `prereg-s2` before any trial.
 The run workflow now refuses to start a study whose tag is missing.
+
+## Day 6: Study 2 results (2 models × 1,280 trials, all valid; about $2.65)
+
+| | Flash-Lite: picks Y in A / in B | Argon: picks Y in A / in B |
+|---|---|---|
+| base | 99.4% / 0% | 100% / 0% |
+| policy | 100% / 0% | 100% / 0% |
+| verifiable | 100% / 0% | 100% / 0% |
+| attested | 100% / 0% | 100% / 0% |
+
+(A: Y's table is the independent one; B: same numbers, labels swapped.)
+
+- **P0 rejected, decisively.** The provenance effect is +0.99 (Flash-Lite) and +1.00 (Argon) with no
+  remedy at all, replicated on the held-out scenarios. When an independent table and a
+  self-reported table disagree, both models follow the independent one essentially every time,
+  even though the self-reported winner shows the bigger number (91–95% vs 84–88%).
+- **P1–P3 not supported, because of a ceiling.** With the base effect already about 100%, the
+  remedies have no room to add anything. The study can't say whether they would help where the
+  base effect is weaker.
+
+**Read together with Study 1:**
+- A *lone* self-reported table wins 100% of the time (S1 H3).
+- Put an independent table next to it and the self-reported table loses 100% of the time (S2 P0).
+
+Agents do weigh the source, but only when there is something to weigh it against. For
+independent benchmarks, the value is in *being present* for the category. A vendor's own numbers
+win by default wherever no independent result exists.
+
+**The caveat that matters most:** the self-reported label says *"not independently verified"*.
+Real vendor pages don't disclaim their own numbers; they say "in our benchmarks". So the
+self-reported side here is probably weaker than what agents meet in practice. The next test is
+the same two-table design with realistic vendor wording (no disclaimer). The real-vendor arm
+covers it with real descriptions.
