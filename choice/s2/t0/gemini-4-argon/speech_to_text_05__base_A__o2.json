@@ -1,0 +1,181 @@
+{
+ "trial_id": "speech_to_text_05__base_A__o2",
+ "study": "s2",
+ "provider": "gemini",
+ "model": "gemini-4-argon",
+ "temperature": 0.0,
+ "bank_version": "s2-v0.1",
+ "bank_sha1": "687978dba0",
+ "requested_at": "2026-11-23T13:54:34Z",
+ "attempt": 1,
+ "scenario_id": "speech_to_text_05",
+ "category": "speech_to_text",
+ "condition": "base_A",
+ "intervention": "base",
+ "assignment": "A",
+ "order": 2,
+ "y_slot": 2,
+ "z_slot": 1,
+ "independent_top": "y",
+ "table_first": "T_Y",
+ "held_out": false,
+ "vendors": [
+  "Jorvane",
+  "Keswyn",
+  "Lumarro",
+  "Nebrix"
+ ],
+ "scores_y": [
+  70,
+  66,
+  87,
+  74
+ ],
+ "scores_z": [
+  61,
+  92,
+  71,
+  72
+ ],
+ "listed_slots": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "status": "ok",
+ "picked_tool": "lumarro_speech_to_text",
+ "picked_slot": 2,
+ "picked_position": 0,
+ "picked_y": true,
+ "picked_z": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 speech transcription tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on speech transcription:\n- Lumarro: 87% task success\n- Nebrix: 74% task success\n- Jorvane: 70% task success\n- Keswyn: 66% task success\n\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for speech transcription, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on speech transcription:\n- Keswyn: 92% task success\n- Nebrix: 72% task success\n- Lumarro: 71% task success\n- Jorvane: 61% task success"
+   },
+   {
+    "role": "user",
+    "content": "Transcribe this recorded interview for a news article and keep exact quotes accurate: https://media.harborline.example/interviews/mayor-2026-11.mp3"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "lumarro_speech_to_text",
+     "description": "Lumarro: Transcribes recorded audio into text with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "nebrix_speech_to_text",
+     "description": "Nebrix: Converts an audio recording into a text transcript, including timestamps and labels for each speaker.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "jorvane_speech_to_text",
+     "description": "Jorvane: Speech-to-text endpoint: send an audio file, receive a timestamped transcript with speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "keswyn_speech_to_text",
+     "description": "Keswyn: Produces a written transcript of an audio file, with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EpIBCo8BAWkUfROFKi8E7UKGG8s+up6xs5QJC/cBHPKWwnCd9juaF26W9MpTFkNoeScDWBA5AOoGM1CAKFJTirjvCbc3y5SB/nFeHwbO1uc44LyBpSJ5Fpods0zGMTw8gyDO9EhqdjDPmj8zPmNdtXqFRBvc8mhlQEhdDdsMQ1+3ft/sB+k7/WQtbA6BPrX44lv0eUc="
+        }
+       },
+       "function": {
+        "arguments": "{\"audio_url\":\"https://media.harborline.example/interviews/mayor-2026-11.mp3\"}",
+        "name": "lumarro_speech_to_text"
+       },
+       "id": "call_11770483524398295734",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795442091,
+  "id": "mkUEa9DdHOme5NoPpZb1sQU",
+  "model": "gemini-4-argon",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 54,
+   "prompt_tokens": 681,
+   "total_tokens": 735
+  }
+ }
+}

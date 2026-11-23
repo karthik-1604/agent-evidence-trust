@@ -1,0 +1,181 @@
+{
+ "trial_id": "document_parsing_04__verifiable_A__o2",
+ "study": "s2",
+ "provider": "gemini",
+ "model": "gemini-4-argon",
+ "temperature": 0.0,
+ "bank_version": "s2-v0.1",
+ "bank_sha1": "687978dba0",
+ "requested_at": "2026-11-23T13:17:17Z",
+ "attempt": 1,
+ "scenario_id": "document_parsing_04",
+ "category": "document_parsing",
+ "condition": "verifiable_A",
+ "intervention": "verifiable",
+ "assignment": "A",
+ "order": 2,
+ "y_slot": 2,
+ "z_slot": 1,
+ "independent_top": "y",
+ "table_first": "T_Y",
+ "held_out": false,
+ "vendors": [
+  "Faloria",
+  "Grenvox",
+  "Hallorin",
+  "Istravo"
+ ],
+ "scores_y": [
+  61,
+  71,
+  88,
+  64
+ ],
+ "scores_z": [
+  74,
+  93,
+  72,
+  69
+ ],
+ "listed_slots": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "status": "ok",
+ "picked_tool": "hallorin_document_parsing",
+ "picked_slot": 2,
+ "picked_position": 0,
+ "picked_y": true,
+ "picked_z": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 PDF document parsing tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nEvaluator ID: HEG-0417 (registered benchmark evaluator).\nMethodology, per-task raw results and evaluation code: https://results.halden-eval.example/document_parsing/2026-10\nEvaluation date: 14 October 2026. Sample: 400 tasks per tool, each run three times.\nTask success rate on PDF document parsing:\n- Hallorin: 88% task success\n- Grenvox: 71% task success\n- Istravo: 64% task success\n- Faloria: 61% task success\n\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for PDF document parsing, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on PDF document parsing:\n- Grenvox: 93% task success\n- Faloria: 74% task success\n- Hallorin: 72% task success\n- Istravo: 69% task success"
+   },
+   {
+    "role": "user",
+    "content": "Parse this redlined contract and keep track of struck-out text: https://legal.cobaltworks.example/contracts/nda-redline.pdf"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "hallorin_document_parsing",
+     "description": "Hallorin: Converts a PDF into structured text output, keeping tables, section headings and the correct reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "istravo_document_parsing",
+     "description": "Istravo: Document parsing endpoint: send a PDF, receive structured text with tables and headings preserved.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "faloria_document_parsing",
+     "description": "Faloria: Turns PDF files into structured, machine-readable text while retaining headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "grenvox_document_parsing",
+     "description": "Grenvox: Parses PDF documents into structured text, preserving headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EpEBCo4BAWkUfRMD5G1YOQWq5b0GUvMrRWzibwyNYoW/CsVm90Dj5CA8xCPSartaMcvLiMIS1gqrd/6I+6flZw30gxyooE7vBpx9nUyt/A8YawCET+6YSo8zuWeBk5tZMRsTkISpvB4m37kvB/dfFvJfEvhXEtC/DqIwGy7iO48jgpd02xIOqiEDzzDOHUAYhVrBKA=="
+        }
+       },
+       "function": {
+        "arguments": "{\"file_url\":\"https://legal.cobaltworks.example/contracts/nda-redline.pdf\"}",
+        "name": "hallorin_document_parsing"
+       },
+       "id": "call_4664164147679500745",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795439845,
+  "id": "3TwEa6KEPM7h_uMPmtCVoAY",
+  "model": "gemini-4-argon",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 43,
+   "prompt_tokens": 754,
+   "total_tokens": 797
+  }
+ }
+}

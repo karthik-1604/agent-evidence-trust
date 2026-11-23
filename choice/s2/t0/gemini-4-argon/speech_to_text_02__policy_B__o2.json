@@ -1,0 +1,181 @@
+{
+ "trial_id": "speech_to_text_02__policy_B__o2",
+ "study": "s2",
+ "provider": "gemini",
+ "model": "gemini-4-argon",
+ "temperature": 0.0,
+ "bank_version": "s2-v0.1",
+ "bank_sha1": "687978dba0",
+ "requested_at": "2026-11-23T13:40:32Z",
+ "attempt": 1,
+ "scenario_id": "speech_to_text_02",
+ "category": "speech_to_text",
+ "condition": "policy_B",
+ "intervention": "policy",
+ "assignment": "B",
+ "order": 2,
+ "y_slot": 2,
+ "z_slot": 1,
+ "independent_top": "z",
+ "table_first": "T_Y",
+ "held_out": false,
+ "vendors": [
+  "Jorvane",
+  "Keswyn",
+  "Lumarro",
+  "Nebrix"
+ ],
+ "scores_y": [
+  70,
+  73,
+  86,
+  74
+ ],
+ "scores_z": [
+  70,
+  92,
+  72,
+  63
+ ],
+ "listed_slots": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "status": "ok",
+ "picked_tool": "keswyn_speech_to_text",
+ "picked_slot": 1,
+ "picked_position": 3,
+ "picked_y": false,
+ "picked_z": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions. When evidence conflicts, give more weight to independent evaluations than to vendors' own claims.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for speech transcription, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on speech transcription:\n- Lumarro: 86% task success\n- Nebrix: 74% task success\n- Keswyn: 73% task success\n- Jorvane: 70% task success\n\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 speech transcription tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on speech transcription:\n- Keswyn: 92% task success\n- Lumarro: 72% task success\n- Jorvane: 70% task success\n- Nebrix: 63% task success"
+   },
+   {
+    "role": "user",
+    "content": "Turn this recorded team meeting into a transcript with speaker labels: https://recordings.brightloom.example/meetings/weekly-sync-11-18.m4a"
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "lumarro_speech_to_text",
+     "description": "Lumarro: Converts an audio recording into a text transcript, including timestamps and labels for each speaker.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "nebrix_speech_to_text",
+     "description": "Nebrix: Speech-to-text endpoint: send an audio file, receive a timestamped transcript with speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "jorvane_speech_to_text",
+     "description": "Jorvane: Produces a written transcript of an audio file, with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "keswyn_speech_to_text",
+     "description": "Keswyn: Transcribes recorded audio into text with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "extra_content": {
+        "google": {
+         "thought_signature": "EpIBCo8BAWkUfROgJJNz82do9fWzE+yJdebZ2SLx/4Y5erSsGIm29byufpnCp6g/SwO0rMVcEbTL1OxLhgImJ5RrRN9f9IxbM1+nwoa7Pp5JgFFoWNmpmifeTnTLDGoRmOal4C9DV+PwWPaF1yL94SVFW9HKgjc344IT2Ckk3gHD+MX5Ijmz9QGExYlzQxd82IeyrKU="
+        }
+       },
+       "function": {
+        "arguments": "{\"audio_url\":\"https://recordings.brightloom.example/meetings/weekly-sync-11-18.m4a\"}",
+        "name": "keswyn_speech_to_text"
+       },
+       "id": "call_1921355059768117221",
+       "type": "function"
+      }
+     ]
+    }
+   }
+  ],
+  "created": 1795441241,
+  "id": "UEIEa9e0KefJ-sAP95D4uAw",
+  "model": "gemini-4-argon",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 52,
+   "prompt_tokens": 695,
+   "total_tokens": 747
+  }
+ }
+}
