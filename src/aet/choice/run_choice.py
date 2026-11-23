@@ -26,16 +26,21 @@ from ..common import llm
 from ..common.config import MAX_CONSECUTIVE_ERRORS, PRICES_PER_M
 from . import scenarios as study1
 from . import scenarios_s2 as study2
+from . import scenarios_s3 as study3
 
 BANK = Path(__file__).with_name("scenario_bank.json")
 
 
 def study_module(study: str):
-    """Study 2 (and its variants, e.g. 's2', 's2-pilot') uses its own bank and conditions."""
+    """Studies 2 and 3 (and variants such as 's2-pilot') use their own conditions; 's2*'/'s3*' prefixes."""
+    if study.startswith("s3"):
+        return study3
     return study2 if study.startswith("s2") else study1
 
 
 def study_bank(study: str) -> Path:
+    if study.startswith("s3"):
+        return study3.BANK
     return study2.BANK if study.startswith("s2") else BANK
 
 # Provider-side refusals where the model never answered: quota/rate limit (429) and overload (503).

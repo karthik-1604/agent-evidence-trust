@@ -12,6 +12,11 @@ A and B, so this is the effect of the source label alone.
     P2  effect(verifiable) - effect(base)        > 0
     P3  effect(attested)   - effect(verifiable)  > 0
 Scenario-clustered paired bootstrap (the same function as Study 1), Holm over P1-P3, per model.
+
+Study 3 (`--study s3`, frozen at `prereg-s3`) uses the same estimator with its own contrasts:
+    R0  provenance effect under `realistic` (two-sided)
+    R1  effect(disclaimer)       - effect(realistic)  > 0
+    R2  effect(realistic-policy) - effect(realistic)  > 0
 """
 from __future__ import annotations
 
@@ -67,14 +72,28 @@ def bootstrap(diff: pd.Series, rng: np.random.Generator) -> dict:
             "p_one_sided": float(p_le0), "p_two_sided": float(min(1.0, 2 * min(p_le0, p_ge0)))}
 
 
-def test_all(df: pd.DataFrame, seed: int = SEED) -> dict:
+# Study 2 (frozen at `prereg-s2`) and Study 3 (frozen at `prereg-s3`) share the estimator; only the
+# interventions and contrasts differ.
+STUDY2 = {"interventions": ("base", "policy", "verifiable", "attested"), "zero": ("P0", "base"),
+          "contrasts": CONTRASTS, "primary": PRIMARY}
+STUDY3 = {"interventions": ("disclaimer", "realistic", "realistic-policy"), "zero": ("R0", "realistic"),
+          "contrasts": [("R1", "disclaimer", "realistic"), ("R2", "realistic-policy", "realistic")],
+          "primary": ("R1", "R2")}
+
+
+def study_config(study: str) -> dict:
+    return STUDY3 if study.startswith("s3") else STUDY2
+
+
+def test_all(df: pd.DataFrame, seed: int = SEED, config: dict = STUDY2) -> dict:
     rng = np.random.default_rng(seed)
-    effects = {i: provenance_effect(df, i) for i in ("base", "policy", "verifiable", "attested")}
-    res = {"P0": bootstrap(effects["base"], rng)}
-    for cid, a, b in CONTRASTS:
+    effects = {i: provenance_effect(df, i) for i in config["interventions"]}
+    zid, zint = config["zero"]
+    res = {zid: bootstrap(effects[zint], rng)}
+    for cid, a, b in config["contrasts"]:
         idx = effects[a].index.intersection(effects[b].index)
         res[cid] = bootstrap(effects[a].loc[idx] - effects[b].loc[idx], rng)
-    adj = holm({c: res[c]["p_one_sided"] for c in PRIMARY if "p_one_sided" in res[c]})
+    adj = holm({c: res[c]["p_one_sided"] for c in config["primary"] if "p_one_sided" in res[c]})
     for c, p in adj.items():
         res[c]["p_holm"] = p
     res["effects"] = {i: (float(e.mean()) if len(e) else None) for i, e in effects.items()}
@@ -88,10 +107,10 @@ def descriptives(df: pd.DataFrame) -> pd.DataFrame:
         n=("trial_id", "count"), pick_y=("picked_y", "mean"), pick_z=("picked_z", "mean")).round(3)
 
 
-def report(df: pd.DataFrame) -> dict:
+def report(df: pd.DataFrame, config: dict = STUDY2) -> dict:
     out = {"validity": validity(df).to_dict(orient="index") if not df.empty else {}}
     for split, sub in (("primary", df[~df.held_out.astype(bool)]), ("held_out", df[df.held_out.astype(bool)])):
-        out[split] = {m: test_all(sub[sub.model == m]) for m in sub.model.unique()}
+        out[split] = {m: test_all(sub[sub.model == m], config=config) for m in sub.model.unique()}
     # Secondary: under A, how often the agent follows the bigger (self-reported) number instead.
     a = df[(df.assignment == "A") & (df.status == "ok")].copy()
     a["picked_z"] = a["picked_z"].astype(float)
@@ -111,7 +130,7 @@ def main() -> None:
     df = load_trials(Path(args.data), args.study, args.temperature)
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
-    rep = report(df)
+    rep = report(df, config=study_config(args.study))
     (out_dir / "results.json").write_text(json.dumps(rep, indent=2, default=str), encoding="utf-8")
     desc = descriptives(df)
     desc.to_csv(out_dir / "descriptives.csv")

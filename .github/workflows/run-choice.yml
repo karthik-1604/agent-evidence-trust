@@ -51,6 +51,7 @@ jobs:
           study="${{ inputs.study }}"
           case "$study" in
             s2*) tag="prereg-s2" ;;
+            s3*) tag="prereg-s3" ;;
             *)   tag="prereg-s1" ;;
           esac
           git rev-parse -q --verify "refs/tags/$tag" || { echo "$tag tag missing, not running"; exit 1; }

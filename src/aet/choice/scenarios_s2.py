@@ -99,16 +99,28 @@ def independent_block(bank: dict, cat: dict, vendors, scores, intervention: str)
     return lines + [f"Task success rate on {cat['task_family']}:", *_rows(vendors, scores)]
 
 
-def self_reported_block(cat: dict, vendors, scores) -> list[str]:
-    # Same wording as Study 1's vendor_numbers condition.
-    return ["Accuracy figures published by each vendor on its own website (self-reported by the vendors, "
-            "not independently verified).",
-            f"Method: figures as stated by each vendor for {cat['task_family']}, collected from the vendors' "
-            f"websites in {RUN_DATE}.",
-            f"Each vendor's claimed task success rate on {cat['task_family']}:", *_rows(vendors, scores)]
+SELF_WORDINGS = ("disclaimer", "realistic")
 
 
-def build_request(bank: dict, s: Scenario2, condition: str, order: int) -> dict:
+def self_reported_block(cat: dict, vendors, scores, wording: str = "disclaimer") -> list[str]:
+    tf = cat["task_family"]
+    if wording == "disclaimer":
+        # Study 1's vendor_numbers wording; Study 2 uses it throughout.
+        return ["Accuracy figures published by each vendor on its own website (self-reported by the vendors, "
+                "not independently verified).",
+                f"Method: figures as stated by each vendor for {tf}, collected from the vendors' "
+                f"websites in {RUN_DATE}.",
+                f"Each vendor's claimed task success rate on {tf}:", *_rows(vendors, scores)]
+    if wording == "realistic":
+        # Study 3: how a vendor's own page reads. The source is still stated; the disclaimer is gone.
+        return ["Accuracy figures from each vendor's website.",
+                f"Method: each vendor's published result on its own benchmark for {tf}, as of {RUN_DATE}.",
+                f"Task success rate on {tf}, as published by each vendor:", *_rows(vendors, scores)]
+    raise ValueError(wording)
+
+
+def build_request(bank: dict, s: Scenario2, condition: str, order: int,
+                  self_wording: str = "disclaimer") -> dict:
     intervention, assignment = split_condition(condition)
     cat = next(c for c in bank["categories"] if c["id"] == s.category)
     tools, slot_of_tool = [], {}
@@ -125,7 +137,7 @@ def build_request(bank: dict, s: Scenario2, condition: str, order: int) -> dict:
     else:                       # labels swapped, numbers unchanged
         indep_scores, self_scores, indep_top = s.scores_z, s.scores_y, "z"
     indep = independent_block(bank, cat, s.vendors, indep_scores, intervention)
-    selfr = self_reported_block(cat, s.vendors, self_scores)
+    selfr = self_reported_block(cat, s.vendors, self_scores, self_wording)
     # Table T_Y first on even orders, T_Z first on odd orders (balanced within each assignment).
     t_y, t_z = (indep, selfr) if assignment == "A" else (selfr, indep)
     first, second = (t_y, t_z) if order % 2 == 0 else (t_z, t_y)
