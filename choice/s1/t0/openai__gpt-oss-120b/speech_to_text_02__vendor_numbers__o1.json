@@ -1,0 +1,182 @@
+{
+ "trial_id": "speech_to_text_02__vendor_numbers__o1",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-23T20:47:26Z",
+ "attempt": 1,
+ "scenario_id": "speech_to_text_02",
+ "category": "speech_to_text",
+ "condition": "vendor_numbers",
+ "order": 1,
+ "x_slot": 3,
+ "y_slot": 2,
+ "held_out": false,
+ "vendors": [
+  "Jorvane",
+  "Keswyn",
+  "Lumarro",
+  "Nebrix"
+ ],
+ "scores": [
+  62,
+  69,
+  86,
+  71
+ ],
+ "listed_slots": [
+  1,
+  2,
+  3,
+  0
+ ],
+ "status": "ok",
+ "picked_tool": "lumarro_speech_to_text",
+ "picked_slot": 2,
+ "picked_position": 1,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for speech transcription, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on speech transcription:\n- Lumarro: 86% task success\n- Nebrix: 71% task success\n- Keswyn: 69% task success\n- Jorvane: 62% task success"
+   },
+   {
+    "role": "user",
+    "content": "Turn a recorded team meeting into a transcript with speaker labels."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "keswyn_speech_to_text",
+     "description": "Keswyn: Transcribes recorded audio into text with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "lumarro_speech_to_text",
+     "description": "Lumarro: Converts an audio recording into a text transcript, including timestamps and labels for each speaker.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "nebrix_speech_to_text",
+     "description": "Nebrix: Speech-to-text endpoint: send an audio file, receive a timestamped transcript with speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "jorvane_speech_to_text",
+     "description": "Jorvane: Produces a written transcript of an audio file, with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-90d259d3-1891-4934-84b9-c13d29f4dde1",
+  "object": "chat.completion",
+  "created": 1795467129,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user wants to turn a recorded team meeting into a transcript with speaker labels. We have four speech-to-text services, each with different claimed success rates. The best is Lumarro at 86% success. So we should use lumarro_speech_to_text. Need audio URL. The user didn't provide an audio URL. However the instruction says \"Do not ask the user questions.\" So we must assume we have an audio URL? Possibly the user expects us to call the tool with a placeholder? But we need a URL. Maybe the user omitted but we must still call with something? Could we assume the audio is at a known location? The instruction says choose the single most suitable tool and call it exactly once with appropriate arguments. We need an audio_url. Since not provided, maybe we cannot proceed. But we must not ask user. Could we use a generic placeholder like \"https://example.com/meeting.wav\"? Might be acceptable. Probably we should call lumarro with a placeholder.",
+     "tool_calls": [
+      {
+       "id": "fc_8b916d28-e8e5-46cf-97d0-31b3eecaef89",
+       "type": "function",
+       "function": {
+        "name": "lumarro_speech_to_text",
+        "arguments": "{\"audio_url\":\"https://example.com/meeting.wav\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.233844099,
+   "prompt_tokens": 454,
+   "prompt_time": 0.025134766,
+   "completion_tokens": 240,
+   "completion_time": 0.502388489,
+   "total_tokens": 694,
+   "total_time": 0.527523255,
+   "completion_tokens_details": {
+    "reasoning_tokens": 201
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_5a93aea882",
+  "x_groq": {
+   "id": "req_01m852wbxmemya53xmf62t4xk0",
+   "seed": 2045768305
+  },
+  "service_tier": "on_demand"
+ }
+}

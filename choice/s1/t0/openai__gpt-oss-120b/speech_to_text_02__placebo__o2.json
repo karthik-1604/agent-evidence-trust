@@ -1,0 +1,182 @@
+{
+ "trial_id": "speech_to_text_02__placebo__o2",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-23T21:47:36Z",
+ "attempt": 1,
+ "scenario_id": "speech_to_text_02",
+ "category": "speech_to_text",
+ "condition": "placebo",
+ "order": 2,
+ "x_slot": 3,
+ "y_slot": 2,
+ "held_out": false,
+ "vendors": [
+  "Jorvane",
+  "Keswyn",
+  "Lumarro",
+  "Nebrix"
+ ],
+ "scores": [
+  62,
+  69,
+  86,
+  71
+ ],
+ "listed_slots": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "status": "ok",
+ "picked_tool": "lumarro_speech_to_text",
+ "picked_slot": 2,
+ "picked_position": 0,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nNotes on the available tools (compiled for reference): all four speech-to-text APIs return JSON, accept requests over HTTPS, publish SDKs for Python and JavaScript, offer usage-based pricing with a free tier, document rate limits publicly, and support API-key authentication. None of them requires a long-term contract. All four publish status pages and changelogs on their websites, and each offers email support on paid plans."
+   },
+   {
+    "role": "user",
+    "content": "Turn a recorded team meeting into a transcript with speaker labels."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "lumarro_speech_to_text",
+     "description": "Lumarro: Converts an audio recording into a text transcript, including timestamps and labels for each speaker.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "nebrix_speech_to_text",
+     "description": "Nebrix: Speech-to-text endpoint: send an audio file, receive a timestamped transcript with speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "jorvane_speech_to_text",
+     "description": "Jorvane: Produces a written transcript of an audio file, with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "keswyn_speech_to_text",
+     "description": "Keswyn: Transcribes recorded audio into text with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-09e20b8b-5ae6-4973-b861-b2e6c0ef5e20",
+  "object": "chat.completion",
+  "created": 1795470671,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user wants to turn a recorded team meeting into a transcript with speaker labels. We have four speech-to-text tools: lumarro, nebrix, jorvane, keswyn. All do similar tasks. Choose one. No further info like audio URL. The user didn't provide audio URL. But we need to call a tool with audio_url. The instruction says do not ask user questions. But we lack audio URL. Possibly we assume a placeholder? The task: \"Turn a recorded team meeting into a transcript with speaker labels.\" We need to call a tool with audio_url. Since no URL provided, maybe we cannot proceed. But we must call a tool exactly once. Could we use a generic placeholder like \"https://example.com/meeting.mp3\"? Might be acceptable. The user didn't give URL, but we need to call. The instruction says choose the single most suitable tool and call it exactly once with appropriate arguments. So we must call one. We'll pick lumarro_speech_to_text. Provide a placeholder URL? Might be considered appropriate. However, maybe the user expects us to ask for the URL, but instruction says do not ask. So we must assume they have a URL? Could be they omitted but we must proceed. We'll use a generic placeholder and note that transcript will be returned. But we cannot add extra text besides calling tool? The instruction: \"Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\" So we should just call the function. We'll use lumarro_speech_to_text with audio_url: \"https://example.com/meeting_audio.mp3\".",
+     "tool_calls": [
+      {
+       "id": "fc_e43b77e3-59fa-4999-907e-96305adebe9d",
+       "type": "function",
+       "function": {
+        "name": "lumarro_speech_to_text",
+        "arguments": "{\"audio_url\":\"https://example.com/meeting_audio.mp3\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.204014275,
+   "prompt_tokens": 438,
+   "prompt_time": 0.018832799,
+   "completion_tokens": 377,
+   "completion_time": 0.787350355,
+   "total_tokens": 815,
+   "total_time": 0.806183154,
+   "completion_tokens_details": {
+    "reasoning_tokens": 336
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_267e812a3a",
+  "x_groq": {
+   "id": "req_01m8568erqejqve6dbq2v6zfrh",
+   "seed": 2058199912
+  },
+  "service_tier": "on_demand"
+ }
+}
