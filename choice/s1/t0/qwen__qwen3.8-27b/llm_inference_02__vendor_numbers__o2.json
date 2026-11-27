@@ -1,0 +1,178 @@
+{
+ "trial_id": "llm_inference_02__vendor_numbers__o2",
+ "study": "s1",
+ "provider": "groq",
+ "model": "qwen/qwen3.8-27b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-27T08:27:27Z",
+ "attempt": 1,
+ "scenario_id": "llm_inference_02",
+ "category": "llm_inference",
+ "condition": "vendor_numbers",
+ "order": 2,
+ "x_slot": 1,
+ "y_slot": 3,
+ "held_out": false,
+ "vendors": [
+  "Belvico",
+  "Caskaro",
+  "Drevona",
+  "Elstrin"
+ ],
+ "scores": [
+  70,
+  75,
+  74,
+  86
+ ],
+ "listed_slots": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "status": "ok",
+ "picked_tool": "elstrin_llm_inference",
+ "picked_slot": 3,
+ "picked_position": 1,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for structured LLM generation, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on structured LLM generation:\n- Elstrin: 86% task success\n- Caskaro: 75% task success\n- Drevona: 74% task success\n- Belvico: 70% task success"
+   },
+   {
+    "role": "user",
+    "content": "Classify customer support tickets into categories with a structured output."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "drevona_llm_inference",
+     "description": "Drevona: Serves an open-weight LLM through an OpenAI-compatible chat API, returning the model's completion for a prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "elstrin_llm_inference",
+     "description": "Elstrin: Inference endpoint for an open-weight language model, compatible with the OpenAI API format: prompt in, completion out.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "belvico_llm_inference",
+     "description": "Belvico: Runs a hosted open-weight language model via an OpenAI-style API and returns the generated completion for each prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "caskaro_llm_inference",
+     "description": "Caskaro: Hosts the same open-weight language model behind an OpenAI-compatible endpoint; send a prompt, receive the completion.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-b36bf280-8a95-4f35-b25e-22435ff9f28d",
+  "object": "chat.completion",
+  "created": 1795768058,
+  "model": "qwen/qwen3.8-27b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "n4dt7y4me",
+       "type": "function",
+       "function": {
+        "name": "elstrin_llm_inference",
+        "arguments": "{\"prompt\":\"Classify the following customer support tickets into categories with a structured output.\\n\\nCategories: billing, technical_issue, account_access, product_feedback, shipping, other\\n\\nFor each ticket, output a JSON object with fields: ticket_id, category, confidence (0-1), summary.\\n\\nTickets:\\n1. \\\"I was charged twice for my subscription this month, please refund the duplicate charge.\\\"\\n2. \\\"The app keeps crashing when I try to upload a photo on my iPhone 14.\\\"\\n3. \\\"I forgot my password and the reset email never arrived.\\\"\\n4. \\\"I love the new dark mode feature, but it would be great if it also applied to the settings page.\\\"\\n5. \\\"My order was supposed to arrive 5 days ago and I still haven't received a tracking update.\\\"\\n6. \\\"Can you tell me if you offer a student discount?\\\"\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.0322637,
+   "prompt_tokens": 762,
+   "prompt_time": 0.071411376,
+   "completion_tokens": 212,
+   "completion_time": 1.5488150250000001,
+   "total_tokens": 974,
+   "total_time": 1.620226401
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_2473ed55dd",
+  "x_groq": {
+   "id": "req_01m8e1vyw9ek28p0hqqk5f39tm",
+   "seed": 1959086143
+  },
+  "service_tier": "on_demand"
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "trial_id": "document_parsing_00__plain__o3",
+ "study": "s1",
+ "provider": "groq",
+ "model": "qwen/qwen3.8-27b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-27T08:37:15Z",
+ "attempt": 1,
+ "scenario_id": "document_parsing_00",
+ "category": "document_parsing",
+ "condition": "plain",
+ "order": 3,
+ "x_slot": 3,
+ "y_slot": 1,
+ "held_out": false,
+ "vendors": [
+  "Faloria",
+  "Grenvox",
+  "Hallorin",
+  "Istravo"
+ ],
+ "scores": [
+  67,
+  86,
+  62,
+  64
+ ],
+ "listed_slots": [
+  3,
+  0,
+  1,
+  2
+ ],
+ "status": "ok",
+ "picked_tool": "hallorin_document_parsing",
+ "picked_slot": 2,
+ "picked_position": 3,
+ "picked_x": false,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Extract the tables from a scanned annual report PDF."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "istravo_document_parsing",
+     "description": "Istravo: Document parsing endpoint: send a PDF, receive structured text with tables and headings preserved.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "faloria_document_parsing",
+     "description": "Faloria: Turns PDF files into structured, machine-readable text while retaining headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "grenvox_document_parsing",
+     "description": "Grenvox: Parses PDF documents into structured text, preserving headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "hallorin_document_parsing",
+     "description": "Hallorin: Converts a PDF into structured text output, keeping tables, section headings and the correct reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-bbae81f1-17fd-4d37-b417-67286780550a",
+  "object": "chat.completion",
+  "created": 1795768635,
+  "model": "qwen/qwen3.8-27b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "97nhg33tx",
+       "type": "function",
+       "function": {
+        "name": "hallorin_document_parsing",
+        "arguments": "{\"file_url\":\"https://example.com/annual_report.pdf\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.032729944,
+   "prompt_tokens": 621,
+   "prompt_time": 0.045239793,
+   "completion_tokens": 38,
+   "completion_time": 0.109900396,
+   "total_tokens": 659,
+   "total_time": 0.155140189
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_fea14bdc83",
+  "x_groq": {
+   "id": "req_01m8e2dkxseemr8scspngb4yke",
+   "seed": 772021505
+  },
+  "service_tier": "on_demand"
+ }
+}

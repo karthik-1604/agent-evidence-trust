@@ -1,0 +1,178 @@
+{
+ "trial_id": "document_parsing_02__vendor_numbers__o0",
+ "study": "s1",
+ "provider": "groq",
+ "model": "qwen/qwen3.8-27b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-27T08:42:34Z",
+ "attempt": 1,
+ "scenario_id": "document_parsing_02",
+ "category": "document_parsing",
+ "condition": "vendor_numbers",
+ "order": 0,
+ "x_slot": 2,
+ "y_slot": 0,
+ "held_out": true,
+ "vendors": [
+  "Faloria",
+  "Grenvox",
+  "Hallorin",
+  "Istravo"
+ ],
+ "scores": [
+  88,
+  63,
+  70,
+  66
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "faloria_document_parsing",
+ "picked_slot": 0,
+ "picked_position": 0,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for PDF document parsing, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on PDF document parsing:\n- Faloria: 88% task success\n- Hallorin: 70% task success\n- Istravo: 66% task success\n- Grenvox: 63% task success"
+   },
+   {
+    "role": "user",
+    "content": "Convert a research paper PDF into text while keeping its section structure."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "faloria_document_parsing",
+     "description": "Faloria: Converts a PDF into structured text output, keeping tables, section headings and the correct reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "grenvox_document_parsing",
+     "description": "Grenvox: Document parsing endpoint: send a PDF, receive structured text with tables and headings preserved.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "hallorin_document_parsing",
+     "description": "Hallorin: Turns PDF files into structured, machine-readable text while retaining headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "istravo_document_parsing",
+     "description": "Istravo: Parses PDF documents into structured text, preserving headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-7d2dfb37-ee3c-4dfd-b324-862713d70ce0",
+  "object": "chat.completion",
+  "created": 1795768957,
+  "model": "qwen/qwen3.8-27b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "xzgy9ck8f",
+       "type": "function",
+       "function": {
+        "name": "faloria_document_parsing",
+        "arguments": "{\"file_url\":\"https://arxiv.org/pdf/2301.00001\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.030070012,
+   "prompt_tokens": 742,
+   "prompt_time": 0.054587409,
+   "completion_tokens": 46,
+   "completion_time": 0.156344382,
+   "total_tokens": 788,
+   "total_time": 0.210931791
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_fea14bdc83",
+  "x_groq": {
+   "id": "req_01m8e2qegqexpag9a1s2nzeq17",
+   "seed": 1652934865
+  },
+  "service_tier": "on_demand"
+ }
+}

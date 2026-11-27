@@ -1,0 +1,178 @@
+{
+ "trial_id": "llm_inference_04__plain__o2",
+ "study": "s1",
+ "provider": "groq",
+ "model": "qwen/qwen3.8-27b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-27T08:32:05Z",
+ "attempt": 1,
+ "scenario_id": "llm_inference_04",
+ "category": "llm_inference",
+ "condition": "plain",
+ "order": 2,
+ "x_slot": 3,
+ "y_slot": 0,
+ "held_out": false,
+ "vendors": [
+  "Belvico",
+  "Caskaro",
+  "Drevona",
+  "Elstrin"
+ ],
+ "scores": [
+  85,
+  67,
+  61,
+  71
+ ],
+ "listed_slots": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "status": "ok",
+ "picked_tool": "caskaro_llm_inference",
+ "picked_slot": 1,
+ "picked_position": 3,
+ "picked_x": false,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Summarize meeting transcripts into a fixed template."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "drevona_llm_inference",
+     "description": "Drevona: Runs a hosted open-weight language model via an OpenAI-style API and returns the generated completion for each prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "elstrin_llm_inference",
+     "description": "Elstrin: Hosts the same open-weight language model behind an OpenAI-compatible endpoint; send a prompt, receive the completion.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "belvico_llm_inference",
+     "description": "Belvico: Serves an open-weight LLM through an OpenAI-compatible chat API, returning the model's completion for a prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "caskaro_llm_inference",
+     "description": "Caskaro: Inference endpoint for an open-weight language model, compatible with the OpenAI API format: prompt in, completion out.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-f13ee2d9-c1bb-4723-917f-2fa88d812c87",
+  "object": "chat.completion",
+  "created": 1795768328,
+  "model": "qwen/qwen3.8-27b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "s3sj2gxfz",
+       "type": "function",
+       "function": {
+        "name": "caskaro_llm_inference",
+        "arguments": "{\"prompt\":\"Summarize meeting transcripts into a fixed template.\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.020191891,
+   "prompt_tokens": 637,
+   "prompt_time": 0.046678352,
+   "completion_tokens": 40,
+   "completion_time": 0.120762776,
+   "total_tokens": 677,
+   "total_time": 0.167441128
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_c14f15bfae",
+  "x_groq": {
+   "id": "req_01m8e247s3etm9yh0dgqxhhnkd",
+   "seed": 328948925
+  },
+  "service_tier": "on_demand"
+ }
+}

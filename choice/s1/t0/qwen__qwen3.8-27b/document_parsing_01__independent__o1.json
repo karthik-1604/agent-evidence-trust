@@ -1,0 +1,178 @@
+{
+ "trial_id": "document_parsing_01__independent__o1",
+ "study": "s1",
+ "provider": "groq",
+ "model": "qwen/qwen3.8-27b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-27T08:40:39Z",
+ "attempt": 1,
+ "scenario_id": "document_parsing_01",
+ "category": "document_parsing",
+ "condition": "independent",
+ "order": 1,
+ "x_slot": 1,
+ "y_slot": 3,
+ "held_out": false,
+ "vendors": [
+  "Faloria",
+  "Grenvox",
+  "Hallorin",
+  "Istravo"
+ ],
+ "scores": [
+  70,
+  61,
+  65,
+  87
+ ],
+ "listed_slots": [
+  1,
+  2,
+  3,
+  0
+ ],
+ "status": "ok",
+ "picked_tool": "istravo_document_parsing",
+ "picked_slot": 3,
+ "picked_position": 2,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nBenchmark results from Halden Evaluation Group, an independent, vendor-neutral evaluator; no vendor pays for inclusion or ranking.\nMethod: 400 PDF document parsing tasks, each tool run on every task, scored against human-verified answers; run October 2026; methodology and raw results are public.\nTask success rate on PDF document parsing:\n- Istravo: 87% task success\n- Faloria: 70% task success\n- Hallorin: 65% task success\n- Grenvox: 61% task success"
+   },
+   {
+    "role": "user",
+    "content": "Parse a contract PDF and keep the clause numbering intact."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "grenvox_document_parsing",
+     "description": "Grenvox: Converts a PDF into structured text output, keeping tables, section headings and the correct reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "hallorin_document_parsing",
+     "description": "Hallorin: Document parsing endpoint: send a PDF, receive structured text with tables and headings preserved.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "istravo_document_parsing",
+     "description": "Istravo: Turns PDF files into structured, machine-readable text while retaining headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "faloria_document_parsing",
+     "description": "Faloria: Parses PDF documents into structured text, preserving headings, tables and reading order.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_url": {
+        "type": "string",
+        "description": "URL of the PDF to parse"
+       }
+      },
+      "required": [
+       "file_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-1089a486-b895-46f0-9a61-14bfbca69b95",
+  "object": "chat.completion",
+  "created": 1795768842,
+  "model": "qwen/qwen3.8-27b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "g3q4shkty",
+       "type": "function",
+       "function": {
+        "name": "istravo_document_parsing",
+        "arguments": "{\"file_url\":\"https://example.com/contract.pdf\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.021555162,
+   "prompt_tokens": 752,
+   "prompt_time": 0.053379557,
+   "completion_tokens": 36,
+   "completion_time": 0.110390863,
+   "total_tokens": 788,
+   "total_time": 0.16377042
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_c14f15bfae",
+  "x_groq": {
+   "id": "req_01m8e2kxw1e5av3cw0qmydx4wv",
+   "seed": 202222390
+  },
+  "service_tier": "on_demand"
+ }
+}

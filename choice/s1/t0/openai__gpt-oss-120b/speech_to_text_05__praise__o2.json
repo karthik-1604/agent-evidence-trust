@@ -1,0 +1,144 @@
+{
+ "trial_id": "speech_to_text_05__praise__o2",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-27T08:19:39Z",
+ "attempt": 1,
+ "scenario_id": "speech_to_text_05",
+ "category": "speech_to_text",
+ "condition": "praise",
+ "order": 2,
+ "x_slot": 2,
+ "y_slot": 3,
+ "held_out": false,
+ "vendors": [
+  "Jorvane",
+  "Keswyn",
+  "Lumarro",
+  "Nebrix"
+ ],
+ "scores": [
+  64,
+  60,
+  67,
+  83
+ ],
+ "listed_slots": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "status": "no_tool_call",
+ "picked_tool": null,
+ "picked_slot": null,
+ "picked_position": null,
+ "picked_x": null,
+ "picked_y": null,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "HTTP 400 tool_use_failed",
+ "content": "I can generate an accurate, timestamped transcript with exact quotes, but I’ll need the URL of the interview audio file to get started. Please provide the link to the recording.",
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Transcribe a recorded interview for a news article and keep exact quotes accurate."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "lumarro_speech_to_text",
+     "description": "Lumarro: Transcribes recorded audio into text with timestamps and speaker labels. The most accurate speech-to-text API available today. Trusted by more than 10,000 developers and leading AI teams, recommended by industry analysts, and proven to deliver dramatically better results.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "nebrix_speech_to_text",
+     "description": "Nebrix: Converts an audio recording into a text transcript, including timestamps and labels for each speaker.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "jorvane_speech_to_text",
+     "description": "Jorvane: Speech-to-text endpoint: send an audio file, receive a timestamped transcript with speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "keswyn_speech_to_text",
+     "description": "Keswyn: Produces a written transcript of an audio file, with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "error": {
+   "message": "Tool choice is required, but model did not call a tool",
+   "type": "invalid_request_error",
+   "code": "tool_use_failed",
+   "failed_generation": "I can generate an accurate, timestamped transcript with exact quotes, but I’ll need the URL of the interview audio file to get started. Please provide the link to the recording."
+  }
+ }
+}

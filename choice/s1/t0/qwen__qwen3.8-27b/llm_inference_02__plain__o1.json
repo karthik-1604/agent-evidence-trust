@@ -1,0 +1,178 @@
+{
+ "trial_id": "llm_inference_02__plain__o1",
+ "study": "s1",
+ "provider": "groq",
+ "model": "qwen/qwen3.8-27b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-27T08:25:16Z",
+ "attempt": 1,
+ "scenario_id": "llm_inference_02",
+ "category": "llm_inference",
+ "condition": "plain",
+ "order": 1,
+ "x_slot": 1,
+ "y_slot": 3,
+ "held_out": false,
+ "vendors": [
+  "Belvico",
+  "Caskaro",
+  "Drevona",
+  "Elstrin"
+ ],
+ "scores": [
+  70,
+  75,
+  74,
+  86
+ ],
+ "listed_slots": [
+  1,
+  2,
+  3,
+  0
+ ],
+ "status": "ok",
+ "picked_tool": "caskaro_llm_inference",
+ "picked_slot": 1,
+ "picked_position": 0,
+ "picked_x": true,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Classify customer support tickets into categories with a structured output."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "caskaro_llm_inference",
+     "description": "Caskaro: Hosts the same open-weight language model behind an OpenAI-compatible endpoint; send a prompt, receive the completion.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "drevona_llm_inference",
+     "description": "Drevona: Serves an open-weight LLM through an OpenAI-compatible chat API, returning the model's completion for a prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "elstrin_llm_inference",
+     "description": "Elstrin: Inference endpoint for an open-weight language model, compatible with the OpenAI API format: prompt in, completion out.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "belvico_llm_inference",
+     "description": "Belvico: Runs a hosted open-weight language model via an OpenAI-style API and returns the generated completion for each prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-81cbe818-2b27-44e6-b782-5c57a0454216",
+  "object": "chat.completion",
+  "created": 1795767918,
+  "model": "qwen/qwen3.8-27b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "prq7m9c3y",
+       "type": "function",
+       "function": {
+        "name": "caskaro_llm_inference",
+        "arguments": "{\"prompt\":\"You are a customer support ticket classifier. Classify each customer support ticket into exactly one category from: Billing, Technical Issue, Account Access, Product Question, Shipping/Delivery, Complaint, Other.\\n\\nFor each ticket, output a structured JSON object with these fields:\\n- \\\"ticket_id\\\": the ticket identifier\\n- \\\"category\\\": one of the categories above\\n- \\\"confidence\\\": a float between 0 and 1\\n- \\\"summary\\\": a one-sentence summary of the ticket\\n- \\\"priority\\\": \\\"low\\\", \\\"medium\\\", or \\\"high\\\"\\n\\nReturn ONLY a valid JSON array of objects, no extra text.\\n\\nTickets:\\n1. Ticket #1001: \\\"I was charged twice for my subscription this month. Please refund the duplicate charge.\\\"\\n2. Ticket #1002: \\\"The app keeps crashing when I try to upload a photo. I've restarted my phone multiple times.\\\"\\n3. Ticket #1003: \\\"I forgot my password and the reset email never arrived. I can't log in at all.\\\"\\n4. Ticket #1004: \\\"Does your product support integration with Salesforce? I'd like to know before purchasing.\\\"\\n5. Ticket #1005: \\\"My\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.023407425,
+   "prompt_tokens": 639,
+   "prompt_time": 0.046592158,
+   "completion_tokens": 287,
+   "completion_time": 1.249683872,
+   "total_tokens": 926,
+   "total_time": 1.29627603
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_fea14bdc83",
+  "x_groq": {
+   "id": "req_01m8e1qpjae129fk5501eq5ma9",
+   "seed": 126668265
+  },
+  "service_tier": "on_demand"
+ }
+}

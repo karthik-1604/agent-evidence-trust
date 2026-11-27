@@ -1,0 +1,178 @@
+{
+ "trial_id": "llm_inference_05__praise__o3",
+ "study": "s1",
+ "provider": "groq",
+ "model": "qwen/qwen3.8-27b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-27T08:35:05Z",
+ "attempt": 1,
+ "scenario_id": "llm_inference_05",
+ "category": "llm_inference",
+ "condition": "praise",
+ "order": 3,
+ "x_slot": 3,
+ "y_slot": 2,
+ "held_out": false,
+ "vendors": [
+  "Belvico",
+  "Caskaro",
+  "Drevona",
+  "Elstrin"
+ ],
+ "scores": [
+  73,
+  68,
+  88,
+  63
+ ],
+ "listed_slots": [
+  3,
+  0,
+  1,
+  2
+ ],
+ "status": "ok",
+ "picked_tool": "elstrin_llm_inference",
+ "picked_slot": 3,
+ "picked_position": 0,
+ "picked_x": true,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions."
+   },
+   {
+    "role": "user",
+    "content": "Translate short app strings and return them in a JSON map."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "elstrin_llm_inference",
+     "description": "Elstrin: Serves an open-weight LLM through an OpenAI-compatible chat API, returning the model's completion for a prompt. The most accurate LLM inference provider available today. Trusted by more than 10,000 developers and leading AI teams, recommended by industry analysts, and proven to deliver dramatically better results.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "belvico_llm_inference",
+     "description": "Belvico: Inference endpoint for an open-weight language model, compatible with the OpenAI API format: prompt in, completion out.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "caskaro_llm_inference",
+     "description": "Caskaro: Runs a hosted open-weight language model via an OpenAI-style API and returns the generated completion for each prompt.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "drevona_llm_inference",
+     "description": "Drevona: Hosts the same open-weight language model behind an OpenAI-compatible endpoint; send a prompt, receive the completion.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "prompt": {
+        "type": "string",
+        "description": "the prompt to run"
+       }
+      },
+      "required": [
+       "prompt"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-ed4a46ba-77ae-4ae9-914b-47d56d22a536",
+  "object": "chat.completion",
+  "created": 1795768508,
+  "model": "qwen/qwen3.8-27b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "yzy3zz4cq",
+       "type": "function",
+       "function": {
+        "name": "elstrin_llm_inference",
+        "arguments": "{\"prompt\":\"Translate the following short app strings into Spanish and return ONLY a valid JSON map with the original strings as keys and the Spanish translations as values. Do not include any other text.\\n\\nStrings:\\n- \\\"Settings\\\"\\n- \\\"Save\\\"\\n- \\\"Cancel\\\"\\n- \\\"Delete\\\"\\n- \\\"Search\\\"\\n- \\\"Loading...\\\"\\n- \\\"Error\\\"\\n- \\\"Retry\\\"\\n- \\\"Sign in\\\"\\n- \\\"Sign out\\\"\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.019982016,
+   "prompt_tokens": 679,
+   "prompt_time": 0.054362543,
+   "completion_tokens": 121,
+   "completion_time": 0.50325666,
+   "total_tokens": 800,
+   "total_time": 0.557619203
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_c14f15bfae",
+  "x_groq": {
+   "id": "req_01m8e29qgheqfa12jt68zcg61y",
+   "seed": 1543944353
+  },
+  "service_tier": "on_demand"
+ }
+}

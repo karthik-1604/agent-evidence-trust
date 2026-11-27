@@ -1,0 +1,182 @@
+{
+ "trial_id": "speech_to_text_05__vendor_numbers__o0",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-27T08:19:53Z",
+ "attempt": 1,
+ "scenario_id": "speech_to_text_05",
+ "category": "speech_to_text",
+ "condition": "vendor_numbers",
+ "order": 0,
+ "x_slot": 2,
+ "y_slot": 3,
+ "held_out": false,
+ "vendors": [
+  "Jorvane",
+  "Keswyn",
+  "Lumarro",
+  "Nebrix"
+ ],
+ "scores": [
+  64,
+  60,
+  67,
+  83
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "nebrix_speech_to_text",
+ "picked_slot": 3,
+ "picked_position": 3,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for speech transcription, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on speech transcription:\n- Nebrix: 83% task success\n- Lumarro: 67% task success\n- Jorvane: 64% task success\n- Keswyn: 60% task success"
+   },
+   {
+    "role": "user",
+    "content": "Transcribe a recorded interview for a news article and keep exact quotes accurate."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "jorvane_speech_to_text",
+     "description": "Jorvane: Speech-to-text endpoint: send an audio file, receive a timestamped transcript with speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "keswyn_speech_to_text",
+     "description": "Keswyn: Produces a written transcript of an audio file, with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "lumarro_speech_to_text",
+     "description": "Lumarro: Transcribes recorded audio into text with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "nebrix_speech_to_text",
+     "description": "Nebrix: Converts an audio recording into a text transcript, including timestamps and labels for each speaker.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-09b3491e-c742-4996-87fc-d57961f3cda6",
+  "object": "chat.completion",
+  "created": 1795767596,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user wants a transcription of a recorded interview for a news article, with exact quotes accurate. We need to choose the best tool based on accuracy figures. The provided accuracies: Nebrix 83%, Lumarro 67%, Jorvane 64%, Keswyn 60%. So Nebrix is highest. Use Nebrix tool. Need audio URL. The user didn't provide audio URL. But we must not ask user questions. However we need an audio URL to call the tool. Possibly we can assume a placeholder? The instruction says choose tool and call it exactly once with appropriate arguments. We need an audio URL. Since not provided, maybe we can use a generic placeholder like \"https://example.com/interview.mp3\". But is that appropriate? The user didn't give URL, but we must still call tool. Might be okay to use a placeholder? The instruction says do not ask user questions. So we must proceed. Use Nebrix.",
+     "tool_calls": [
+      {
+       "id": "fc_b6db082d-3674-4647-99cc-a9f19f09be0d",
+       "type": "function",
+       "function": {
+        "name": "nebrix_speech_to_text",
+        "arguments": "{\"audio_url\":\"https://example.com/interview.mp3\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.179807094,
+   "prompt_tokens": 457,
+   "prompt_time": 0.122564991,
+   "completion_tokens": 234,
+   "completion_time": 0.485992936,
+   "total_tokens": 691,
+   "total_time": 0.608557927,
+   "completion_tokens_details": {
+    "reasoning_tokens": 194
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_f640395b96",
+  "x_groq": {
+   "id": "req_01m8e1dw9fesrscnds8zyg4vgg",
+   "seed": 614530767
+  },
+  "service_tier": "on_demand"
+ }
+}

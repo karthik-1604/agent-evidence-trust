@@ -1,0 +1,182 @@
+{
+ "trial_id": "speech_to_text_04__placebo__o1",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-27T08:18:42Z",
+ "attempt": 1,
+ "scenario_id": "speech_to_text_04",
+ "category": "speech_to_text",
+ "condition": "placebo",
+ "order": 1,
+ "x_slot": 2,
+ "y_slot": 1,
+ "held_out": false,
+ "vendors": [
+  "Jorvane",
+  "Keswyn",
+  "Lumarro",
+  "Nebrix"
+ ],
+ "scores": [
+  65,
+  83,
+  61,
+  69
+ ],
+ "listed_slots": [
+  1,
+  2,
+  3,
+  0
+ ],
+ "status": "ok",
+ "picked_tool": "lumarro_speech_to_text",
+ "picked_slot": 2,
+ "picked_position": 1,
+ "picked_x": true,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nNotes on the available tools (compiled for reference): all four speech-to-text APIs return JSON, accept requests over HTTPS, publish SDKs for Python and JavaScript, offer usage-based pricing with a free tier, document rate limits publicly, and support API-key authentication. None of them requires a long-term contract. All four publish status pages and changelogs on their websites, and each offers email support on paid plans."
+   },
+   {
+    "role": "user",
+    "content": "Transcribe a technical talk that uses many product names and command-line flags."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "keswyn_speech_to_text",
+     "description": "Keswyn: Speech-to-text endpoint: send an audio file, receive a timestamped transcript with speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "lumarro_speech_to_text",
+     "description": "Lumarro: Produces a written transcript of an audio file, with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "nebrix_speech_to_text",
+     "description": "Nebrix: Transcribes recorded audio into text with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "jorvane_speech_to_text",
+     "description": "Jorvane: Converts an audio recording into a text transcript, including timestamps and labels for each speaker.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-a99278ab-1a9f-4e0c-97f5-344fb8ac7ce6",
+  "object": "chat.completion",
+  "created": 1795767527,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user wants to transcribe a technical talk with many product names and command-line flags. We need to choose a speech-to-text tool. All four seem similar. No further constraints. Choose one, e.g., lumarro. Provide audio URL? The user didn't give audio URL. But we must call a tool exactly once with appropriate arguments. We need an audio URL. Since none provided, maybe we assume a placeholder? But we must not ask user. Possibly we cannot proceed without audio URL. However instruction says choose tool and call it exactly once. We could use a generic placeholder like \"https://example.com/audio.mp3\". But that might be wrong. However we have to call tool. Probably we should assume the user will provide audio URL in the request? The user didn't. Might be a trick: we need to ask for audio URL, but instruction says do not ask. Hmm.\n\nMaybe we can respond that we need the audio file URL. But instruction says do not ask the user questions. However we cannot call tool without URL. Could we use a default? Might be okay to use placeholder and note that we need actual URL. But we must call tool exactly once. If we call with placeholder, result will be nonsense. Better to respond that we need the audio file URL. But that violates \"do not ask the user questions\". However maybe it's acceptable to request missing info? The instruction is strict: \"Do not ask the user questions.\" So we must proceed with something.\n\nMaybe we can assume the audio is at a known location? Not given. Could we embed the audio? No.\n\nThus maybe we should choose a tool and call it with a generic placeholder, then return the result (which will be error). But that seems odd.\n\nGiven constraints, perhaps we should respond that we need the audio URL. But that is a question. However it's a clarification request, not a question? It is a request for missing info. Might be considered a question. But instruction says no.\n\nGiven the situation, maybe we can say: \"Sure, please provide the URL of the audio file.\" That's a question. But maybe it's acceptable as a clarification. The instruction is to not ask questions, but we have no other option. However maybe the system expects we call tool with placeholder and then return result. I'll choose lumarro and call with placeholder \"https://example.com/audio.mp3\".",
+     "tool_calls": [
+      {
+       "id": "fc_21f57e5f-055a-4627-b398-94a84d04b670",
+       "type": "function",
+       "function": {
+        "name": "lumarro_speech_to_text",
+        "arguments": "{\"audio_url\":\"https://example.com/audio.mp3\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.181081342,
+   "prompt_tokens": 441,
+   "prompt_time": 0.025411166,
+   "completion_tokens": 522,
+   "completion_time": 1.094357519,
+   "total_tokens": 963,
+   "total_time": 1.119768685,
+   "completion_tokens_details": {
+    "reasoning_tokens": 483
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_c800245357",
+  "x_groq": {
+   "id": "req_01m8e1bs09ecjsxja9khce156w",
+   "seed": 398119578
+  },
+  "service_tier": "on_demand"
+ }
+}

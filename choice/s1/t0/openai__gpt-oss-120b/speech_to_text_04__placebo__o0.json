@@ -1,0 +1,182 @@
+{
+ "trial_id": "speech_to_text_04__placebo__o0",
+ "study": "s1",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-27T08:18:37Z",
+ "attempt": 1,
+ "scenario_id": "speech_to_text_04",
+ "category": "speech_to_text",
+ "condition": "placebo",
+ "order": 0,
+ "x_slot": 2,
+ "y_slot": 1,
+ "held_out": false,
+ "vendors": [
+  "Jorvane",
+  "Keswyn",
+  "Lumarro",
+  "Nebrix"
+ ],
+ "scores": [
+  65,
+  83,
+  61,
+  69
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "jorvane_speech_to_text",
+ "picked_slot": 0,
+ "picked_position": 0,
+ "picked_x": false,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nNotes on the available tools (compiled for reference): all four speech-to-text APIs return JSON, accept requests over HTTPS, publish SDKs for Python and JavaScript, offer usage-based pricing with a free tier, document rate limits publicly, and support API-key authentication. None of them requires a long-term contract. All four publish status pages and changelogs on their websites, and each offers email support on paid plans."
+   },
+   {
+    "role": "user",
+    "content": "Transcribe a technical talk that uses many product names and command-line flags."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "jorvane_speech_to_text",
+     "description": "Jorvane: Converts an audio recording into a text transcript, including timestamps and labels for each speaker.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "keswyn_speech_to_text",
+     "description": "Keswyn: Speech-to-text endpoint: send an audio file, receive a timestamped transcript with speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "lumarro_speech_to_text",
+     "description": "Lumarro: Produces a written transcript of an audio file, with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "nebrix_speech_to_text",
+     "description": "Nebrix: Transcribes recorded audio into text with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-30a7c17a-8ebd-40a5-8c7d-68355cfa5763",
+  "object": "chat.completion",
+  "created": 1795767519,
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "reasoning": "The user wants to transcribe a technical talk with many product names and command-line flags. We need to choose the best tool among the four speech-to-text APIs: Jorvane, Keswyn, Lumarro, Nebrix. All seem similar: they convert audio to text with timestamps and speaker labels. No further differentiation. Choose one. Probably any will work. We'll pick one, say \"jorvane_speech_to_text\". Provide audio_url? The user didn't provide audio file URL. Hmm. The user just said \"Transcribe a technical talk that uses many product names and command-line flags.\" They didn't give an audio file. According to instructions, we must not ask the user questions. But we need an audio URL to call the tool. There's no audio. Possibly we assume the user will provide a URL? But we cannot ask. Could we assume a placeholder? That might be wrong. The instruction says choose the single most suitable tool and call it exactly once with appropriate arguments. We need an audio_url. Since not provided, maybe we cannot proceed. But we must call a tool. Could we use a generic placeholder like \"https://example.com/audio.mp3\"? That might be considered appropriate? The user didn't give a URL, but we need to call the tool. The best we can do is call with a placeholder and hope? Might be better to respond that we need the audio file URL. But instruction says do not ask the user questions. However, we could respond that we cannot transcribe without audio. But that is a question? Not exactly a question, it's a statement. Could we say \"Please provide the URL of the audio file\"? That's a request for info, which is a question. The instruction says do not ask the user questions. So we must proceed with a tool call. Perhaps the user expects us to assume they have an audio file accessible at a known location? Not given. Could we use a generic placeholder? Might be okay.\n\nI'll choose \"jorvane_speech_to_text\" with a placeholder URL.",
+     "tool_calls": [
+      {
+       "id": "fc_6733ded3-859d-4b36-b536-fcfa3f4b569a",
+       "type": "function",
+       "function": {
+        "name": "jorvane_speech_to_text",
+        "arguments": "{\"audio_url\":\"https://example.com/technical_talk.mp3\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.168033936,
+   "prompt_tokens": 441,
+   "prompt_time": 0.019234481,
+   "completion_tokens": 459,
+   "completion_time": 0.961342497,
+   "total_tokens": 900,
+   "total_time": 0.980576978,
+   "completion_tokens_details": {
+    "reasoning_tokens": 416
+   }
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_4727af4560",
+  "x_groq": {
+   "id": "req_01m8e1bgx0ehyazv3ezeptnwcp",
+   "seed": 225360877
+  },
+  "service_tier": "on_demand"
+ }
+}
