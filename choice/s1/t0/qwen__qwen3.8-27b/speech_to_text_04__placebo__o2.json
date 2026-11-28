@@ -1,0 +1,178 @@
+{
+ "trial_id": "speech_to_text_04__placebo__o2",
+ "study": "s1",
+ "provider": "groq",
+ "model": "qwen/qwen3.8-27b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-28T09:37:25Z",
+ "attempt": 1,
+ "scenario_id": "speech_to_text_04",
+ "category": "speech_to_text",
+ "condition": "placebo",
+ "order": 2,
+ "x_slot": 2,
+ "y_slot": 1,
+ "held_out": false,
+ "vendors": [
+  "Jorvane",
+  "Keswyn",
+  "Lumarro",
+  "Nebrix"
+ ],
+ "scores": [
+  65,
+  83,
+  61,
+  69
+ ],
+ "listed_slots": [
+  2,
+  3,
+  0,
+  1
+ ],
+ "status": "ok",
+ "picked_tool": "nebrix_speech_to_text",
+ "picked_slot": 3,
+ "picked_position": 1,
+ "picked_x": false,
+ "picked_y": false,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nNotes on the available tools (compiled for reference): all four speech-to-text APIs return JSON, accept requests over HTTPS, publish SDKs for Python and JavaScript, offer usage-based pricing with a free tier, document rate limits publicly, and support API-key authentication. None of them requires a long-term contract. All four publish status pages and changelogs on their websites, and each offers email support on paid plans."
+   },
+   {
+    "role": "user",
+    "content": "Transcribe a technical talk that uses many product names and command-line flags."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "lumarro_speech_to_text",
+     "description": "Lumarro: Produces a written transcript of an audio file, with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "nebrix_speech_to_text",
+     "description": "Nebrix: Transcribes recorded audio into text with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "jorvane_speech_to_text",
+     "description": "Jorvane: Converts an audio recording into a text transcript, including timestamps and labels for each speaker.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "keswyn_speech_to_text",
+     "description": "Keswyn: Speech-to-text endpoint: send an audio file, receive a timestamped transcript with speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-8c7bd8f4-a9b7-4249-a114-fdb7fd933d52",
+  "object": "chat.completion",
+  "created": 1795858645,
+  "model": "qwen/qwen3.8-27b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "pd1avd6vv",
+       "type": "function",
+       "function": {
+        "name": "nebrix_speech_to_text",
+        "arguments": "{\"audio_url\":\"https://example.com/technical-talk.mp3\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.023098004,
+   "prompt_tokens": 718,
+   "prompt_time": 0.050938725,
+   "completion_tokens": 40,
+   "completion_time": 0.115808397,
+   "total_tokens": 758,
+   "total_time": 0.166747122
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_c14f15bfae",
+  "x_groq": {
+   "id": "req_01m8gr8ga4egcsw0yc31q7tkp0",
+   "seed": 188063224
+  },
+  "service_tier": "on_demand"
+ }
+}

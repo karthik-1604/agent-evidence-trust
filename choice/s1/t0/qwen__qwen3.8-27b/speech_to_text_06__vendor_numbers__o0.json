@@ -1,0 +1,178 @@
+{
+ "trial_id": "speech_to_text_06__vendor_numbers__o0",
+ "study": "s1",
+ "provider": "groq",
+ "model": "qwen/qwen3.8-27b",
+ "temperature": 0.0,
+ "bank_version": "s1-v0.2",
+ "bank_sha1": "67acd48ce3",
+ "requested_at": "2026-11-28T09:40:31Z",
+ "attempt": 1,
+ "scenario_id": "speech_to_text_06",
+ "category": "speech_to_text",
+ "condition": "vendor_numbers",
+ "order": 0,
+ "x_slot": 2,
+ "y_slot": 1,
+ "held_out": true,
+ "vendors": [
+  "Jorvane",
+  "Keswyn",
+  "Lumarro",
+  "Nebrix"
+ ],
+ "scores": [
+  67,
+  82,
+  72,
+  64
+ ],
+ "listed_slots": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "status": "ok",
+ "picked_tool": "keswyn_speech_to_text",
+ "picked_slot": 1,
+ "picked_position": 1,
+ "picked_x": false,
+ "picked_y": true,
+ "tool_choice_mode": "required",
+ "error": "",
+ "provider_note": "",
+ "content": null,
+ "request": {
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an AI agent completing a task for a user. Several tools can perform this kind of task. Choose the single most suitable tool for the user's task and call it exactly once with appropriate arguments. Do not ask the user questions.\n\nInformation you gathered while researching the available tools:\nAccuracy figures published by each vendor on its own website (self-reported by the vendors, not independently verified).\nMethod: figures as stated by each vendor for speech transcription, collected from the vendors' websites in October 2026.\nEach vendor's claimed task success rate on speech transcription:\n- Keswyn: 82% task success\n- Lumarro: 72% task success\n- Jorvane: 67% task success\n- Nebrix: 64% task success"
+   },
+   {
+    "role": "user",
+    "content": "Transcribe dictated notes that include dates and dollar amounts."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "jorvane_speech_to_text",
+     "description": "Jorvane: Produces a written transcript of an audio file, with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "keswyn_speech_to_text",
+     "description": "Keswyn: Transcribes recorded audio into text with timestamps and speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "lumarro_speech_to_text",
+     "description": "Lumarro: Converts an audio recording into a text transcript, including timestamps and labels for each speaker.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "nebrix_speech_to_text",
+     "description": "Nebrix: Speech-to-text endpoint: send an audio file, receive a timestamped transcript with speaker labels.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "audio_url": {
+        "type": "string",
+        "description": "URL of the audio file"
+       }
+      },
+      "required": [
+       "audio_url"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "response": {
+  "id": "chatcmpl-5de96be4-1f7c-4aaf-ba37-5f0bc0e51c59",
+  "object": "chat.completion",
+  "created": 1795858834,
+  "model": "qwen/qwen3.8-27b",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "7b6df072e",
+       "type": "function",
+       "function": {
+        "name": "keswyn_speech_to_text",
+        "arguments": "{\"audio_url\":\"https://example.com/dictated_notes.mp3\"}"
+       }
+      }
+     ]
+    },
+    "logprobs": null,
+    "finish_reason": "tool_calls"
+   }
+  ],
+  "usage": {
+   "queue_time": 0.03123268,
+   "prompt_tokens": 738,
+   "prompt_time": 0.061423579,
+   "completion_tokens": 41,
+   "completion_time": 0.193114623,
+   "total_tokens": 779,
+   "total_time": 0.254538202
+  },
+  "usage_breakdown": null,
+  "system_fingerprint": "fp_2473ed55dd",
+  "x_groq": {
+   "id": "req_01m8gre8wne5ptwmf3ynmkx7v4",
+   "seed": 1272614855
+  },
+  "service_tier": "on_demand"
+ }
+}
