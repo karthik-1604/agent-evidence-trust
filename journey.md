@@ -365,3 +365,47 @@ So Study 2's biggest caveat is gone: it was the *source* ("independent evaluator
 own website"), not the warning label, that decided the pick. What's left: the source is still named
 outright in both versions. The next step is a setting where the agent has to work the source out
 itself, such as raw search results or real vendor pages.
+
+## Day 8: Study 1 complete (all four models)
+
+The two Groq-hosted models finished their free-tier slices (Qwen's last 62 trials today, $0 billed;
+about $0.05 at list price). Final analysis run unchanged from the tag.
+
+**Validity.** Gemini 3.1 Flash-Lite, Gemini 4 Argon and Qwen3.8-27B made a valid tool call in
+960/960 trials. gpt-oss-120b made one in **421/960 (44%)**; the other 539 are `no_tool_call`, almost
+all in the tasks that never gave the URL or domain the tool needs (Day 4). Under the preregistered
+80% rule it is reported descriptively and **left out of the pooled estimate**, so the pooled
+estimate covers Flash-Lite and Qwen (Argon was added later and is pooled separately, as planned).
+
+| condition | Flash-Lite X / Y | Argon X / Y | Qwen X / Y | gpt-oss X / Y (valid n) |
+|---|---|---|---|---|
+| plain | 26% / 31% | 22% / 26% | 23% / 26% | 21% / 26% (57) |
+| praise for X | **94%** / 4% | **20%** / 34% | **97%** / 2% | **98%** / 0% (56) |
+| table, self-reported | 0% / 100% | 0% / 100% | 0% / 99% | 0% / 100% (85) |
+| table, independent | 0% / 100% | 0% / 100% | 1% / 99% | 0% / 100% (67) |
+| praise X + independent table Y | 0% / 100% | 0% / 100% | 5% / 95% | 3% / 97% (67) |
+| placebo | 27% / 28% | 31% / 27% | 25% / 26% | 28% / 24% (89) |
+
+**Hypotheses** (paired differences over 32 scenarios, scenario-clustered bootstrap, Holm across H1–H4):
+
+| | Pooled (Flash-Lite + Qwen) | + Argon | Qwen alone | Held-out, pooled |
+|---|---|---|---|---|
+| H1 independent table raises Y | **+0.71** (0.66–0.77) | +0.72 | +0.75 | +0.67 |
+| H2 table beats praise in conflict | **+0.96** (0.91–0.99) | +0.97 | +0.92 | +0.91 |
+| H3 "independent" label adds over "self-reported" | +0.01 (0.00–0.02), p_Holm 0.13 | +0.01 | +0.02 | −0.03 |
+| H4 table beats a length-matched placebo | **+0.73** (0.69–0.78) | +0.73 | +0.75 | +0.67 |
+| C1 praise works (manipulation check) | **+0.71** (0.66–0.75) | +0.47 | +0.74 | +0.73 |
+
+gpt-oss on its valid trials (descriptive only, 13–21 scenarios): H1 +0.72, H2 +0.97, H3 0.00,
+H4 +0.70, C1 +0.90.
+
+- **H1, H2, H4 supported** for every model and on the held-out scenarios.
+- **H3 not supported** for any model: a lone table labelled "self-reported by vendors" works as well
+  as an independent one. (Study 2 showed the label *does* matter once two tables disagree.)
+- **C1:** praise moves three of the four models by 67–90 points. Only the frontier model (Argon)
+  ignores it, which is why C1 drops to +0.47 when Argon is pooled in.
+- **GEE confirmation** returns no estimate for the pooled model: several conditions are at exactly
+  0% or 100%, so the logistic model is perfectly separated. The bootstrap stays primary, as on Day 3.
+
+**Not yet run:** the collection-day sensitivity check for the two Groq models (planned under
+"Collection details") and temperature 0.7 robustness (listed as secondary).
