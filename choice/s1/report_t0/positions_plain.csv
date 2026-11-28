@@ -1,5 +1,5 @@
 model,0.0,1.0,2.0,3.0
 gemini-3.1-flash-lite,57,1,16,86
 gemini-4-argon,73,31,29,27
-openai/gpt-oss-120b,2,8,11,8
-qwen/qwen3.8-27b,28,3,0,9
+openai/gpt-oss-120b,7,19,16,15
+qwen/qwen3.8-27b,63,9,18,70
